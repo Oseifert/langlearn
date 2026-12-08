@@ -19,34 +19,48 @@ async function dailySummary() {
     DB.getMeta('currentChapter'),
   ]);
   const target = goal ?? DEFAULT_DAILY_GOAL;
-  const reviews = new Set(day?.reviews || []);
-  let streak = Number(reviews.size >= target);
+  const correct = new Set(day?.correct || []);
+  const missed = day?.missed || [];
+  let streak = Number(correct.size >= target);
   date.setDate(date.getDate() - 1);
   for (;;) {
     const previous = await DB.getMeta('reviewDay:' + reviewDay(date));
-    if (!previous || previous.reviews.length < previous.goal) break;
+    if (!previous || (previous.correct ?? previous.reviews ?? []).length < previous.goal) break;
     streak++;
     date.setDate(date.getDate() - 1);
   }
-  return { target, reviews, streak, chapter };
+  return { target, correct, missed, streak, chapter };
 }
 
 async function startDailyReview(chapterId, kind) {
-  const { target, reviews } = await dailySummary();
-  const limit = kind === 'chapter' ? Infinity : kind === 'extra' ? 20 : Math.max(0, target - reviews.size);
+  const { target, correct, missed } = await dailySummary();
+  const limit = kind === 'chapter' ? Infinity : kind === 'extra' ? 20 : Math.max(0, target - correct.size);
   if (!limit) return render();
   const all = kind === 'chapter' ? await DB.cardsFor(chapterId) : await activeCards();
   const time = now();
+  const byId = new Map(all.map(card => [card.id, card]));
+  const retries = new Map();
+  if (kind === 'today') {
+    for (const key of missed) {
+      const separator = key.lastIndexOf(':');
+      const c = byId.get(key.slice(0, separator));
+      const mode = key.slice(separator + 1);
+      if (!c || retries.has(c.id) || !modesFor(c).includes(mode)) continue;
+      ensureStates(c);
+      retries.set(c.id, { c, mode });
+    }
+  }
   const items = [];
   const fallback = [];
   for (const c of all) {
     ensureStates(c);
     const inChapter = c.deckId === chapterId;
+    if (retries.has(c.id)) continue;
     if (!inChapter && !isMet(c)) continue;
-    if (kind === 'today' && modesFor(c).some(mode => reviews.has(reviewKey(c, mode)))) continue;
+    if (kind === 'today' && modesFor(c).some(mode => correct.has(reviewKey(c, mode)))) continue;
     const meaningModes = ['en2zh', 'zh2en'];
     const candidates = (kind === 'chapter' ? meaningModes : modesFor(c)).filter(mode =>
-      kind === 'chapter' || !reviews.has(reviewKey(c, mode)));
+      kind === 'chapter' || !correct.has(reviewKey(c, mode)));
     const modes = candidates.sort((a, b) => {
       const first = stateForMode(c, a);
       const second = stateForMode(c, b);
@@ -67,27 +81,28 @@ async function startDailyReview(chapterId, kind) {
     || Number(a.mode === 'tone') - Number(b.mode === 'tone')
     || Number(isMastered(stateForMode(a.c, a.mode))) - Number(isMastered(stateForMode(b.c, b.mode)))
     || stateForMode(a.c, a.mode).due - stateForMode(b.c, b.mode).due);
-  const queue = [...items, ...fallback].slice(0, limit);
+  const retryItems = [...retries.values()].slice(0, limit);
+  const queue = [...[...items, ...fallback].slice(0, limit - retryItems.length), ...retryItems];
   await app.go('mixed', { queue, sessionTitle: kind === 'chapter' ? 'Study chapter' : kind === 'extra' ? 'Extra review' : 'Today’s review' });
 }
 
 function renderToday(root, daily, decks) {
-  const { target, reviews, streak } = daily;
+  const { target, correct, streak } = daily;
   const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_travel_hotel'));
-  const complete = reviews.size >= target;
+  const complete = correct.size >= target;
   const goal = el('input', { type: 'number', min: 1, max: 500, value: target, required: '', inputmode: 'numeric', 'aria-label': 'Daily review goal' });
   const settings = el('details', { class: 'goal-settings' }, el('summary', {}, 'Change goal'),
     el('form', { class: 'goal-form', onsubmit: async event => {
       event.preventDefault();
       await DB.setDailyGoal(goal.valueAsNumber, reviewDay());
       await render();
-    } }, el('label', {}, 'Reviews per day', goal), el('button', { class: 'btn', type: 'submit' }, 'Save')));
-  const progress = mediaProgress(Math.min(100, 100 * reviews.size / target), 'Daily review progress');
+    } }, el('label', {}, 'Correct answers per day', goal), el('button', { class: 'btn', type: 'submit' }, 'Save')));
+  const progress = mediaProgress(Math.min(100, 100 * correct.size / target), 'Daily review progress');
   progress.classList.toggle('ready', complete);
   root.append(el('section', { class: 'deck home-section today-section' },
     el('div', { class: 'today-heading' }, el('h2', {}, 'Today'),
       el('span', { class: 'pill' }, `${streak}-day streak`)),
-    el('p', { class: 'today-count' }, `${reviews.size} / ${target} reviews`, complete ? ' · Goal complete' : ''),
+    el('p', { class: 'today-count' }, `${correct.size} / ${target} correct`, complete ? ' · Goal complete' : ''),
     progress,
     el('button', { class: 'btn primary', type: 'button', onclick: () => startDailyReview(chapter?.id, complete ? 'extra' : 'today') },
       complete ? 'Review extra' : 'Continue today'),

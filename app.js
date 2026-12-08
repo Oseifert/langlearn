@@ -87,7 +87,7 @@ const DB = (() => {
       });
     },
     async putCard(c) { return tx('cards', 'readwrite', t => t.objectStore('cards').put(c)); },
-    async putReview(card, mode, date) {
+    async putReview(card, mode, date, wasCorrect) {
       return tx(['cards', 'meta'], 'readwrite', t => {
         t.objectStore('cards').put(card);
         const meta = t.objectStore('meta');
@@ -95,9 +95,13 @@ const DB = (() => {
         const goal = meta.get('dailyGoal');
         const day = meta.get(k);
         day.onsuccess = () => {
-          const reviews = new Set(day.result?.v.reviews || []);
-          reviews.add(reviewKey(card, mode));
-          meta.put({ k, v: { reviews: [...reviews], goal: goal.result?.v ?? DEFAULT_DAILY_GOAL } });
+          const correct = new Set(day.result?.v.correct || []);
+          const missed = new Set(day.result?.v.missed || []);
+          const key = reviewKey(card, mode);
+          missed.delete(key);
+          if (wasCorrect) correct.add(key);
+          else if (!correct.has(key)) missed.add(key);
+          meta.put({ k, v: { correct: [...correct], missed: [...missed], goal: goal.result?.v ?? DEFAULT_DAILY_GOAL } });
         };
       });
     },
@@ -479,7 +483,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v107 · travel and hotels';
+const BUILD = 'v108 · daily correct-answer goal';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -714,9 +718,9 @@ async function buildQueue({ mode, deckId, cram, dir }) {
 }
 // Persist a just-graded card: stamp updatedAt (for cross-device merge) and
 // trigger a debounced GitHub backup if a token is configured.
-async function saveGraded(c, mode) {
+async function saveGraded(c, mode, wasCorrect) {
   c.updatedAt = now();
-  await DB.putReview(c, mode, reviewDay(new Date(c.updatedAt)));
+  await DB.putReview(c, mode, reviewDay(new Date(c.updatedAt)), wasCorrect);
   if (window.YukaSync) YukaSync.scheduleBackup();
 }
 
@@ -1093,7 +1097,7 @@ async function renderPractice(root, params) {
       c.movieKnowledge = { known: null, updatedAt: Math.max(now(), c.movieKnowledge.updatedAt + 1) };
     }
     try {
-      await saveGraded(c, dir);
+      await saveGraded(c, dir, g > 0);
     } finally {
       saving = false;
     }
@@ -1203,7 +1207,7 @@ async function renderToneDrill(root, params) {
       const allCorrect = picks.every((p, k) => p === answers[k]);
       if (allCorrect) hits++; else misses++;
       c.toneState = schedule(c.toneState, allCorrect ? 2 : 0);
-      await saveGraded(c, 'tone');
+      await saveGraded(c, 'tone', allCorrect);
       if (!allCorrect) queue.push(c);
       render();
       // show the correct answer and wait for the user to tap Next so they have
@@ -1263,6 +1267,8 @@ async function renderMixedReview(root, params) {
   const queue = params.queue || shuffle(items);
   if (!queue.length) { root.append(doneScreen('Nothing to review 🎉', {})); return; }
 
+  const sessionSize = queue.length;
+  const progressLabel = () => params.queue ? `${good} / ${sessionSize} correct` : `${i + 1} / ${queue.length}`;
   let i = 0, good = 0, again = 0;
   const stage = el('div', { class: 'stage' });
   root.append(stage);
@@ -1294,7 +1300,7 @@ async function renderMixedReview(root, params) {
     function render() {
       stage.innerHTML = '';
       stage.append(el('div', { class: 'progress-row' },
-        el('span', {}, `${i + 1} / ${queue.length}`),
+        el('span', {}, progressLabel()),
         el('span', {}, `${dirLabel} · next ${fmtDue(stateForMode(c, dir).due)}`)));
       const card = el('div', { class: 'card', onclick: reveal });
       if (!revealed) {
@@ -1344,8 +1350,8 @@ async function renderMixedReview(root, params) {
           if (it && it.c && it.c.id === c.id && it.mode === 'zh2en') { queue.splice(k, 1); k--; }
         }
       }
-      await saveGraded(c, dir);
-      advance(g > 0, g === 0 && !params.queue ? item : null);
+      await saveGraded(c, dir, g > 0);
+      advance(g > 0, g === 0 ? item : null);
     }
   }
 
@@ -1360,7 +1366,7 @@ async function renderMixedReview(root, params) {
     render();
     function render() {
       stage.innerHTML = '';
-      stage.append(el('div', { class: 'progress-row' }, el('span', {}, `${i + 1} / ${queue.length}`), el('span', {}, `🎵 ${c.meaning}`)));
+      stage.append(el('div', { class: 'progress-row' }, el('span', {}, progressLabel()), el('span', {}, `🎵 ${c.meaning}`)));
       const wrap = el('div', { class: 'card', style: 'min-height:26vh' });
       wrap.append(el('div', { class: 'drill-word' }, bare.join('')));
       wrap.append(el('div', { class: 'syllable-tones' }, ...bare.map((s, k) => {
@@ -1394,7 +1400,7 @@ async function renderMixedReview(root, params) {
       locked = true;
       const allCorrect = picks.every((p, k) => p === answers[k]);
       c.toneState = schedule(c.toneState, allCorrect ? 2 : 0);
-      await saveGraded(c, 'tone');
+      await saveGraded(c, 'tone', allCorrect);
       render();
       const q = stage.querySelector('.drill-q');
       if (q) q.textContent = allCorrect ? '✓ correct' : 'answer: ' + syls.join(' ');
@@ -1404,7 +1410,7 @@ async function renderMixedReview(root, params) {
       maybeAutoplay(c);
       const next = el('div', { class: 'grade grade1' },
         el('button', { class: 'easy', onclick: () => advance(allCorrect, allCorrect ? null : item) },
-          el('span', {}, i + 1 >= queue.length ? 'Finish' : 'Next →')));
+          el('span', {}, allCorrect && i + 1 >= queue.length ? 'Finish' : 'Next →')));
       stage.append(next);
     }
   }
