@@ -237,3 +237,20 @@ button.movie-word-content{cursor:pointer}
 .caption-row p{margin:.15rem 0 0}
 .caption-details{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums}
 .caption-details .movie-link{margin:0;text-decoration:underline;text-underline-offset:.15em}
+
+.home-section{cursor:default}
+.home-section:active{transform:none}
+.home-section h2{margin:0;font-size:1.1rem}
+.today-heading{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.today-heading .pill{font-size:.8rem}
+.today-count{margin:.65rem 0 .2rem}
+.today-section>.btn{margin-top:1rem}
+.goal-settings,.all-decks{margin-top:.8rem}
+.goal-settings summary,.all-decks summary{cursor:pointer;color:var(--text);padding:.45rem 0}
+.goal-form,.class-actions{display:flex;align-items:end;gap:.55rem;margin-top:.65rem}
+.goal-form .btn{width:auto}
+.chapter-pick,.chapter-form label{display:grid;gap:.4rem;margin:.65rem 0}
+.goal-form label{display:grid;gap:.3rem}
+.goal-form input,.chapter-form input,.chapter-form textarea,.chapter-pick select{width:100%;color:var(--text);background:var(--panel2);border:1px solid var(--line);padding:.65rem;border-radius:.55rem;font:inherit}
+.goal-form input{max-width:9rem}
+.chapter-form textarea{resize:vertical}

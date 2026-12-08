@@ -87,6 +87,31 @@ const DB = (() => {
       });
     },
     async putCard(c) { return tx('cards', 'readwrite', t => t.objectStore('cards').put(c)); },
+    async putReview(card, mode, date) {
+      return tx(['cards', 'meta'], 'readwrite', t => {
+        t.objectStore('cards').put(card);
+        const meta = t.objectStore('meta');
+        const k = 'reviewDay:' + date;
+        const goal = meta.get('dailyGoal');
+        const day = meta.get(k);
+        day.onsuccess = () => {
+          const reviews = new Set(day.result?.v.reviews || []);
+          reviews.add(reviewKey(card, mode));
+          meta.put({ k, v: { reviews: [...reviews], goal: goal.result?.v ?? DEFAULT_DAILY_GOAL } });
+        };
+      });
+    },
+    async setDailyGoal(goal, date) {
+      return tx('meta', 'readwrite', t => {
+        const meta = t.objectStore('meta');
+        meta.put({ k: 'dailyGoal', v: goal });
+        const k = 'reviewDay:' + date;
+        const request = meta.get(k);
+        request.onsuccess = () => {
+          if (request.result) meta.put({ k, v: { ...request.result.v, goal } });
+        };
+      });
+    },
     async deleteCards(ids) { return tx('cards', 'readwrite', t => { const s = t.objectStore('cards'); ids.forEach(id => s.delete(id)); }); },
     async getMeta(k) { let v; await tx('meta', 'readonly', t => { t.objectStore('meta').get(k).onsuccess = e => (v = e.target.result); }); return v ? v.v : undefined; },
     async setMeta(k, v) { return tx('meta', 'readwrite', t => t.objectStore('meta').put({ k, v })); },
@@ -399,6 +424,7 @@ async function render() {
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
   if (view === 'movies' || view === 'movie') return renderMovies(root, params?.step);
   if (view === 'home') return renderHome(root);
+  if (view === 'chapter-import') return renderChapterImport(root);
   if (view === 'deck') return renderDeck(root, params.deckId);
   if (view === 'practice') return renderPractice(root, params);
   if (view === 'learn') return renderLearn(root, params);
@@ -453,7 +479,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v105 · subtitle timestamps';
+const BUILD = 'v106 · daily review';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -483,12 +509,13 @@ async function renderHome(root) {
   // missing or malformed at the source.
   decks.sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
   const arch = await getArchived();
-  const all = await DB.allCards();
+  const [all, daily] = await Promise.all([DB.allCards(), dailySummary()]);
   if (app.cur() !== frame) return;
   const activeAll = all.filter(c => c.deckId !== MOVIE_DECK_ID && !arch.has(c.deckId));
   const byDeck = new Map();
   for (const c of all) { if (!byDeck.has(c.deckId)) byDeck.set(c.deckId, []); byDeck.get(c.deckId).push(c); }
 
+  renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)));
   if (!decks.length) {
     root.append(el('div', { class: 'empty' },
       el('div', { class: 'big' }, '📚'),
@@ -514,8 +541,9 @@ async function renderHome(root) {
     el('div', { class: 'sub' }, 'Mixed across every deck — EN→中 + tones (中→EN is covered by EN→中)'),
     el('div', { class: 'bar' }, el('i', { style: `width:${totals.total ? Math.round(100 * totals.mastered / totals.total) : 0}%` })),
     reviewStats);
-  root.append(reviewCard);
-  root.append(el('div', { class: 'hint' }, 'Or pick a single upload to focus on:'));
+  const catalog = el('details', { class: 'all-decks' }, el('summary', {}, 'All decks'));
+  root.append(catalog);
+  catalog.append(reviewCard);
 
   const activeDecks = decks.filter(d => !arch.has(d.id));
   const archivedDecks = decks.filter(d => arch.has(d.id));
@@ -532,7 +560,7 @@ async function renderHome(root) {
       el('span', { class: 'pill due' }, `${sMet.due} due`),
       el('span', { class: 'pill mastered' }, `${s.wordsMastered} mastered`));
     if (ms.unseen > 0) pills.append(el('span', { class: 'pill', style: 'background:var(--accent);color:#fff' }, `${ms.unseen} new`));
-    root.append(el('div', { class: 'deck', onclick: () => app.go('deck', { deckId: d.id }) },
+    catalog.append(el('div', { class: 'deck', onclick: () => app.go('deck', { deckId: d.id }) },
       el('h3', {}, d.title),
       el('div', { class: 'sub' }, d.source || ''),
       el('div', { class: 'bar' }, el('i', { style: `width:${pct}%` })),
@@ -542,7 +570,7 @@ async function renderHome(root) {
   for (const d of activeDecks) renderDeckCard(d);
 
   if (archivedDecks.length) {
-    root.append(el('div', { class: 'hint', style: 'margin-top:1.2rem;opacity:.7' },
+    catalog.append(el('div', { class: 'hint', style: 'margin-top:1.2rem;opacity:.7' },
       `📦 Archived (${archivedDecks.length}) — hidden from Review Everything, progress kept`));
     for (const d of archivedDecks) {
       const cards = byDeck.get(d.id) || [];
@@ -686,9 +714,9 @@ async function buildQueue({ mode, deckId, cram, dir }) {
 }
 // Persist a just-graded card: stamp updatedAt (for cross-device merge) and
 // trigger a debounced GitHub backup if a token is configured.
-async function saveGraded(c) {
+async function saveGraded(c, mode) {
   c.updatedAt = now();
-  await DB.putCard(c);
+  await DB.putReview(c, mode, reviewDay(new Date(c.updatedAt)));
   if (window.YukaSync) YukaSync.scheduleBackup();
 }
 
@@ -1065,7 +1093,7 @@ async function renderPractice(root, params) {
       c.movieKnowledge = { known: null, updatedAt: Math.max(now(), c.movieKnowledge.updatedAt + 1) };
     }
     try {
-      await saveGraded(c);
+      await saveGraded(c, dir);
     } finally {
       saving = false;
     }
@@ -1175,7 +1203,7 @@ async function renderToneDrill(root, params) {
       const allCorrect = picks.every((p, k) => p === answers[k]);
       if (allCorrect) hits++; else misses++;
       c.toneState = schedule(c.toneState, allCorrect ? 2 : 0);
-      await saveGraded(c);
+      await saveGraded(c, 'tone');
       if (!allCorrect) queue.push(c);
       render();
       // show the correct answer and wait for the user to tap Next so they have
@@ -1204,8 +1232,8 @@ async function renderMixedReview(root, params) {
   // otherwise the global cross-deck Review Everything.
   const scoped = !!params.deckId;
   const deck = scoped ? await DB.getDeck(params.deckId) : null;
-  $('#title').textContent = scoped ? `${deck ? deck.title : 'Deck'} · due (all modes)` : 'Review All · mixed';
-  const cards = scoped ? await DB.cardsFor(params.deckId) : await activeCards();
+  $('#title').textContent = params.sessionTitle || (scoped ? `${deck ? deck.title : 'Deck'} · due (all modes)` : 'Review All · mixed');
+  const cards = params.queue ? [] : scoped ? await DB.cardsFor(params.deckId) : await activeCards();
   cards.forEach(ensureStates);
   // Only review words you've MET — unseen cards wait for a Learn batch, so a
   // huge deck's un-introduced words never flood Review All.
@@ -1232,7 +1260,7 @@ async function renderMixedReview(root, params) {
     pool.sort((a, b) => (stateForMode(a.c, a.mode).ease) - (stateForMode(b.c, b.mode).ease));
     items = pool.slice(0, 30);
   }
-  const queue = shuffle(items);
+  const queue = params.queue || shuffle(items);
   if (!queue.length) { root.append(doneScreen('Nothing to review 🎉', {})); return; }
 
   let i = 0, good = 0, again = 0;
@@ -1261,7 +1289,7 @@ async function renderMixedReview(root, params) {
     const { c, mode } = item;
     const dir = mode; // 'zh2en' | 'en2zh'
     const dirLabel = dir === 'en2zh' ? 'EN→中' : '中→EN';
-    let revealed = false;
+    let revealed = false, saving = false;
     render();
     function render() {
       stage.innerHTML = '';
@@ -1302,6 +1330,9 @@ async function renderMixedReview(root, params) {
     }
     function reveal() { if (!revealed) { revealed = true; render(); } }
     async function grade0(g) {
+      if (saving) return;
+      saving = true;
+      if (params.queue && !isMet(c)) introduce(c);
       if (dir === 'en2zh') c.enZhState = schedule(c.enZhState, g);
       else c.zhEnState = schedule(c.zhEnState, g);
       // Passing EN→中 also credits 中→EN for the same card. Beyond scheduling,
@@ -1313,8 +1344,8 @@ async function renderMixedReview(root, params) {
           if (it && it.c && it.c.id === c.id && it.mode === 'zh2en') { queue.splice(k, 1); k--; }
         }
       }
-      await saveGraded(c);
-      advance(g > 0, g === 0 ? item : null);
+      await saveGraded(c, dir);
+      advance(g > 0, g === 0 && !params.queue ? item : null);
     }
   }
 
@@ -1363,7 +1394,7 @@ async function renderMixedReview(root, params) {
       locked = true;
       const allCorrect = picks.every((p, k) => p === answers[k]);
       c.toneState = schedule(c.toneState, allCorrect ? 2 : 0);
-      await saveGraded(c);
+      await saveGraded(c, 'tone');
       render();
       const q = stage.querySelector('.drill-q');
       if (q) q.textContent = allCorrect ? '✓ correct' : 'answer: ' + syls.join(' ');
