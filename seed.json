@@ -1,7 +1,431 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-04T18:00:53.907925+00:00",
+  "generatedAt": "2026-12-08T04:46:07.906Z",
   "decks": [
+    {
+      "id": "hw_travel_hotel",
+      "title": "Travel and Hotels",
+      "source": "Class vocabulary",
+      "createdAt": "2026-12-08T04:46:07.906Z",
+      "cards": [
+        {
+          "id": "c_8d15b89bc581",
+          "front": "chūchāi",
+          "pinyin": "chūchāi",
+          "meaning": "to go on a business trip",
+          "hanzi": "出差",
+          "tones": [
+            1,
+            1
+          ],
+          "syllables": [
+            "chū",
+            "chāi"
+          ]
+        },
+        {
+          "id": "c_3d1113e98186",
+          "front": "lǚxíng",
+          "pinyin": "lǚxíng",
+          "meaning": "to travel; a trip",
+          "hanzi": "旅行",
+          "tones": [
+            3,
+            2
+          ],
+          "syllables": [
+            "lǚ",
+            "xíng"
+          ]
+        },
+        {
+          "id": "c_dc1e05bf2649",
+          "front": "lǚxíngshè",
+          "pinyin": "lǚxíngshè",
+          "meaning": "travel agency",
+          "hanzi": "旅行社",
+          "tones": [
+            3,
+            2,
+            4
+          ],
+          "syllables": [
+            "lǚ",
+            "xíng",
+            "shè"
+          ]
+        },
+        {
+          "id": "c_7736124e8a41",
+          "front": "dìng",
+          "pinyin": "dìng",
+          "meaning": "to book; to reserve",
+          "hanzi": "订",
+          "tones": [
+            4
+          ],
+          "syllables": [
+            "dìng"
+          ]
+        },
+        {
+          "id": "c_332d7ed7656b",
+          "front": "dānrénfáng",
+          "pinyin": "dānrénfáng",
+          "meaning": "single room",
+          "hanzi": "单人房",
+          "tones": [
+            1,
+            2,
+            2
+          ],
+          "syllables": [
+            "dān",
+            "rén",
+            "fáng"
+          ]
+        },
+        {
+          "id": "c_bde9ed308711",
+          "front": "shuāngrénfáng",
+          "pinyin": "shuāngrénfáng",
+          "meaning": "double room; room for two",
+          "hanzi": "双人房",
+          "tones": [
+            1,
+            2,
+            2
+          ],
+          "syllables": [
+            "shuāng",
+            "rén",
+            "fáng"
+          ]
+        },
+        {
+          "id": "c_e2d6b7788994",
+          "front": "Xīnxīn",
+          "pinyin": "Xīnxīn",
+          "meaning": "Xinxin (a name)",
+          "hanzi": "",
+          "tones": [
+            1,
+            1
+          ],
+          "syllables": [
+            "Xīn",
+            "xīn"
+          ]
+        },
+        {
+          "id": "c_9e84573c86f1",
+          "front": "tàofáng",
+          "pinyin": "tàofáng",
+          "meaning": "suite",
+          "hanzi": "套房",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "tào",
+            "fáng"
+          ]
+        },
+        {
+          "id": "c_dddaba94f0f3",
+          "front": "jīnglǐ",
+          "pinyin": "jīnglǐ",
+          "meaning": "manager",
+          "hanzi": "经理",
+          "tones": [
+            1,
+            3
+          ],
+          "syllables": [
+            "jīng",
+            "lǐ"
+          ]
+        },
+        {
+          "id": "c_00671b8da44a",
+          "front": "dùjià",
+          "pinyin": "dùjià",
+          "meaning": "to go on vacation",
+          "hanzi": "度假",
+          "tones": [
+            4,
+            4
+          ],
+          "syllables": [
+            "dù",
+            "jià"
+          ]
+        },
+        {
+          "id": "c_4cbd4c5670d0",
+          "front": "dàtáng",
+          "pinyin": "dàtáng",
+          "meaning": "lobby",
+          "hanzi": "大堂",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "dà",
+            "táng"
+          ]
+        },
+        {
+          "id": "c_e5cb0df24edb",
+          "front": "qiántái",
+          "pinyin": "qiántái",
+          "meaning": "front desk; reception",
+          "hanzi": "前台",
+          "tones": [
+            2,
+            2
+          ],
+          "syllables": [
+            "qián",
+            "tái"
+          ]
+        },
+        {
+          "id": "c_e2dedd8484ac",
+          "front": "kèrén",
+          "pinyin": "kèrén",
+          "meaning": "guest; customer",
+          "hanzi": "客人",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "kèr",
+            "én"
+          ]
+        },
+        {
+          "id": "c_a4ebdb944ce1",
+          "front": "dēngjì",
+          "pinyin": "dēngjì",
+          "meaning": "to register; to check in",
+          "hanzi": "登记",
+          "tones": [
+            1,
+            4
+          ],
+          "syllables": [
+            "dēng",
+            "jì"
+          ]
+        },
+        {
+          "id": "c_5a65aaf79d5d",
+          "front": "zhèngjiàn",
+          "pinyin": "zhèngjiàn",
+          "meaning": "identification document; credentials",
+          "hanzi": "证件",
+          "tones": [
+            4,
+            4
+          ],
+          "syllables": [
+            "zhèng",
+            "jiàn"
+          ]
+        },
+        {
+          "id": "c_141184e8419e",
+          "front": "jiànshēnfáng",
+          "pinyin": "jiànshēnfáng",
+          "meaning": "gym; fitness room",
+          "hanzi": "健身房",
+          "tones": [
+            4,
+            1,
+            2
+          ],
+          "syllables": [
+            "jiàn",
+            "shēn",
+            "fáng"
+          ]
+        },
+        {
+          "id": "c_3b29fd309148",
+          "front": "xiǎomàibù",
+          "pinyin": "xiǎomàibù",
+          "meaning": "small shop; kiosk",
+          "hanzi": "小卖部",
+          "tones": [
+            3,
+            4,
+            4
+          ],
+          "syllables": [
+            "xiǎo",
+            "mài",
+            "bù"
+          ]
+        },
+        {
+          "id": "c_7c7950b1abc4",
+          "front": "lǐpǐn",
+          "pinyin": "lǐpǐn",
+          "meaning": "gift",
+          "hanzi": "礼品",
+          "tones": [
+            3,
+            3
+          ],
+          "syllables": [
+            "lǐ",
+            "pǐn"
+          ]
+        },
+        {
+          "id": "c_f6e6ea43ed3a",
+          "front": "xíngli",
+          "pinyin": "xíngli",
+          "meaning": "luggage",
+          "hanzi": "行李",
+          "tones": [
+            2,
+            5
+          ],
+          "syllables": [
+            "xíng",
+            "li"
+          ]
+        },
+        {
+          "id": "c_ff786e3653e0",
+          "front": "shēnfènzhèng",
+          "pinyin": "shēnfènzhèng",
+          "meaning": "identity card",
+          "hanzi": "身份证",
+          "tones": [
+            1,
+            4,
+            4
+          ],
+          "syllables": [
+            "shēn",
+            "fèn",
+            "zhèng"
+          ]
+        },
+        {
+          "id": "c_7bb994e4c6f1",
+          "front": "xìnyòngkǎ",
+          "pinyin": "xìnyòngkǎ",
+          "meaning": "credit card",
+          "hanzi": "信用卡",
+          "tones": [
+            4,
+            4,
+            3
+          ],
+          "syllables": [
+            "xìn",
+            "yòng",
+            "kǎ"
+          ]
+        },
+        {
+          "id": "c_2a9e85af11e2",
+          "front": "zhàoxiàngjī",
+          "pinyin": "zhàoxiàngjī",
+          "meaning": "camera",
+          "hanzi": "照相机",
+          "tones": [
+            4,
+            4,
+            1
+          ],
+          "syllables": [
+            "zhào",
+            "xiàng",
+            "jī"
+          ]
+        },
+        {
+          "id": "c_eb73d9cb95e9",
+          "front": "xiànjīn",
+          "pinyin": "xiànjīn",
+          "meaning": "cash",
+          "hanzi": "现金",
+          "tones": [
+            4,
+            1
+          ],
+          "syllables": [
+            "xiàn",
+            "jīn"
+          ]
+        },
+        {
+          "id": "c_9aa1cafd7fb9",
+          "front": "kèfáng fúwùyuán",
+          "pinyin": "kèfáng fúwùyuán",
+          "meaning": "hotel room attendant",
+          "hanzi": "客房服务员",
+          "tones": [
+            4,
+            2,
+            2,
+            4,
+            2
+          ],
+          "syllables": [
+            "kè",
+            "fáng",
+            "fú",
+            "wù",
+            "yuán"
+          ]
+        },
+        {
+          "id": "c_8cc03893f5ce",
+          "front": "qīngjiégōng",
+          "pinyin": "qīngjiégōng",
+          "meaning": "cleaner; janitor",
+          "hanzi": "清洁工",
+          "tones": [
+            1,
+            2,
+            1
+          ],
+          "syllables": [
+            "qīng",
+            "jié",
+            "gōng"
+          ]
+        },
+        {
+          "id": "c_dffb259e134d",
+          "front": "dàtáng jīnglǐ",
+          "pinyin": "dàtáng jīnglǐ",
+          "meaning": "lobby manager",
+          "hanzi": "大堂经理",
+          "tones": [
+            4,
+            2,
+            1,
+            3
+          ],
+          "syllables": [
+            "dà",
+            "táng",
+            "jīng",
+            "lǐ"
+          ]
+        }
+      ]
+    },
     {
       "id": "wk_2026_45",
       "title": "Week of Nov 02 – 08",
