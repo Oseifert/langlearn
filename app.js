@@ -93,6 +93,7 @@ const DB = (() => {
         const meta = t.objectStore('meta');
         const k = 'reviewDay:' + date;
         const goal = meta.get('dailyGoal');
+        const changed = meta.get('dailyGoalUpdated');
         const day = meta.get(k);
         day.onsuccess = () => {
           const correct = new Set(day.result?.v.correct || []);
@@ -101,18 +102,66 @@ const DB = (() => {
           missed.delete(key);
           if (wasCorrect) correct.add(key);
           else if (!correct.has(key)) missed.add(key);
-          meta.put({ k, v: { correct: [...correct], missed: [...missed], goal: goal.result?.v ?? DEFAULT_DAILY_GOAL } });
+          meta.put({ k, v: { correct: [...correct], missed: [...missed], goal: goal.result?.v ?? DEFAULT_DAILY_GOAL, goalUpdatedAt: changed.result?.v || 0 } });
         };
+      });
+    },
+    async dailyBackup() {
+      const days = {};
+      let preference;
+      await tx('meta', 'readonly', t => {
+        const meta = t.objectStore('meta');
+        const goal = meta.get('dailyGoal');
+        const changed = meta.get('dailyGoalUpdated');
+        changed.onsuccess = () => {
+          if (goal.result) preference = { value: goal.result.v, updatedAt: changed.result?.v || 0 };
+        };
+        meta.openCursor(IDBKeyRange.bound('reviewDay:', 'reviewDay:~')).onsuccess = event => {
+          const cursor = event.target.result;
+          if (!cursor) return;
+          days[cursor.key.slice('reviewDay:'.length)] = cursor.value.v;
+          cursor.continue();
+        };
+      });
+      return { days, preference };
+    },
+    async mergeDailyBackup(backup) {
+      if (!backup) return;
+      return tx('meta', 'readwrite', t => {
+        const meta = t.objectStore('meta');
+        if (backup.preference) {
+          const localGoal = meta.get('dailyGoal');
+          const localChanged = meta.get('dailyGoalUpdated');
+          localChanged.onsuccess = () => {
+            const { value, updatedAt } = backup.preference;
+            if (Number.isInteger(value) && value >= 1 && value <= 500
+                && (!localGoal.result || updatedAt > (localChanged.result?.v || 0))) {
+              meta.put({ k: 'dailyGoal', v: value });
+              meta.put({ k: 'dailyGoalUpdated', v: updatedAt });
+            }
+          };
+        }
+        for (const [date, remote] of Object.entries(backup.days || {})) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !remote) continue;
+          const k = 'reviewDay:' + date;
+          const request = meta.get(k);
+          request.onsuccess = () => {
+            const local = request.result?.v;
+            meta.put({ k, v: mergeReviewDay(local, remote) });
+          };
+        }
       });
     },
     async setDailyGoal(goal, date) {
       return tx('meta', 'readwrite', t => {
         const meta = t.objectStore('meta');
         meta.put({ k: 'dailyGoal', v: goal });
+        const goalUpdatedAt = now();
+        meta.put({ k: 'dailyGoalUpdated', v: goalUpdatedAt });
         const k = 'reviewDay:' + date;
         const request = meta.get(k);
         request.onsuccess = () => {
-          if (request.result) meta.put({ k, v: { ...request.result.v, goal } });
+          if (request.result) meta.put({ k, v: { ...request.result.v, goal, goalUpdatedAt } });
         };
       });
     },
@@ -446,10 +495,13 @@ async function renderSettings(root) {
 
   const wrap = el('div', { class: 'settings' });
   wrap.append(el('p', { class: 'hint' },
-    'Your progress backs up automatically to your private GitHub repo so it survives phone wipes, reinstalls, and new devices.'));
+    'GitHub backup restores synced progress on a new device.'));
 
+  const syncMode = await YukaSync.syncMode();
   const status = el('div', { class: 'sync-status' },
-    hasTok ? `✅ Backup on · last: ${lastStr}` : '⚠️ Not set up yet — paste your token below.');
+    hasTok ? `${syncMode === 'private' ? 'Private sync' : 'Flashcard backup'} · last: ${lastStr}` : 'Set up GitHub sync with a token.');
+  wrap.append(el('p', { class: 'hint' },
+    'To sync daily correct answers and streaks, use a token with Contents read and write access to the private langlearn-progress repository.'));
   wrap.append(status);
 
   const input = el('input', { type: 'password', id: 'tokenInput', placeholder: 'GitHub token (ghp_… or github_pat_…)', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
@@ -462,9 +514,10 @@ async function renderSettings(root) {
     saveBtn.disabled = true; saveBtn.textContent = 'Checking…';
     const ok = await YukaSync.testToken(v);
     if (!ok) { toast('Token rejected by GitHub'); saveBtn.disabled = false; saveBtn.textContent = 'Save token'; return; }
-    await YukaSync.setToken(v);
+    await YukaSync.setToken(v, ok);
     toast('Token saved — backing up…');
-    await YukaSync.backupNow();
+    const result = await YukaSync.backupNow();
+    toast(result.ok ? 'Synced' : 'Sync failed. Check token permissions.');
     render();
   } }, 'Save token');
   wrap.append(saveBtn);
@@ -483,7 +536,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v108 · daily correct-answer goal';
+const BUILD = 'v109 · private daily sync';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date

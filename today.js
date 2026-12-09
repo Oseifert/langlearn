@@ -11,6 +11,21 @@ function reviewKey(card, mode) {
   return card.id + ':' + mode;
 }
 
+function mergeReviewDay(local, remote) {
+  if (!local) return remote;
+  const localAt = local.goalUpdatedAt || 0;
+  const remoteAt = remote.goalUpdatedAt || 0;
+  const goal = localAt === remoteAt ? Math.min(local.goal, remote.goal)
+    : localAt > remoteAt ? local.goal : remote.goal;
+  const result = { goal, goalUpdatedAt: Math.max(localAt, remoteAt) };
+  if (!local.correct && !remote.correct) {
+    return { ...result, reviews: [...new Set([...(local.reviews || []), ...(remote.reviews || [])])] };
+  }
+  const correct = new Set([...(local.correct || []), ...(remote.correct || [])]);
+  const missed = new Set([...(local.missed || []), ...(remote.missed || [])]);
+  return { ...result, correct: [...correct], missed: [...missed].filter(key => !correct.has(key)) };
+}
+
 async function dailySummary() {
   const date = new Date();
   const [goal, day, chapter] = await Promise.all([
@@ -95,6 +110,7 @@ function renderToday(root, daily, decks) {
     el('form', { class: 'goal-form', onsubmit: async event => {
       event.preventDefault();
       await DB.setDailyGoal(goal.valueAsNumber, reviewDay());
+      window.YukaSync?.scheduleBackup();
       await render();
     } }, el('label', {}, 'Correct answers per day', goal), el('button', { class: 'btn', type: 'submit' }, 'Save')));
   const progress = mediaProgress(Math.min(100, 100 * correct.size / target), 'Daily review progress');
