@@ -1,7 +1,258 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T04:52:43.748Z",
+  "generatedAt": "2026-12-10T23:06:59.568Z",
   "decks": [
+    {
+      "id": "hw_20261210_class",
+      "title": "Messages and Everyday Services",
+      "source": "Class vocabulary",
+      "createdAt": "2026-12-10T23:06:59.568Z",
+      "cards": [
+        {
+          "id": "c_64a9cf4e00f4",
+          "front": "qīngjié",
+          "pinyin": "qīngjié",
+          "meaning": "to clean",
+          "hanzi": "清洁",
+          "tones": [
+            1,
+            2
+          ],
+          "syllables": [
+            "qīng",
+            "jié"
+          ]
+        },
+        {
+          "id": "c_3d5179631add",
+          "front": "sòng",
+          "pinyin": "sòng",
+          "meaning": "to deliver; to take someone somewhere",
+          "hanzi": "送",
+          "tones": [
+            4
+          ],
+          "syllables": [
+            "sòng"
+          ]
+        },
+        {
+          "id": "c_ddae265e2d39",
+          "front": "kèfáng",
+          "pinyin": "kèfáng",
+          "meaning": "guest room; hotel room",
+          "hanzi": "客房",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "kè",
+            "fáng"
+          ]
+        },
+        {
+          "id": "c_264082ffca11",
+          "front": "xiě xìn",
+          "pinyin": "xiě xìn",
+          "meaning": "to write a letter",
+          "hanzi": "写信",
+          "tones": [
+            3,
+            4
+          ],
+          "syllables": [
+            "xiě",
+            "xìn"
+          ]
+        },
+        {
+          "id": "c_fb02f3625b8a",
+          "front": "xiě diànzǐ yóujiàn",
+          "pinyin": "xiě diànzǐ yóujiàn",
+          "meaning": "to write an email",
+          "hanzi": "写电子邮件",
+          "tones": [
+            3,
+            4,
+            3,
+            2,
+            4
+          ],
+          "syllables": [
+            "xiě",
+            "diàn",
+            "zǐ",
+            "yóu",
+            "jiàn"
+          ]
+        },
+        {
+          "id": "c_07cba920763f",
+          "front": "fā",
+          "pinyin": "fā",
+          "meaning": "to send (a message or email)",
+          "hanzi": "发",
+          "tones": [
+            1
+          ],
+          "syllables": [
+            "fā"
+          ]
+        },
+        {
+          "id": "c_d2a8226a2831",
+          "front": "duǎnxìn",
+          "pinyin": "duǎnxìn",
+          "meaning": "text message",
+          "hanzi": "短信",
+          "tones": [
+            3,
+            4
+          ],
+          "syllables": [
+            "duǎn",
+            "xìn"
+          ]
+        },
+        {
+          "id": "c_98bd063bfcae",
+          "front": "fā duǎnxìn gěi",
+          "pinyin": "fā duǎnxìn gěi",
+          "meaning": "to send a text message to someone",
+          "hanzi": "发短信给",
+          "tones": [
+            1,
+            3,
+            4,
+            3
+          ],
+          "syllables": [
+            "fā",
+            "duǎn",
+            "xìn",
+            "gěi"
+          ]
+        },
+        {
+          "id": "c_e4576f4685ff",
+          "front": "shōudào",
+          "pinyin": "shōudào",
+          "meaning": "to receive",
+          "hanzi": "收到",
+          "tones": [
+            1,
+            4
+          ],
+          "syllables": [
+            "shōu",
+            "dào"
+          ]
+        },
+        {
+          "id": "c_c84fa6bf1c11",
+          "front": "huí",
+          "pinyin": "huí",
+          "meaning": "to reply (to a message)",
+          "hanzi": "回",
+          "tones": [
+            2
+          ],
+          "syllables": [
+            "huí"
+          ]
+        },
+        {
+          "id": "c_d374edf2b647",
+          "front": "huòshì",
+          "pinyin": "huòshì",
+          "meaning": "or; alternatively",
+          "hanzi": "或是",
+          "tones": [
+            4,
+            4
+          ],
+          "syllables": [
+            "huò",
+            "shì"
+          ]
+        },
+        {
+          "id": "c_bef07a51f7b8",
+          "front": "fēng",
+          "pinyin": "fēng",
+          "meaning": "measure word for letters and emails",
+          "hanzi": "封",
+          "tones": [
+            1
+          ],
+          "syllables": [
+            "fēng"
+          ]
+        },
+        {
+          "id": "c_d1078aa61273",
+          "front": "kèhù",
+          "pinyin": "kèhù",
+          "meaning": "client; customer",
+          "hanzi": "客户",
+          "tones": [
+            4,
+            4
+          ],
+          "syllables": [
+            "kè",
+            "hù"
+          ]
+        },
+        {
+          "id": "c_443d1a1b44a6",
+          "front": "jiào chē",
+          "pinyin": "jiào chē",
+          "meaning": "to call or book a ride",
+          "hanzi": "叫车",
+          "tones": [
+            4,
+            1
+          ],
+          "syllables": [
+            "jiào",
+            "chē"
+          ]
+        },
+        {
+          "id": "c_8032a54ef6d4",
+          "front": "shuākǎ",
+          "pinyin": "shuākǎ",
+          "meaning": "to pay by card",
+          "hanzi": "刷卡",
+          "tones": [
+            1,
+            3
+          ],
+          "syllables": [
+            "shuā",
+            "kǎ"
+          ],
+          "notes": "yòng kǎ also means to use a card."
+        },
+        {
+          "id": "c_8605a4e5e835",
+          "front": "huídá",
+          "pinyin": "huídá",
+          "meaning": "to answer; to reply to a question",
+          "hanzi": "回答",
+          "tones": [
+            2,
+            2
+          ],
+          "syllables": [
+            "huí",
+            "dá"
+          ]
+        }
+      ]
+    },
     {
       "id": "hw_travel_hotel",
       "title": "Travel and Hotels",
