@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=110', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=111', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=110', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=111', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -123,19 +123,28 @@ async function renderMovies(root, step) {
     if (title) renderMovieDetail(root, title, resolveWord);
     return;
   }
-  root.append(el('p', { class: 'hint' }, 'Follow the 41 steps to Nirvana in Fire. A title is ready at 90% estimated word coverage.'));
-  const list = el('ol', { class: 'movie-list' });
+  root.append(el('p', { class: 'hint' }, 'Try the extra lower-intermediate lessons before moving on to films. The percentage estimates vocabulary coverage.'));
+  let list = el('ol', { class: 'movie-list' });
+  let inLowerIntermediate = false;
+  root.append(list);
   for (const title of path) {
+    const lowerIntermediate = title.collection === 'lower-intermediate';
+    if (lowerIntermediate !== inLowerIntermediate) {
+      inLowerIntermediate = lowerIntermediate;
+      list = lowerIntermediate ? el('ul', { class: 'movie-list' })
+        : el('ol', { class: 'movie-list', start: title.step });
+      root.append(el('h2', {}, lowerIntermediate ? 'Lower-intermediate listening' : 'Continue to films'), list);
+    }
     const coverage = movieCoverage((title.words || []).map(resolveWord));
     const status = coverage === null ? 'Coverage pending' : `${moviePercent(coverage)} known`;
     list.append(el('li', {},
       el('button', { class: 'deck movie-entry', type: 'button', onclick: () => app.go('movie', { step: title.step }) },
-        el('span', { class: 'movie-step' }, title.step),
+        lowerIntermediate ? null : el('span', { class: 'movie-step' }, title.step),
         el('span', { class: 'media-entry-copy' }, el('strong', {}, title.title),
           el('span', { class: 'sub' }, status, coverage >= MOVIE_READY ? ' · Ready to watch' : ''),
           mediaProgress(coverage, 'Estimated dialogue word coverage')))));
   }
-  root.append(list, movieLink('https://hanzimatic.com/blog/posts/chinese-media-difficulty-and-learning-paths/', 'Original learning path'));
+  root.append(movieLink('https://hanzimatic.com/blog/posts/chinese-media-difficulty-and-learning-paths/', 'Original learning path'));
 }
 
 async function renderSongs(root, id) {
@@ -174,7 +183,7 @@ function renderMovieDetail(root, title, resolveWord) {
   const isSong = !!title.artist;
   const words = (title.words || []).map(resolveWord);
   const coverage = movieCoverage(words);
-  root.append(el('h2', { class: 'movie-title' }, title.title), el('p', { class: 'hint' }, isSong ? title.artist : `Step ${title.step} of 41`));
+  root.append(el('h2', { class: 'movie-title' }, title.title), el('p', { class: 'hint' }, isSong ? title.artist : title.collection === 'lower-intermediate' ? 'Xiaogua Chinese · Lower intermediate' : `Step ${title.step} of 41`));
   if (title.video) {
     const label = title.videoLabel || (isSong ? 'Listen on YouTube'
       : title.video.includes('youtube.com') ? 'Watch on YouTube' : 'Open video page');
@@ -360,7 +369,7 @@ async function renderMovieReading(root, title, words, startStudy) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=110`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=111`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
