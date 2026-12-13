@@ -26718,6 +26718,2915 @@
     ]
   },
   {
+    "step": 106,
+    "collection": "lower-intermediate",
+    "title": "Travelling With Your Best Friends?",
+    "video": "https://www.youtube.com/watch?v=xMzSTrFbAbg",
+    "creator": "Lazy Chinese",
+    "transcriptSource": "https://cdn.lazychinese.com/srt/xMzSTrFbAbg.srt",
+    "reading": true,
+    "words": [
+      {
+        "id": "mv_34f201bc507e33",
+        "hanzi": "我",
+        "pinyin": "wǒ",
+        "meaning": "I / me",
+        "count": 283
+      },
+      {
+        "id": "mv_0746bd624955e2",
+        "hanzi": "的",
+        "pinyin": "de",
+        "meaning": "possessive or descriptive particle",
+        "count": 176
+      },
+      {
+        "id": "mv_8e1571d03bef3e",
+        "hanzi": "嗯",
+        "pinyin": "èn",
+        "meaning": "mm; yes",
+        "count": 143
+      },
+      {
+        "id": "mv_02b83ec7ccc3e0",
+        "hanzi": "对",
+        "pinyin": "duì",
+        "meaning": "correct, right; toward",
+        "count": 110
+      },
+      {
+        "id": "mv_5630b886f9cd31",
+        "hanzi": "你",
+        "pinyin": "nǐ",
+        "meaning": "you (informal)",
+        "count": 86
+      },
+      {
+        "id": "mv_30160a21b92a04",
+        "hanzi": "是",
+        "pinyin": "shì",
+        "meaning": "to be (am, are, is)",
+        "count": 73
+      },
+      {
+        "id": "mv_e31b569a0f1d9f",
+        "hanzi": "他",
+        "pinyin": "tā (male)",
+        "meaning": "he / him",
+        "count": 73
+      },
+      {
+        "id": "mv_74a04cc4bf3ac1",
+        "hanzi": "很",
+        "pinyin": "hěn",
+        "meaning": "very",
+        "count": 70
+      },
+      {
+        "id": "mv_925718bec94724",
+        "hanzi": "啊",
+        "pinyin": "a",
+        "meaning": "exclamation particle",
+        "count": 69
+      },
+      {
+        "id": "mv_dad0d29a5e15e3",
+        "hanzi": "觉得",
+        "pinyin": "juéde",
+        "meaning": "to think; to feel",
+        "count": 67
+      },
+      {
+        "id": "mv_0805949359741c",
+        "hanzi": "我们",
+        "pinyin": "wǒmen",
+        "meaning": "we; us",
+        "count": 64
+      },
+      {
+        "id": "mv_8fa7401e9077e3",
+        "hanzi": "不",
+        "pinyin": "bù",
+        "meaning": "not",
+        "count": 62
+      },
+      {
+        "id": "mv_d490b5fd608ecb",
+        "hanzi": "朋友",
+        "pinyin": "péngyou",
+        "meaning": "friend",
+        "count": 58
+      },
+      {
+        "id": "mv_2bfd44a44994c0",
+        "hanzi": "所以",
+        "pinyin": "suǒyǐ",
+        "meaning": "so, therefore",
+        "count": 57
+      },
+      {
+        "id": "mv_f9c7768d6ddd38",
+        "hanzi": "然后",
+        "pinyin": "ránhòu",
+        "meaning": "then / after that / afterwards",
+        "count": 57
+      },
+      {
+        "id": "mv_a5933e2a9e71d8",
+        "hanzi": "了",
+        "pinyin": "le",
+        "meaning": "completed action or change particle",
+        "count": 52
+      },
+      {
+        "id": "mv_92c1b6c8fd3f40",
+        "hanzi": "旅行",
+        "pinyin": "lǚxíng",
+        "meaning": "to travel; journey; trip",
+        "count": 51
+      },
+      {
+        "id": "mv_be3058692f120b",
+        "hanzi": "说",
+        "pinyin": "shuō",
+        "meaning": "to speak, to say",
+        "count": 51
+      },
+      {
+        "id": "mv_27e4fe4c3fe249",
+        "hanzi": "好",
+        "pinyin": "hǎo",
+        "meaning": "good / well",
+        "count": 49
+      },
+      {
+        "id": "mv_24e2acc5f5123a",
+        "hanzi": "这个",
+        "pinyin": "zhège",
+        "meaning": "this one",
+        "count": 48
+      },
+      {
+        "id": "mv_bcd5b598a3d305",
+        "hanzi": "因为",
+        "pinyin": "yīnwèi",
+        "meaning": "because; because of",
+        "count": 45
+      },
+      {
+        "id": "mv_686b703f41f3d5",
+        "hanzi": "在",
+        "pinyin": "zài",
+        "meaning": "to be at; at, in",
+        "count": 40
+      },
+      {
+        "id": "mv_fbd5b75066a6dc",
+        "hanzi": "有",
+        "pinyin": "yǒu",
+        "meaning": "to have, to exist",
+        "count": 38
+      },
+      {
+        "id": "mv_d8e3ae229f0564",
+        "hanzi": "一个",
+        "pinyin": "yígè",
+        "meaning": "a; an; one",
+        "count": 37
+      },
+      {
+        "id": "mv_3a85181e8e3c82",
+        "hanzi": "一起",
+        "pinyin": "yìqǐ",
+        "meaning": "together",
+        "count": 34
+      },
+      {
+        "id": "mv_1c2da40d6d2f53",
+        "hanzi": "但是",
+        "pinyin": "dànshì",
+        "meaning": "but, however",
+        "count": 33
+      },
+      {
+        "id": "mv_4912771a4216d8",
+        "hanzi": "人",
+        "pinyin": "rén",
+        "meaning": "person / people",
+        "count": 33
+      },
+      {
+        "id": "mv_79176103e6df6b",
+        "hanzi": "可以",
+        "pinyin": "kěyǐ",
+        "meaning": "able, that's OK, that's fine",
+        "count": 32
+      },
+      {
+        "id": "mv_a10d4d5a63e66d",
+        "hanzi": "吃",
+        "pinyin": "chī",
+        "meaning": "to eat",
+        "count": 30
+      },
+      {
+        "id": "mv_dcf66dcd6087fd",
+        "hanzi": "呢",
+        "pinyin": "ne",
+        "meaning": "question or continuation particle",
+        "count": 28
+      },
+      {
+        "id": "mv_db4be618751320",
+        "hanzi": "钱",
+        "pinyin": "qián",
+        "meaning": "money",
+        "count": 28
+      },
+      {
+        "id": "mv_21ff2332d29517",
+        "hanzi": "可能",
+        "pinyin": "kěnéng",
+        "meaning": "possible; possibility; may",
+        "count": 28
+      },
+      {
+        "id": "mv_8dcff1ebe3337e",
+        "hanzi": "没有",
+        "pinyin": "méiyǒu",
+        "meaning": "do not have; did not",
+        "count": 25
+      },
+      {
+        "id": "mv_a48f3ad06d5e69",
+        "hanzi": "想",
+        "pinyin": "xiǎng",
+        "meaning": "to think; to want",
+        "count": 25
+      },
+      {
+        "id": "mv_dd26b2b687a3df",
+        "hanzi": "时候",
+        "pinyin": "shíhou",
+        "meaning": "time; when",
+        "count": 24
+      },
+      {
+        "id": "mv_033fd274f014ae",
+        "hanzi": "去",
+        "pinyin": "qù",
+        "meaning": "to go",
+        "count": 23
+      },
+      {
+        "id": "mv_350a4d29cbfd4b",
+        "hanzi": "哦",
+        "pinyin": "ó",
+        "meaning": "to chant",
+        "count": 23
+      },
+      {
+        "id": "mv_c02ed4f4608e25",
+        "hanzi": "贵",
+        "pinyin": "guì",
+        "meaning": "expensive",
+        "count": 23
+      },
+      {
+        "id": "mv_db73d8577b4b93",
+        "hanzi": "也",
+        "pinyin": "yě",
+        "meaning": "also, too",
+        "count": 22
+      },
+      {
+        "id": "mv_949fb2e9141850",
+        "hanzi": "东西",
+        "pinyin": "dōngxi",
+        "meaning": "thing, object",
+        "count": 22
+      },
+      {
+        "id": "mv_9a3eb340971ffc",
+        "hanzi": "和",
+        "pinyin": "hé",
+        "meaning": "and, with",
+        "count": 21
+      },
+      {
+        "id": "mv_2161f1ab5a1f1c",
+        "hanzi": "那个",
+        "pinyin": "nàge",
+        "meaning": "that one",
+        "count": 21
+      },
+      {
+        "id": "mv_ce4c01c91f2078",
+        "hanzi": "呃",
+        "pinyin": "è",
+        "meaning": "uh",
+        "count": 20
+      },
+      {
+        "id": "mv_e5d9c6c8a8ec07",
+        "hanzi": "不是",
+        "pinyin": "búshì",
+        "meaning": "is not; that is not it",
+        "count": 19
+      },
+      {
+        "id": "mv_b3b23d1a808d78",
+        "hanzi": "明白",
+        "pinyin": "míngbai",
+        "meaning": "to understand; clear",
+        "count": 19
+      },
+      {
+        "id": "mv_afb1bef4443136",
+        "hanzi": "地方",
+        "pinyin": "dìfang",
+        "meaning": "place",
+        "count": 19
+      },
+      {
+        "id": "mv_bcf00e3ed57edc",
+        "hanzi": "真的",
+        "pinyin": "zhēnde",
+        "meaning": "really; truly; indeed",
+        "count": 19
+      },
+      {
+        "id": "mv_53ebfac6705225",
+        "hanzi": "非常",
+        "pinyin": "fēicháng",
+        "meaning": "very, extremely",
+        "count": 19
+      },
+      {
+        "id": "mv_432d02cc21564b",
+        "hanzi": "很多",
+        "pinyin": "hěnduō",
+        "meaning": "a lot of; many",
+        "count": 18
+      },
+      {
+        "id": "mv_5f386ebdbb5c62",
+        "hanzi": "看",
+        "pinyin": "kàn",
+        "meaning": "to see, to look",
+        "count": 17
+      },
+      {
+        "id": "mv_327049aa373876",
+        "hanzi": "那",
+        "pinyin": "nà",
+        "meaning": "that",
+        "count": 17
+      },
+      {
+        "id": "mv_8eafe03b6778e5",
+        "hanzi": "餐厅",
+        "pinyin": "cāntīng",
+        "meaning": "dining hall; dining room",
+        "count": 16
+      },
+      {
+        "id": "mv_601113d78f38ba",
+        "hanzi": "美金",
+        "pinyin": "měijīn",
+        "meaning": "American dollar; US dollar",
+        "count": 16
+      },
+      {
+        "id": "mv_715fb2c0eff542",
+        "hanzi": "做",
+        "pinyin": "zuò",
+        "meaning": "to do",
+        "count": 16
+      },
+      {
+        "id": "mv_d274eee8a17506",
+        "hanzi": "一",
+        "pinyin": "yī",
+        "meaning": "one",
+        "count": 15
+      },
+      {
+        "id": "mv_7f2fa5ddbee2c3",
+        "hanzi": "她",
+        "pinyin": "tā (female)",
+        "meaning": "she / her",
+        "count": 15
+      },
+      {
+        "id": "mv_577cfff2988c00",
+        "hanzi": "会",
+        "pinyin": "huì",
+        "meaning": "can; will; know how to",
+        "count": 15
+      },
+      {
+        "id": "mv_5892219e9e875e",
+        "hanzi": "知道",
+        "pinyin": "zhīdào",
+        "meaning": "to know",
+        "count": 15
+      },
+      {
+        "id": "mv_133792ee413863",
+        "hanzi": "事情",
+        "pinyin": "shìqing",
+        "meaning": "matter, affair",
+        "count": 15
+      },
+      {
+        "id": "mv_adbe2468442708",
+        "hanzi": "不要",
+        "pinyin": "búyào",
+        "meaning": "don't, not want",
+        "count": 14
+      },
+      {
+        "id": "mv_1d57c0fe68f233",
+        "hanzi": "什么",
+        "pinyin": "shénme",
+        "meaning": "what",
+        "count": 13
+      },
+      {
+        "id": "mv_f8a8f08b22a43e",
+        "hanzi": "饭店",
+        "pinyin": "fàndiàn",
+        "meaning": "restaurant",
+        "count": 13
+      },
+      {
+        "id": "mv_ebc6addab85eb8",
+        "hanzi": "吃饭",
+        "pinyin": "chīfàn",
+        "meaning": "to have a meal; to eat",
+        "count": 13
+      },
+      {
+        "id": "mv_2478f6fe38a6d7",
+        "hanzi": "应该",
+        "pinyin": "yīng gāi",
+        "meaning": "should; ought to",
+        "count": 13
+      },
+      {
+        "id": "mv_cc4858af41b5ce",
+        "hanzi": "就",
+        "pinyin": "jiù",
+        "meaning": "just, then; (as early as, only, as soon as)",
+        "count": 13
+      },
+      {
+        "id": "mv_2fb49eec39bc67",
+        "hanzi": "问题",
+        "pinyin": "wèntí",
+        "meaning": "question",
+        "count": 12
+      },
+      {
+        "id": "mv_af6921838761c7",
+        "hanzi": "跟",
+        "pinyin": "gēn",
+        "meaning": "with; and; (heel; to follow, to accompany)",
+        "count": 12
+      },
+      {
+        "id": "mv_60d4059cd28a22",
+        "hanzi": "一样",
+        "pinyin": "yīyàng",
+        "meaning": "the same; alike",
+        "count": 12
+      },
+      {
+        "id": "mv_d946dacd501a06",
+        "hanzi": "开心",
+        "pinyin": "kāixīn",
+        "meaning": "happy",
+        "count": 12
+      },
+      {
+        "id": "mv_a511e8442ff2ce",
+        "hanzi": "现在",
+        "pinyin": "xiànzài",
+        "meaning": "now",
+        "count": 12
+      },
+      {
+        "id": "mv_931fe70bd1c13a",
+        "hanzi": "就是",
+        "pinyin": "jiùshì",
+        "meaning": "precisely; just; that is",
+        "count": 12
+      },
+      {
+        "id": "mv_27a2e7c57f49ee",
+        "hanzi": "差不多",
+        "pinyin": "chàbuduō",
+        "meaning": "almost, similar; nearly",
+        "count": 11
+      },
+      {
+        "id": "mv_31fd0bc3de91bb",
+        "hanzi": "还是",
+        "pinyin": "háishi",
+        "meaning": "still; or",
+        "count": 11
+      },
+      {
+        "id": "mv_c98bd1e6b6a07e",
+        "hanzi": "为什么",
+        "pinyin": "wèi shénme",
+        "meaning": "why",
+        "count": 11
+      },
+      {
+        "id": "mv_d51dd8d130ce46",
+        "hanzi": "都",
+        "pinyin": "dōu",
+        "meaning": "all; both",
+        "count": 11
+      },
+      {
+        "id": "mv_ac5d03ece30848",
+        "hanzi": "以后",
+        "pinyin": "yǐhòu",
+        "meaning": "after / afterwards / later",
+        "count": 11
+      },
+      {
+        "id": "mv_0177d9ff3d50d5",
+        "hanzi": "便宜",
+        "pinyin": "piányi",
+        "meaning": "cheap, inexpensive",
+        "count": 11
+      },
+      {
+        "id": "mv_93e27107a133fb",
+        "hanzi": "要",
+        "pinyin": "yào",
+        "meaning": "to want, to need",
+        "count": 11
+      },
+      {
+        "id": "mv_451b1366afa68d",
+        "hanzi": "多",
+        "pinyin": "duō",
+        "meaning": "many, much; how many",
+        "count": 11
+      },
+      {
+        "id": "mv_2fda3d6ec667a7",
+        "hanzi": "你们",
+        "pinyin": "nǐmen",
+        "meaning": "you plural",
+        "count": 10
+      },
+      {
+        "id": "mv_01afc04c9ad64b",
+        "hanzi": "吧",
+        "pinyin": "ba",
+        "meaning": "suggestion or softening particle",
+        "count": 10
+      },
+      {
+        "id": "mv_24a9af6fab622b",
+        "hanzi": "如果",
+        "pinyin": "rúguǒ",
+        "meaning": "if",
+        "count": 10
+      },
+      {
+        "id": "mv_feb585f1697c0c",
+        "hanzi": "付",
+        "pinyin": "fù",
+        "meaning": "to pay; to hand over to",
+        "count": 10
+      },
+      {
+        "id": "mv_4b8c923ecd0123",
+        "hanzi": "自己",
+        "pinyin": "zìjǐ",
+        "meaning": "oneself",
+        "count": 10
+      },
+      {
+        "id": "mv_c588cfe0d4bc58",
+        "hanzi": "薯片",
+        "pinyin": "shǔpiàn",
+        "meaning": "fried potato chips",
+        "count": 10
+      },
+      {
+        "id": "mv_e8fbb0340c3a8e",
+        "hanzi": "两个",
+        "pinyin": "liǎnggè",
+        "meaning": "two",
+        "count": 9
+      },
+      {
+        "id": "mv_e44b48e08914a2",
+        "hanzi": "块",
+        "pinyin": "kuài",
+        "meaning": "(measure word for chunks / pieces / lumps)",
+        "count": 9
+      },
+      {
+        "id": "mv_2642a9da00c7b9",
+        "hanzi": "以前",
+        "pinyin": "yǐqián",
+        "meaning": "before / previously / in the past",
+        "count": 8
+      },
+      {
+        "id": "mv_792bbe6e08f5c4",
+        "hanzi": "到",
+        "pinyin": "dào",
+        "meaning": "to arrive at; to (a place)",
+        "count": 8
+      },
+      {
+        "id": "mv_632b654b592f3e",
+        "hanzi": "懂",
+        "pinyin": "dǒng",
+        "meaning": "to understand",
+        "count": 8
+      },
+      {
+        "id": "mv_0a627b69629657",
+        "hanzi": "告诉",
+        "pinyin": "gàosu",
+        "meaning": "to tell",
+        "count": 8
+      },
+      {
+        "id": "mv_4047e3ddec855c",
+        "hanzi": "给",
+        "pinyin": "gěi",
+        "meaning": "to give; for",
+        "count": 8
+      },
+      {
+        "id": "mv_08819c1294b192",
+        "hanzi": "还",
+        "pinyin": "hái",
+        "meaning": "still; also",
+        "count": 8
+      },
+      {
+        "id": "mv_dd9fc2c0a1aa4c",
+        "hanzi": "工作",
+        "pinyin": "gōngzuò",
+        "meaning": "work; job",
+        "count": 8
+      },
+      {
+        "id": "mv_d6e5de1933b45d",
+        "hanzi": "需要",
+        "pinyin": "xūyào",
+        "meaning": "to need / need",
+        "count": 8
+      },
+      {
+        "id": "mv_0269d9c98c5266",
+        "hanzi": "清楚",
+        "pinyin": "qīngchu",
+        "meaning": "clear, obvious; to understand",
+        "count": 8
+      },
+      {
+        "id": "mv_5358b2ddde5a56",
+        "hanzi": "聊天",
+        "pinyin": "liáotiān",
+        "meaning": "to chat; to gossip",
+        "count": 8
+      },
+      {
+        "id": "mv_f7b2a6ee68ec1a",
+        "hanzi": "个",
+        "pinyin": "gè",
+        "meaning": "measure word for general objects",
+        "count": 7
+      },
+      {
+        "id": "mv_0e01567957bc6c",
+        "hanzi": "可是",
+        "pinyin": "kěshì",
+        "meaning": "but",
+        "count": 7
+      },
+      {
+        "id": "mv_80b84acecf51d5",
+        "hanzi": "住",
+        "pinyin": "zhù",
+        "meaning": "to live, to reside",
+        "count": 7
+      },
+      {
+        "id": "mv_d5f0847ff21fe9",
+        "hanzi": "同意",
+        "pinyin": "tóngyì",
+        "meaning": "to agree",
+        "count": 7
+      },
+      {
+        "id": "mv_542523173c3e34",
+        "hanzi": "这",
+        "pinyin": "zhè",
+        "meaning": "this",
+        "count": 7
+      },
+      {
+        "id": "mv_0b566d5eaa78dd",
+        "hanzi": "好吃",
+        "pinyin": "hǎochī",
+        "meaning": "delicious, tasty",
+        "count": 7
+      },
+      {
+        "id": "mv_3d3e17a162e710",
+        "hanzi": "等",
+        "pinyin": "děng",
+        "meaning": "to wait; (and so on, until)",
+        "count": 7
+      },
+      {
+        "id": "mv_1d59ea7cbbee66",
+        "hanzi": "点",
+        "pinyin": "diǎn",
+        "meaning": "to light, to ignite; (point, dot; to order)",
+        "count": 7
+      },
+      {
+        "id": "mv_b025af812c08b6",
+        "hanzi": "付钱",
+        "pinyin": "fùqián",
+        "meaning": "to pay (money)",
+        "count": 7
+      },
+      {
+        "id": "mv_68192420d0cf32",
+        "hanzi": "巴厘岛",
+        "pinyin": "bālídǎo",
+        "meaning": "Bali (island in Indonesia)",
+        "count": 7
+      },
+      {
+        "id": "mv_0b81fd89eb1b7b",
+        "hanzi": "大概",
+        "pinyin": "dàgài",
+        "meaning": "general, rough; probably, approximately; (general idea)",
+        "count": 7
+      },
+      {
+        "id": "mv_494f23d624bb3f",
+        "hanzi": "老师",
+        "pinyin": "lǎo shī",
+        "meaning": "teacher",
+        "count": 6
+      },
+      {
+        "id": "mv_30d00d46afc273",
+        "hanzi": "聊",
+        "pinyin": "liáo",
+        "meaning": "to chat",
+        "count": 6
+      },
+      {
+        "id": "mv_03cf4f0a63cbcb",
+        "hanzi": "哇",
+        "pinyin": "wa",
+        "meaning": "Wow!",
+        "count": 6
+      },
+      {
+        "id": "mv_3d271de707e031",
+        "hanzi": "哈哈哈",
+        "pinyin": "hāhāhā",
+        "meaning": "ha ha ha",
+        "count": 6
+      },
+      {
+        "id": "mv_28aa475a79f26b",
+        "hanzi": "喜欢",
+        "pinyin": "xǐhuan",
+        "meaning": "to like",
+        "count": 6
+      },
+      {
+        "id": "mv_101806f57c322f",
+        "hanzi": "中国",
+        "pinyin": "Zhōng guó",
+        "meaning": "China",
+        "count": 6
+      },
+      {
+        "id": "mv_fc4ef67147b253",
+        "hanzi": "汤",
+        "pinyin": "tāng",
+        "meaning": "soup; hot or boiling water",
+        "count": 6
+      },
+      {
+        "id": "mv_4803b29e5dca16",
+        "hanzi": "想要",
+        "pinyin": "xiǎngyào",
+        "meaning": "to want to",
+        "count": 6
+      },
+      {
+        "id": "mv_139d4660ceda3f",
+        "hanzi": "吵架",
+        "pinyin": "chǎojià",
+        "meaning": "to quarrel",
+        "count": 6
+      },
+      {
+        "id": "mv_8fd0b7167f6f83",
+        "hanzi": "办法",
+        "pinyin": "bànfǎ",
+        "meaning": "way, solution",
+        "count": 6
+      },
+      {
+        "id": "mv_b6c5a7139fda72",
+        "hanzi": "买",
+        "pinyin": "mǎi",
+        "meaning": "to buy",
+        "count": 6
+      },
+      {
+        "id": "mv_26d5a2aafc79db",
+        "hanzi": "一次",
+        "pinyin": "yīcì",
+        "meaning": "first",
+        "count": 6
+      },
+      {
+        "id": "mv_d9b59879f3b836",
+        "hanzi": "月",
+        "pinyin": "yuè",
+        "meaning": "month; moon",
+        "count": 5
+      },
+      {
+        "id": "mv_e19e218cd9c6d6",
+        "hanzi": "过",
+        "pinyin": "guo",
+        "meaning": "experience particle; to pass",
+        "count": 5
+      },
+      {
+        "id": "mv_503a462f0c096e",
+        "hanzi": "德国",
+        "pinyin": "déguó",
+        "meaning": "Germany",
+        "count": 5
+      },
+      {
+        "id": "mv_ba439c896c9cb5",
+        "hanzi": "有没有",
+        "pinyin": "yǒuméiyǒu",
+        "meaning": "(before a noun) Do (you, they etc) have ...?",
+        "count": 5
+      },
+      {
+        "id": "mv_0cfa09d980cbc1",
+        "hanzi": "生气",
+        "pinyin": "shēngqì",
+        "meaning": "angry; to get angry",
+        "count": 5
+      },
+      {
+        "id": "mv_977b5d627b37b8",
+        "hanzi": "他们",
+        "pinyin": "tāmen",
+        "meaning": "they; them",
+        "count": 5
+      },
+      {
+        "id": "mv_7b8a6bebd3076c",
+        "hanzi": "新",
+        "pinyin": "xīn",
+        "meaning": "new",
+        "count": 5
+      },
+      {
+        "id": "mv_e6e99d0e57a6ae",
+        "hanzi": "快",
+        "pinyin": "kuài",
+        "meaning": "fast; soon, quickly",
+        "count": 5
+      },
+      {
+        "id": "mv_6cd7ceb4011609",
+        "hanzi": "一点",
+        "pinyin": "yìdiǎn",
+        "meaning": "a bit; a little bit",
+        "count": 5
+      },
+      {
+        "id": "mv_4d1fcdee4197e5",
+        "hanzi": "一点点",
+        "pinyin": "yìdiǎndiǎn",
+        "meaning": "a little bit",
+        "count": 5
+      },
+      {
+        "id": "mv_d2ff8f7020f46e",
+        "hanzi": "太",
+        "pinyin": "tài",
+        "meaning": "too (much), extremely",
+        "count": 5
+      },
+      {
+        "id": "mv_0ba189053c0dc6",
+        "hanzi": "离开",
+        "pinyin": "líkāi",
+        "meaning": "to leave",
+        "count": 5
+      },
+      {
+        "id": "mv_369c11cbfae320",
+        "hanzi": "这么",
+        "pinyin": "zhème",
+        "meaning": "so, such, like this",
+        "count": 5
+      },
+      {
+        "id": "mv_668d8b1bb4479f",
+        "hanzi": "这里",
+        "pinyin": "zhèlǐ",
+        "meaning": "here",
+        "count": 5
+      },
+      {
+        "id": "mv_a0fd2e18434854",
+        "hanzi": "很大",
+        "pinyin": "hěndà",
+        "meaning": "very big",
+        "count": 5
+      },
+      {
+        "id": "mv_16f2481170f0d6",
+        "hanzi": "更",
+        "pinyin": "gèng",
+        "meaning": "more",
+        "count": 5
+      },
+      {
+        "id": "mv_be9cb728a5cc1b",
+        "hanzi": "问",
+        "pinyin": "wèn",
+        "meaning": "to ask",
+        "count": 5
+      },
+      {
+        "id": "mv_4c2b677cfdc75c",
+        "hanzi": "又",
+        "pinyin": "yòu",
+        "meaning": "again, also",
+        "count": 5
+      },
+      {
+        "id": "mv_867939de0ea57e",
+        "hanzi": "累",
+        "pinyin": "lèi",
+        "meaning": "tired; to tire",
+        "count": 5
+      },
+      {
+        "id": "mv_17e83cc25e229b",
+        "hanzi": "今天",
+        "pinyin": "jīntiān",
+        "meaning": "today",
+        "count": 4
+      },
+      {
+        "id": "mv_8c49e4b3edb7f0",
+        "hanzi": "吗",
+        "pinyin": "ma",
+        "meaning": "yes-or-no question particle",
+        "count": 4
+      },
+      {
+        "id": "mv_4b1d6193e4982d",
+        "hanzi": "来",
+        "pinyin": "lái",
+        "meaning": "to come",
+        "count": 4
+      },
+      {
+        "id": "mv_ac07e4f4b026aa",
+        "hanzi": "感觉",
+        "pinyin": "gǎnjué",
+        "meaning": "to feel; feeling",
+        "count": 4
+      },
+      {
+        "id": "mv_ca0bc5e27c656c",
+        "hanzi": "没",
+        "pinyin": "méi",
+        "meaning": "(negative prefix for verbs) have not; not",
+        "count": 4
+      },
+      {
+        "id": "mv_61943548a743a6",
+        "hanzi": "台湾",
+        "pinyin": "Tái wān",
+        "meaning": "Taiwan",
+        "count": 4
+      },
+      {
+        "id": "mv_d07c176571d3c4",
+        "hanzi": "澳大利亚",
+        "pinyin": "àodàlìyà",
+        "meaning": "Australia",
+        "count": 4
+      },
+      {
+        "id": "mv_758d7664881fb9",
+        "hanzi": "没错",
+        "pinyin": "méicuò",
+        "meaning": "that's right; sure!",
+        "count": 4
+      },
+      {
+        "id": "mv_0328a7a6bcbea9",
+        "hanzi": "已经",
+        "pinyin": "yǐjīng",
+        "meaning": "already",
+        "count": 4
+      },
+      {
+        "id": "mv_f58da0f80dff59",
+        "hanzi": "适合",
+        "pinyin": "shìhé",
+        "meaning": "to fit; to suit",
+        "count": 4
+      },
+      {
+        "id": "mv_28bf227b9bf77d",
+        "hanzi": "分钟",
+        "pinyin": "fēnzhōng",
+        "meaning": "minute",
+        "count": 4
+      },
+      {
+        "id": "mv_7b4bb888fb65cd",
+        "hanzi": "菜",
+        "pinyin": "cài",
+        "meaning": "dish, food",
+        "count": 4
+      },
+      {
+        "id": "mv_462f338ef88d70",
+        "hanzi": "只",
+        "pinyin": "zhǐ",
+        "meaning": "only, merely",
+        "count": 4
+      },
+      {
+        "id": "mv_a682cf4c9cd887",
+        "hanzi": "一下",
+        "pinyin": "yíxià",
+        "meaning": "once; a little (with a verb)",
+        "count": 4
+      },
+      {
+        "id": "mv_90b321ad85cdb2",
+        "hanzi": "海鲜",
+        "pinyin": "hǎixiān",
+        "meaning": "seafood",
+        "count": 4
+      },
+      {
+        "id": "mv_e34f5a011a33cf",
+        "hanzi": "秘鲁",
+        "pinyin": "bìlǔ",
+        "meaning": "Peru",
+        "count": 4
+      },
+      {
+        "id": "mv_e51dbd3f7f4c00",
+        "hanzi": "回去",
+        "pinyin": "huíqù",
+        "meaning": "to go back",
+        "count": 4
+      },
+      {
+        "id": "mv_b3ba7814f41ec6",
+        "hanzi": "把",
+        "pinyin": "bǎ",
+        "meaning": "(disposal particle: 'take/handle'; also MW for handled objects)",
+        "count": 4
+      },
+      {
+        "id": "mv_5c51e0ad79cb19",
+        "hanzi": "猜",
+        "pinyin": "cāi",
+        "meaning": "to guess",
+        "count": 4
+      },
+      {
+        "id": "mv_6c999d484a3a2a",
+        "hanzi": "多少",
+        "pinyin": "duōshao",
+        "meaning": "how many, how much",
+        "count": 4
+      },
+      {
+        "id": "mv_922517cc7363a8",
+        "hanzi": "小",
+        "pinyin": "xiǎo",
+        "meaning": "small",
+        "count": 4
+      },
+      {
+        "id": "mv_e6a82f7f386eb6",
+        "hanzi": "有时候",
+        "pinyin": "yǒu shí hou",
+        "meaning": "sometimes",
+        "count": 4
+      },
+      {
+        "id": "mv_1969106a8ffbb8",
+        "hanzi": "它",
+        "pinyin": "tā",
+        "meaning": "it",
+        "count": 4
+      },
+      {
+        "id": "mv_344bc5902c1361",
+        "hanzi": "像",
+        "pinyin": "xiàng",
+        "meaning": "to resemble, to be like; (as if, such as); (image, statue, portrait)",
+        "count": 4
+      },
+      {
+        "id": "mv_ea940279447ba9",
+        "hanzi": "比较",
+        "pinyin": "bǐjiào",
+        "meaning": "to compare; quite, relatively; than",
+        "count": 4
+      },
+      {
+        "id": "mv_4cad53b6ae4e6a",
+        "hanzi": "大家",
+        "pinyin": "dàjiā",
+        "meaning": "everyone",
+        "count": 3
+      },
+      {
+        "id": "mv_597f864e0cfe90",
+        "hanzi": "素",
+        "pinyin": "sù",
+        "meaning": "raw silk",
+        "count": 3
+      },
+      {
+        "id": "mv_e577cd812ea49d",
+        "hanzi": "清",
+        "pinyin": "qīng",
+        "meaning": "Qing (Wade-Giles: Ch'ing) dynasty of China (1644–1911)",
+        "count": 3
+      },
+      {
+        "id": "mv_174c6d4ed412e7",
+        "hanzi": "贝拉",
+        "pinyin": "bèilā",
+        "meaning": "Beira, Mozambique",
+        "count": 3
+      },
+      {
+        "id": "mv_d98a0a68afcdf9",
+        "hanzi": "长",
+        "pinyin": "cháng",
+        "meaning": "long",
+        "count": 3
+      },
+      {
+        "id": "mv_034f552cc0c52f",
+        "hanzi": "变成",
+        "pinyin": "biànchéng",
+        "meaning": "to become, to turn into",
+        "count": 3
+      },
+      {
+        "id": "mv_4f88740b348014",
+        "hanzi": "四",
+        "pinyin": "sì",
+        "meaning": "four",
+        "count": 3
+      },
+      {
+        "id": "mv_4bfe06bbf4ce3e",
+        "hanzi": "常常",
+        "pinyin": "chángcháng",
+        "meaning": "often",
+        "count": 3
+      },
+      {
+        "id": "mv_46e6fb7ad66ff4",
+        "hanzi": "不好",
+        "pinyin": "bùhǎo",
+        "meaning": "no good",
+        "count": 3
+      },
+      {
+        "id": "mv_13d4f703a82146",
+        "hanzi": "越南",
+        "pinyin": "yuènán",
+        "meaning": "Vietnam",
+        "count": 3
+      },
+      {
+        "id": "mv_0bffa73f7cd89f",
+        "hanzi": "厉害",
+        "pinyin": "lìhài",
+        "meaning": "(used to describe sb or sth that makes a very strong impression, whether favorable or unfavorable) terrible; intense; severe; devastating; amazing; awesome; outstanding; (of a person) stern; strict; harsh; shrewd; tough",
+        "count": 3
+      },
+      {
+        "id": "mv_a49f6a222b2d74",
+        "hanzi": "来说",
+        "pinyin": "láishuō",
+        "meaning": "to speak of; as far as someone is concerned",
+        "count": 3
+      },
+      {
+        "id": "mv_dfa685b3855d32",
+        "hanzi": "最",
+        "pinyin": "zuì",
+        "meaning": "most, -est",
+        "count": 3
+      },
+      {
+        "id": "mv_79cc871ca99292",
+        "hanzi": "开始",
+        "pinyin": "kāishǐ",
+        "meaning": "to start; beginning",
+        "count": 3
+      },
+      {
+        "id": "mv_3110b9c7cf9a80",
+        "hanzi": "台币",
+        "pinyin": "táibì",
+        "meaning": "New Taiwan dollar",
+        "count": 3
+      },
+      {
+        "id": "mv_99f6904ff388b3",
+        "hanzi": "小时",
+        "pinyin": "xiǎoshí",
+        "meaning": "hour",
+        "count": 3
+      },
+      {
+        "id": "mv_78ac1ae08fe6ce",
+        "hanzi": "不用",
+        "pinyin": "búyòng",
+        "meaning": "need not",
+        "count": 3
+      },
+      {
+        "id": "mv_60f0393ca016da",
+        "hanzi": "担心",
+        "pinyin": "dānxīn",
+        "meaning": "to worry",
+        "count": 3
+      },
+      {
+        "id": "mv_d23516aa22504d",
+        "hanzi": "摔倒",
+        "pinyin": "shuāidǎo",
+        "meaning": "to fall down; to slip and fall",
+        "count": 3
+      },
+      {
+        "id": "mv_7e396634c6ced0",
+        "hanzi": "包",
+        "pinyin": "bāo",
+        "meaning": "to wrap, to pack; bag; (measure word for bundles)",
+        "count": 3
+      },
+      {
+        "id": "mv_2f62e9b8b98027",
+        "hanzi": "是因为",
+        "pinyin": "shìyīnwèi",
+        "meaning": "it is because",
+        "count": 3
+      },
+      {
+        "id": "mv_b70c2d28a16b54",
+        "hanzi": "价格",
+        "pinyin": "jiàgé",
+        "meaning": "price",
+        "count": 3
+      },
+      {
+        "id": "mv_c0fec6a717bcee",
+        "hanzi": "让",
+        "pinyin": "ràng",
+        "meaning": "to let, to allow; (by)",
+        "count": 3
+      },
+      {
+        "id": "mv_6810afd44d5936",
+        "hanzi": "比",
+        "pinyin": "bǐ",
+        "meaning": "to compare; than",
+        "count": 3
+      },
+      {
+        "id": "mv_aaaf4cd73842ff",
+        "hanzi": "两",
+        "pinyin": "liǎng",
+        "meaning": "two",
+        "count": 3
+      },
+      {
+        "id": "mv_cc73bb0b7e723d",
+        "hanzi": "错",
+        "pinyin": "cuò",
+        "meaning": "wrong, mistaken",
+        "count": 3
+      },
+      {
+        "id": "mv_955b7fbe8ace81",
+        "hanzi": "哈哈",
+        "pinyin": "hāhā",
+        "meaning": "ha ha; laughter",
+        "count": 3
+      },
+      {
+        "id": "mv_b967ce841ad5f9",
+        "hanzi": "上",
+        "pinyin": "shàng",
+        "meaning": "up, above; to go up",
+        "count": 3
+      },
+      {
+        "id": "mv_703a81e2e23cc2",
+        "hanzi": "帮",
+        "pinyin": "bāng",
+        "meaning": "to help",
+        "count": 3
+      },
+      {
+        "id": "mv_b5ab3d4c9c6d6d",
+        "hanzi": "想到",
+        "pinyin": "xiǎngdào",
+        "meaning": "to think of",
+        "count": 3
+      },
+      {
+        "id": "mv_f0f1f867ec9cbb",
+        "hanzi": "哭",
+        "pinyin": "kū",
+        "meaning": "to cry",
+        "count": 3
+      },
+      {
+        "id": "mv_037eefd0ddb248",
+        "hanzi": "慢慢",
+        "pinyin": "mànmàn",
+        "meaning": "slowly; gradually",
+        "count": 3
+      },
+      {
+        "id": "mv_e7729017d8830f",
+        "hanzi": "想法",
+        "pinyin": "xiǎngfǎ",
+        "meaning": "way of thinking; opinion; notion",
+        "count": 3
+      },
+      {
+        "id": "mv_e18c17fe979b12",
+        "hanzi": "拜拜",
+        "pinyin": "bàibài",
+        "meaning": "(loanword) bye-bye; also pr. [bai1 bai1] etc",
+        "count": 3
+      },
+      {
+        "id": "mv_7e12d98a349092",
+        "hanzi": "舒服",
+        "pinyin": "shūfu",
+        "meaning": "comfortable",
+        "count": 3
+      },
+      {
+        "id": "mv_d58a8d812424d8",
+        "hanzi": "变",
+        "pinyin": "biàn",
+        "meaning": "to change / become",
+        "count": 3
+      },
+      {
+        "id": "mv_d293c4d7ec5d63",
+        "hanzi": "容易",
+        "pinyin": "róngyì",
+        "meaning": "easy",
+        "count": 3
+      },
+      {
+        "id": "mv_dc0601156313f7",
+        "hanzi": "漂",
+        "pinyin": "piāo",
+        "meaning": "to float; to drift",
+        "count": 3
+      },
+      {
+        "id": "mv_caf3447b27ccb2",
+        "hanzi": "亮",
+        "pinyin": "liàng",
+        "meaning": "bright",
+        "count": 3
+      },
+      {
+        "id": "mv_01b221aaefeea2",
+        "hanzi": "间",
+        "pinyin": "jiān",
+        "meaning": "(measure word for rooms); between",
+        "count": 2
+      },
+      {
+        "id": "mv_89b4aa6364ce3c",
+        "hanzi": "时间",
+        "pinyin": "shíjiān",
+        "meaning": "time",
+        "count": 2
+      },
+      {
+        "id": "mv_cdba2ac3a713a1",
+        "hanzi": "这次",
+        "pinyin": "zhècì",
+        "meaning": "this time",
+        "count": 2
+      },
+      {
+        "id": "mv_706a50dca479e8",
+        "hanzi": "室友",
+        "pinyin": "shìyǒu",
+        "meaning": "roommate",
+        "count": 2
+      },
+      {
+        "id": "mv_d6c9222a83a1ed",
+        "hanzi": "看到",
+        "pinyin": "kàndào",
+        "meaning": "to see",
+        "count": 2
+      },
+      {
+        "id": "mv_8b9f631956b45a",
+        "hanzi": "放松",
+        "pinyin": "fàngsōng",
+        "meaning": "to relax",
+        "count": 2
+      },
+      {
+        "id": "mv_b7f46707527b86",
+        "hanzi": "重要",
+        "pinyin": "zhòngyào",
+        "meaning": "important",
+        "count": 2
+      },
+      {
+        "id": "mv_08c2940d3842a0",
+        "hanzi": "附近",
+        "pinyin": "fùjìn",
+        "meaning": "nearby",
+        "count": 2
+      },
+      {
+        "id": "mv_5562d2542c0443",
+        "hanzi": "意见",
+        "pinyin": "yìjiàn",
+        "meaning": "idea",
+        "count": 2
+      },
+      {
+        "id": "mv_0ad4bf9a33a5ec",
+        "hanzi": "旁边",
+        "pinyin": "pángbiān",
+        "meaning": "side",
+        "count": 2
+      },
+      {
+        "id": "mv_df96e37ca4b98b",
+        "hanzi": "没关系",
+        "pinyin": "méi guānxi",
+        "meaning": "never mind, it's okay",
+        "count": 2
+      },
+      {
+        "id": "mv_bd3455e23b6e0e",
+        "hanzi": "通常",
+        "pinyin": "tōngcháng",
+        "meaning": "usually",
+        "count": 2
+      },
+      {
+        "id": "mv_41f4b76d669006",
+        "hanzi": "试试看",
+        "pinyin": "shìshìkàn",
+        "meaning": "to give it a try",
+        "count": 2
+      },
+      {
+        "id": "mv_70824562078a4e",
+        "hanzi": "菜单",
+        "pinyin": "càidān",
+        "meaning": "menu",
+        "count": 2
+      },
+      {
+        "id": "mv_8183773155bce0",
+        "hanzi": "食物",
+        "pinyin": "shíwù",
+        "meaning": "food",
+        "count": 2
+      },
+      {
+        "id": "mv_1cb39e3827f79e",
+        "hanzi": "还有",
+        "pinyin": "háiyǒu",
+        "meaning": "there still remain(s); there is (or are) still",
+        "count": 2
+      },
+      {
+        "id": "mv_0f213e5552ef9a",
+        "hanzi": "快点",
+        "pinyin": "kuàidiǎn",
+        "meaning": "to do sth more quickly; Hurry up!",
+        "count": 2
+      },
+      {
+        "id": "mv_14f4569aeb9a80",
+        "hanzi": "上课",
+        "pinyin": "shàngkè",
+        "meaning": "to attend class",
+        "count": 2
+      },
+      {
+        "id": "mv_7e70076acf4489",
+        "hanzi": "回来",
+        "pinyin": "huílái",
+        "meaning": "to come back",
+        "count": 2
+      },
+      {
+        "id": "mv_d879c54ee1d5d0",
+        "hanzi": "国家",
+        "pinyin": "guójiā",
+        "meaning": "country",
+        "count": 2
+      },
+      {
+        "id": "mv_5413d30d2b27ed",
+        "hanzi": "晚餐",
+        "pinyin": "wǎncān",
+        "meaning": "evening meal; dinner",
+        "count": 2
+      },
+      {
+        "id": "mv_0851681d6802b6",
+        "hanzi": "走",
+        "pinyin": "zǒu",
+        "meaning": "to walk",
+        "count": 2
+      },
+      {
+        "id": "mv_c0c0242e1e369c",
+        "hanzi": "心里",
+        "pinyin": "xīnlǐ",
+        "meaning": "heart, mind",
+        "count": 2
+      },
+      {
+        "id": "mv_df1fb82972079d",
+        "hanzi": "看清",
+        "pinyin": "kànqīng",
+        "meaning": "to see clearly",
+        "count": 2
+      },
+      {
+        "id": "mv_3705a68030c76d",
+        "hanzi": "楚",
+        "pinyin": "chǔ",
+        "meaning": "Chinese kingdom during the Spring and Autumn and Warring States Periods (722–221 BC)",
+        "count": 2
+      },
+      {
+        "id": "mv_1729e53da0b0e9",
+        "hanzi": "记得",
+        "pinyin": "jìde",
+        "meaning": "to remember",
+        "count": 2
+      },
+      {
+        "id": "mv_2aba41d89bf01e",
+        "hanzi": "超市",
+        "pinyin": "chāoshì",
+        "meaning": "supermarket",
+        "count": 2
+      },
+      {
+        "id": "mv_3ddf489e9be3f1",
+        "hanzi": "哎",
+        "pinyin": "āi",
+        "meaning": "hey!",
+        "count": 2
+      },
+      {
+        "id": "mv_15fc9d106629a0",
+        "hanzi": "试一试",
+        "pinyin": "shì yī shì",
+        "meaning": "give it a try, try it on",
+        "count": 2
+      },
+      {
+        "id": "mv_a2dfd3c832c731",
+        "hanzi": "脑子",
+        "pinyin": "nǎozi",
+        "meaning": "brains; mind",
+        "count": 2
+      },
+      {
+        "id": "mv_c33860af15c451",
+        "hanzi": "黄色",
+        "pinyin": "huángsè",
+        "meaning": "yellow; vulgar; lewd; pornographic",
+        "count": 2
+      },
+      {
+        "id": "mv_ee7f305751a577",
+        "hanzi": "米",
+        "pinyin": "mǐ",
+        "meaning": "uncooked rice; meter (unit of length)",
+        "count": 2
+      },
+      {
+        "id": "mv_1121a49df68bf2",
+        "hanzi": "退",
+        "pinyin": "tuì",
+        "meaning": "to retreat; to withdraw; to reject; to return (sth)",
+        "count": 2
+      },
+      {
+        "id": "mv_14038d8c143ea8",
+        "hanzi": "难吃",
+        "pinyin": "nánchī",
+        "meaning": "unpalatable",
+        "count": 2
+      },
+      {
+        "id": "mv_26eea404bb7186",
+        "hanzi": "瓜",
+        "pinyin": "guā",
+        "meaning": "melon; gourd; squash; (slang) a piece of gossip",
+        "count": 2
+      },
+      {
+        "id": "mv_7757f7570e60fb",
+        "hanzi": "每",
+        "pinyin": "měi",
+        "meaning": "every, each; (per)",
+        "count": 2
+      },
+      {
+        "id": "mv_90de15c36a0bdc",
+        "hanzi": "别的",
+        "pinyin": "biéde",
+        "meaning": "other",
+        "count": 2
+      },
+      {
+        "id": "mv_49ddb069d5b835",
+        "hanzi": "三",
+        "pinyin": "sān",
+        "meaning": "three",
+        "count": 2
+      },
+      {
+        "id": "mv_5e5b8169eee652",
+        "hanzi": "次",
+        "pinyin": "cì",
+        "meaning": "(measure word for times or occasions; next in order)",
+        "count": 2
+      },
+      {
+        "id": "mv_8fdb09f1eca91b",
+        "hanzi": "买票",
+        "pinyin": "mǎipiào",
+        "meaning": "to buy tickets; (Tw) to buy votes (in an election)",
+        "count": 2
+      },
+      {
+        "id": "mv_01a0c319039a20",
+        "hanzi": "浪费",
+        "pinyin": "làngfèi",
+        "meaning": "to waste; to squander",
+        "count": 2
+      },
+      {
+        "id": "mv_7d048ef4858fd9",
+        "hanzi": "难过",
+        "pinyin": "nánguò",
+        "meaning": "sad",
+        "count": 2
+      },
+      {
+        "id": "mv_f01540c8a609b0",
+        "hanzi": "酒店",
+        "pinyin": "jiǔdiàn",
+        "meaning": "hotel",
+        "count": 2
+      },
+      {
+        "id": "mv_cded745e113ab6",
+        "hanzi": "饭",
+        "pinyin": "fàn",
+        "meaning": "cooked rice, meal",
+        "count": 2
+      },
+      {
+        "id": "mv_8ab977960a6981",
+        "hanzi": "从",
+        "pinyin": "cóng",
+        "meaning": "from; (ever)",
+        "count": 2
+      },
+      {
+        "id": "mv_74070b81cd6e6c",
+        "hanzi": "每个",
+        "pinyin": "měigè",
+        "meaning": "each; every",
+        "count": 2
+      },
+      {
+        "id": "mv_b86b2e837c6f03",
+        "hanzi": "一些",
+        "pinyin": "yìxiē",
+        "meaning": "some, a few",
+        "count": 2
+      },
+      {
+        "id": "mv_508df2fe5fb2db",
+        "hanzi": "第二天",
+        "pinyin": "dìèrtiān",
+        "meaning": "next day; the morrow",
+        "count": 2
+      },
+      {
+        "id": "mv_1e358ba2b73b57",
+        "hanzi": "听",
+        "pinyin": "tīng",
+        "meaning": "to listen",
+        "count": 2
+      },
+      {
+        "id": "mv_7be2d2d20c106e",
+        "hanzi": "中文",
+        "pinyin": "Zhōngwén",
+        "meaning": "Chinese language",
+        "count": 2
+      },
+      {
+        "id": "mv_b2c3b3200a6fc8",
+        "hanzi": "占便宜",
+        "pinyin": "zhànpiányí",
+        "meaning": "advantageous; favorable",
+        "count": 2
+      },
+      {
+        "id": "mv_ca25911bfa675c",
+        "hanzi": "笑话",
+        "pinyin": "xiàohuà",
+        "meaning": "joke; jest; to laugh at; to mock",
+        "count": 2
+      },
+      {
+        "id": "mv_0e4d5f3a92d75c",
+        "hanzi": "一直",
+        "pinyin": "yìzhí",
+        "meaning": "continuously / all along / straight (ahead)",
+        "count": 2
+      },
+      {
+        "id": "mv_12483ec2d2034f",
+        "hanzi": "麻烦",
+        "pinyin": "máfan",
+        "meaning": "troublesome/inconvenient",
+        "count": 2
+      },
+      {
+        "id": "mv_b533bc82709e0c",
+        "hanzi": "其实",
+        "pinyin": "qíshí",
+        "meaning": "actually / in fact",
+        "count": 2
+      },
+      {
+        "id": "mv_81ffc6f5a47fbe",
+        "hanzi": "严重",
+        "pinyin": "yánzhòng",
+        "meaning": "grave; serious; severe; critical",
+        "count": 2
+      },
+      {
+        "id": "mv_481e547b1aa586",
+        "hanzi": "心",
+        "pinyin": "xīn",
+        "meaning": "heart",
+        "count": 2
+      },
+      {
+        "id": "mv_8f9a55ccb3c65c",
+        "hanzi": "害怕",
+        "pinyin": "hàipà",
+        "meaning": "to be afraid / scared",
+        "count": 2
+      },
+      {
+        "id": "mv_4d6e7f82f32b24",
+        "hanzi": "要说",
+        "pinyin": "yàoshuō",
+        "meaning": "as for; when it comes to",
+        "count": 2
+      },
+      {
+        "id": "mv_910253ea0c16ef",
+        "hanzi": "中间",
+        "pinyin": "zhōngjiān",
+        "meaning": "the middle; the inside; in the middle; within; between; among",
+        "count": 2
+      },
+      {
+        "id": "mv_523e40a074ebe8",
+        "hanzi": "发现",
+        "pinyin": "fāxiàn",
+        "meaning": "to discover; to find (a problem)",
+        "count": 2
+      },
+      {
+        "id": "mv_b8bfe646d432f6",
+        "hanzi": "故事",
+        "pinyin": "gùshi",
+        "meaning": "story",
+        "count": 2
+      },
+      {
+        "id": "mv_1ff9c3d001126d",
+        "hanzi": "原因",
+        "pinyin": "yuányīn",
+        "meaning": "cause",
+        "count": 2
+      },
+      {
+        "id": "mv_aa03e08180f2bc",
+        "hanzi": "教",
+        "pinyin": "jiāo",
+        "meaning": "to teach",
+        "count": 2
+      },
+      {
+        "id": "mv_39bbac3bb45383",
+        "hanzi": "里面",
+        "pinyin": "lǐmiàn",
+        "meaning": "inside",
+        "count": 2
+      },
+      {
+        "id": "mv_c3304d1e49e3ea",
+        "hanzi": "天",
+        "pinyin": "tiān",
+        "meaning": "day; sky",
+        "count": 2
+      },
+      {
+        "id": "mv_120aa437f1d30b",
+        "hanzi": "改变",
+        "pinyin": "gǎibiàn",
+        "meaning": "to change",
+        "count": 2
+      },
+      {
+        "id": "mv_06cd7186b92246",
+        "hanzi": "有名",
+        "pinyin": "yǒumíng",
+        "meaning": "famous",
+        "count": 2
+      },
+      {
+        "id": "mv_a8601c41f22b87",
+        "hanzi": "一半",
+        "pinyin": "yíbàn",
+        "meaning": "half",
+        "count": 2
+      },
+      {
+        "id": "mv_fa4e33b6985323",
+        "hanzi": "视频",
+        "pinyin": "shìpín",
+        "meaning": "video / video clip",
+        "count": 2
+      },
+      {
+        "id": "mv_45557f52bf1dc9",
+        "hanzi": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "to welcome",
+        "count": 1
+      },
+      {
+        "id": "mv_df144cd7ef9816",
+        "hanzi": "来到",
+        "pinyin": "láidào",
+        "meaning": "to arrive; to come",
+        "count": 1
+      },
+      {
+        "id": "mv_541e965ff5d83f",
+        "hanzi": "播",
+        "pinyin": "bō",
+        "meaning": "(bound form) to sow (seeds); to spread (ideas, rumors etc); to broadcast (radio signals etc); Taiwan pr. [bo4]",
+        "count": 1
+      },
+      {
+        "id": "mv_1d9eee0cf20c46",
+        "hanzi": "客",
+        "pinyin": "kè",
+        "meaning": "customer; visitor; guest; classifier for servings or portions (when ordering food)",
+        "count": 1
+      },
+      {
+        "id": "mv_8c73d90eca7ac1",
+        "hanzi": "最近",
+        "pinyin": "zuìjìn",
+        "meaning": "recently",
+        "count": 1
+      },
+      {
+        "id": "mv_49a9d6b3c36333",
+        "hanzi": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "to travel",
+        "count": 1
+      },
+      {
+        "id": "mv_a34801ad9c1073",
+        "hanzi": "时",
+        "pinyin": "shí",
+        "meaning": "time, moment; (season, period)",
+        "count": 1
+      },
+      {
+        "id": "mv_2a2b23974825f5",
+        "hanzi": "本来",
+        "pinyin": "běnlái",
+        "meaning": "original; originally",
+        "count": 1
+      },
+      {
+        "id": "mv_39e7f460b91974",
+        "hanzi": "打算",
+        "pinyin": "dǎsuàn",
+        "meaning": "to plan, intend; plan",
+        "count": 1
+      },
+      {
+        "id": "mv_4858d49e58b2bf",
+        "hanzi": "后来",
+        "pinyin": "hòulái",
+        "meaning": "later, afterwards",
+        "count": 1
+      },
+      {
+        "id": "mv_efa76d1095b788",
+        "hanzi": "体验",
+        "pinyin": "tǐyàn",
+        "meaning": "to experience for oneself",
+        "count": 1
+      },
+      {
+        "id": "mv_d97a1f7009f1d9",
+        "hanzi": "不住",
+        "pinyin": "búzhù",
+        "meaning": "(verb complement) unable to firmly or securely (grasp, recall etc); repeatedly; continuously; constantly",
+        "count": 1
+      },
+      {
+        "id": "mv_6f14c2641c259c",
+        "hanzi": "年",
+        "pinyin": "nián",
+        "meaning": "year",
+        "count": 1
+      },
+      {
+        "id": "mv_9fa1acaa071f3b",
+        "hanzi": "刚",
+        "pinyin": "gāng",
+        "meaning": "just, just now",
+        "count": 1
+      },
+      {
+        "id": "mv_3fbe3edfc56b79",
+        "hanzi": "或者",
+        "pinyin": "huòzhě",
+        "meaning": "or",
+        "count": 1
+      },
+      {
+        "id": "mv_c715073779e840",
+        "hanzi": "不想",
+        "pinyin": "bùxiǎng",
+        "meaning": "unexpectedly; to one's surprise",
+        "count": 1
+      },
+      {
+        "id": "mv_9be4611e164ba0",
+        "hanzi": "花",
+        "pinyin": "huā",
+        "meaning": "to spend (money or time)",
+        "count": 1
+      },
+      {
+        "id": "mv_a6784ed5c1eb26",
+        "hanzi": "一家",
+        "pinyin": "yījiā",
+        "meaning": "the whole family; the same family",
+        "count": 1
+      },
+      {
+        "id": "mv_7de8177ce74b12",
+        "hanzi": "家",
+        "pinyin": "jiā",
+        "meaning": "measure word for companies, stores, restaurants",
+        "count": 1
+      },
+      {
+        "id": "mv_12a59b1ab315de",
+        "hanzi": "那天",
+        "pinyin": "nàtiān",
+        "meaning": "that day",
+        "count": 1
+      },
+      {
+        "id": "mv_6912d03962e9d6",
+        "hanzi": "找到",
+        "pinyin": "zhǎodào",
+        "meaning": "to find",
+        "count": 1
+      },
+      {
+        "id": "mv_f07f798e421ba9",
+        "hanzi": "走路",
+        "pinyin": "zǒulù",
+        "meaning": "to walk",
+        "count": 1
+      },
+      {
+        "id": "mv_041005a1deede8",
+        "hanzi": "好像",
+        "pinyin": "hǎoxiàng",
+        "meaning": "to seem; as if",
+        "count": 1
+      },
+      {
+        "id": "mv_bf873d61fdae6d",
+        "hanzi": "饿",
+        "pinyin": "è",
+        "meaning": "to be hungry",
+        "count": 1
+      },
+      {
+        "id": "mv_df9390f8290b35",
+        "hanzi": "小小",
+        "pinyin": "xiǎoxiǎo",
+        "meaning": "very small; very few",
+        "count": 1
+      },
+      {
+        "id": "mv_2f69f2df3ad7dc",
+        "hanzi": "大陆",
+        "pinyin": "dàlù",
+        "meaning": "mainland China (reference to the PRC)",
+        "count": 1
+      },
+      {
+        "id": "mv_1fbdf2458f6bd8",
+        "hanzi": "看起来",
+        "pinyin": "kànqǐlái",
+        "meaning": "to look / seem / appear (to be)",
+        "count": 1
+      },
+      {
+        "id": "mv_9719e30caaeaca",
+        "hanzi": "坐下",
+        "pinyin": "zuòxià",
+        "meaning": "to sit down",
+        "count": 1
+      },
+      {
+        "id": "mv_5c366af8252c38",
+        "hanzi": "愿意",
+        "pinyin": "yuànyì",
+        "meaning": "willing",
+        "count": 1
+      },
+      {
+        "id": "mv_7344c4a4f339a4",
+        "hanzi": "样子",
+        "pinyin": "yàngzi",
+        "meaning": "appearance; manner",
+        "count": 1
+      },
+      {
+        "id": "mv_a69bf3c14fe835",
+        "hanzi": "够",
+        "pinyin": "gòu",
+        "meaning": "enough (sufficient); enough (too much)",
+        "count": 1
+      },
+      {
+        "id": "mv_168469b0bac956",
+        "hanzi": "紧张",
+        "pinyin": "jǐnzhāng",
+        "meaning": "nervous; keyed up",
+        "count": 1
+      },
+      {
+        "id": "mv_35d40b6e6f6747",
+        "hanzi": "带",
+        "pinyin": "dài",
+        "meaning": "to bring, to take; (belt)",
+        "count": 1
+      },
+      {
+        "id": "mv_5db062d8eeac50",
+        "hanzi": "剩",
+        "pinyin": "shèng",
+        "meaning": "to remain; to be left",
+        "count": 1
+      },
+      {
+        "id": "mv_9b3e92e9522951",
+        "hanzi": "出门",
+        "pinyin": "chūmén",
+        "meaning": "to go out",
+        "count": 1
+      },
+      {
+        "id": "mv_d4186dc9da6a64",
+        "hanzi": "账单",
+        "pinyin": "zhàngdān",
+        "meaning": "bill",
+        "count": 1
+      },
+      {
+        "id": "mv_68bf29eb000256",
+        "hanzi": "几",
+        "pinyin": "jǐ",
+        "meaning": "how many, a few",
+        "count": 1
+      },
+      {
+        "id": "mv_20a6b9a20cebdd",
+        "hanzi": "虾子",
+        "pinyin": "xiāzi",
+        "meaning": "shrimp",
+        "count": 1
+      },
+      {
+        "id": "mv_435622d3a4845a",
+        "hanzi": "碗",
+        "pinyin": "wǎn",
+        "meaning": "bowl; cup",
+        "count": 1
+      },
+      {
+        "id": "mv_26f79289c24ca6",
+        "hanzi": "大部分",
+        "pinyin": "dàbùfèn",
+        "meaning": "the greater part; the majority; most; Taiwan pr. [da4bu4fen4]",
+        "count": 1
+      },
+      {
+        "id": "mv_ab2d08acedb2d7",
+        "hanzi": "一共",
+        "pinyin": "yígòng",
+        "meaning": "altogether, in total",
+        "count": 1
+      },
+      {
+        "id": "mv_260d177c7b582e",
+        "hanzi": "完全",
+        "pinyin": "wánquán",
+        "meaning": "complete; whole",
+        "count": 1
+      },
+      {
+        "id": "mv_91f7f34b824b63",
+        "hanzi": "享受",
+        "pinyin": "xiǎngshòu",
+        "meaning": "to enjoy; to live it up",
+        "count": 1
+      },
+      {
+        "id": "mv_321e225c634eca",
+        "hanzi": "最后",
+        "pinyin": "zuìhòu",
+        "meaning": "finally; last; in the end",
+        "count": 1
+      },
+      {
+        "id": "mv_0e5fd9ee90e814",
+        "hanzi": "对不起",
+        "pinyin": "duìbùqǐ",
+        "meaning": "I'm sorry; excuse me; I beg your pardon; to let (sb) down; to disappoint",
+        "count": 1
+      },
+      {
+        "id": "mv_82d45ef2106fae",
+        "hanzi": "先",
+        "pinyin": "xiān",
+        "meaning": "first; earlier; before",
+        "count": 1
+      },
+      {
+        "id": "mv_5b722ab4152c04",
+        "hanzi": "回",
+        "pinyin": "huí",
+        "meaning": "to return; (time, occurrence)",
+        "count": 1
+      },
+      {
+        "id": "mv_210f63e744dac7",
+        "hanzi": "慢慢来",
+        "pinyin": "mànmànlái",
+        "meaning": "take your time; take it easy",
+        "count": 1
+      },
+      {
+        "id": "mv_13b46a597d3114",
+        "hanzi": "门口",
+        "pinyin": "ménkǒu",
+        "meaning": "doorway, entrance",
+        "count": 1
+      },
+      {
+        "id": "mv_841e088713e5f0",
+        "hanzi": "摔",
+        "pinyin": "shuāi",
+        "meaning": "to throw down; to fall",
+        "count": 1
+      },
+      {
+        "id": "mv_e800f502d591ea",
+        "hanzi": "跤",
+        "pinyin": "jiāo",
+        "meaning": "a tumble; a fall",
+        "count": 1
+      },
+      {
+        "id": "mv_778fc8f9945357",
+        "hanzi": "全部",
+        "pinyin": "quánbù",
+        "meaning": "whole; all",
+        "count": 1
+      },
+      {
+        "id": "mv_82b78f7fa3502b",
+        "hanzi": "小姐",
+        "pinyin": "xiǎojiě",
+        "meaning": "young lady; miss",
+        "count": 1
+      },
+      {
+        "id": "mv_143f2352699544",
+        "hanzi": "还好",
+        "pinyin": "háihǎo",
+        "meaning": "not bad; pretty good; fortunately; luckily",
+        "count": 1
+      },
+      {
+        "id": "mv_9dc2ae8cfdb9d7",
+        "hanzi": "面前",
+        "pinyin": "miànqián",
+        "meaning": "in front of; facing",
+        "count": 1
+      },
+      {
+        "id": "mv_ab83326d7961ac",
+        "hanzi": "那么",
+        "pinyin": "nàme",
+        "meaning": "so, like that; then",
+        "count": 1
+      },
+      {
+        "id": "mv_073d8528405ef6",
+        "hanzi": "前",
+        "pinyin": "qián",
+        "meaning": "front, before",
+        "count": 1
+      },
+      {
+        "id": "mv_170e6d8c40d439",
+        "hanzi": "开玩笑",
+        "pinyin": "kāiwánxiào",
+        "meaning": "to play a joke; to make fun of; to joke",
+        "count": 1
+      },
+      {
+        "id": "mv_77db9826382bbc",
+        "hanzi": "刚才",
+        "pinyin": "gāngcái",
+        "meaning": "just now",
+        "count": 1
+      },
+      {
+        "id": "mv_e463d156c09d54",
+        "hanzi": "餐",
+        "pinyin": "cān",
+        "meaning": "meal; to eat",
+        "count": 1
+      },
+      {
+        "id": "mv_fec783cfa8693d",
+        "hanzi": "耶",
+        "pinyin": "yé",
+        "meaning": "interrogative particle (classical)",
+        "count": 1
+      },
+      {
+        "id": "mv_880377739cb8f2",
+        "hanzi": "算了",
+        "pinyin": "suànle",
+        "meaning": "let it be",
+        "count": 1
+      },
+      {
+        "id": "mv_e474234e905383",
+        "hanzi": "没事",
+        "pinyin": "méishì",
+        "meaning": "to have nothing to do, it doesn't matter",
+        "count": 1
+      },
+      {
+        "id": "mv_e5730ff2a4dbf0",
+        "hanzi": "一般来说",
+        "pinyin": "yìbānláishuō",
+        "meaning": "generally speaking",
+        "count": 1
+      },
+      {
+        "id": "mv_c1395469064472",
+        "hanzi": "诶",
+        "pinyin": "éi",
+        "meaning": "sigh (to express regret)",
+        "count": 1
+      },
+      {
+        "id": "mv_0889c349726f64",
+        "hanzi": "大",
+        "pinyin": "dà",
+        "meaning": "big",
+        "count": 1
+      },
+      {
+        "id": "mv_2d10935506364f",
+        "hanzi": "美国",
+        "pinyin": "Měi guó",
+        "meaning": "U.S.A. / America",
+        "count": 1
+      },
+      {
+        "id": "mv_440ee0853ad1e9",
+        "hanzi": "你好",
+        "pinyin": "nǐ hǎo",
+        "meaning": "hello",
+        "count": 1
+      },
+      {
+        "id": "mv_4be412b8f0b6c2",
+        "hanzi": "以为",
+        "pinyin": "yǐwéi",
+        "meaning": "to think, to believe",
+        "count": 1
+      },
+      {
+        "id": "mv_cdb1d49b8e7784",
+        "hanzi": "可",
+        "pinyin": "kě",
+        "meaning": "but; (yet)",
+        "count": 1
+      },
+      {
+        "id": "mv_8b468ea2e88d96",
+        "hanzi": "不可",
+        "pinyin": "bùkě",
+        "meaning": "cannot; should not; must not",
+        "count": 1
+      },
+      {
+        "id": "mv_c855b53e558082",
+        "hanzi": "以",
+        "pinyin": "yǐ",
+        "meaning": "to use; by means of",
+        "count": 1
+      },
+      {
+        "id": "mv_746b57a7b793e2",
+        "hanzi": "还给",
+        "pinyin": "huángěi",
+        "meaning": "to return sth to sb",
+        "count": 1
+      },
+      {
+        "id": "mv_ec90e84c8fa409",
+        "hanzi": "英国",
+        "pinyin": "yīngguó",
+        "meaning": "United Kingdom (UK); Britain",
+        "count": 1
+      },
+      {
+        "id": "mv_471d1e0ba6255e",
+        "hanzi": "志",
+        "pinyin": "zhì",
+        "meaning": "aspiration; ambition",
+        "count": 1
+      },
+      {
+        "id": "mv_322b8afdf9f2d1",
+        "hanzi": "飞",
+        "pinyin": "fēi",
+        "meaning": "to fly",
+        "count": 1
+      },
+      {
+        "id": "mv_3372db2effebdf",
+        "hanzi": "智",
+        "pinyin": "zhì",
+        "meaning": "(literary) wise; wisdom",
+        "count": 1
+      },
+      {
+        "id": "mv_1f71f0d80c4196",
+        "hanzi": "菲",
+        "pinyin": "fēi",
+        "meaning": "luxuriant (plant growth); rich with fragrance",
+        "count": 1
+      },
+      {
+        "id": "mv_22cf9ae19408f8",
+        "hanzi": "很小",
+        "pinyin": "hěnxiǎo",
+        "meaning": "very small; very young",
+        "count": 1
+      },
+      {
+        "id": "mv_c8b561c232c254",
+        "hanzi": "想一想",
+        "pinyin": "xiǎngyīxiǎng",
+        "meaning": "to think it over",
+        "count": 1
+      },
+      {
+        "id": "mv_daf4f2dc0e5939",
+        "hanzi": "关系",
+        "pinyin": "guānxi",
+        "meaning": "relationship; connection",
+        "count": 1
+      },
+      {
+        "id": "mv_a8f90bd7a63b86",
+        "hanzi": "说好",
+        "pinyin": "shuōhǎo",
+        "meaning": "to come to an agreement",
+        "count": 1
+      },
+      {
+        "id": "mv_896a78742a92bf",
+        "hanzi": "努力",
+        "pinyin": "nǔlì",
+        "meaning": "to work hard; hardworking",
+        "count": 1
+      },
+      {
+        "id": "mv_25aa4a9576f647",
+        "hanzi": "这边",
+        "pinyin": "zhèbiān",
+        "meaning": "here",
+        "count": 1
+      },
+      {
+        "id": "mv_788e339010bc77",
+        "hanzi": "那边",
+        "pinyin": "nàbiān",
+        "meaning": "over there",
+        "count": 1
+      },
+      {
+        "id": "mv_99f139291361fa",
+        "hanzi": "这样",
+        "pinyin": "zhèyàng",
+        "meaning": "like this, so",
+        "count": 1
+      },
+      {
+        "id": "mv_93f7d8b0826533",
+        "hanzi": "别人",
+        "pinyin": "biérén",
+        "meaning": "other people",
+        "count": 1
+      },
+      {
+        "id": "mv_89155b7c8e4c49",
+        "hanzi": "多次",
+        "pinyin": "duōcì",
+        "meaning": "many times; repeatedly",
+        "count": 1
+      },
+      {
+        "id": "mv_967a13f0886bf6",
+        "hanzi": "不太好",
+        "pinyin": "bùtàihǎo",
+        "meaning": "not so good",
+        "count": 1
+      },
+      {
+        "id": "mv_f15480b4ae2399",
+        "hanzi": "占",
+        "pinyin": "zhàn",
+        "meaning": "to take possession of; to occupy",
+        "count": 1
+      },
+      {
+        "id": "mv_748adc7ea108e9",
+        "hanzi": "拿",
+        "pinyin": "ná",
+        "meaning": "to take, to hold",
+        "count": 1
+      },
+      {
+        "id": "mv_04d7e6fc2cc7ac",
+        "hanzi": "件",
+        "pinyin": "jiàn",
+        "meaning": "measure word for items",
+        "count": 1
+      },
+      {
+        "id": "mv_649c8d4fca2201",
+        "hanzi": "第一",
+        "pinyin": "dìyī",
+        "meaning": "first; most important; primary; foremost",
+        "count": 1
+      },
+      {
+        "id": "mv_bc1c58b84b5a69",
+        "hanzi": "怕",
+        "pinyin": "pà",
+        "meaning": "to fear; (perhaps)",
+        "count": 1
+      },
+      {
+        "id": "mv_570663ad137ebb",
+        "hanzi": "只有",
+        "pinyin": "zhǐyǒu",
+        "meaning": "only if",
+        "count": 1
+      },
+      {
+        "id": "mv_7a353aa2ea6584",
+        "hanzi": "越来越",
+        "pinyin": "yuèláiyuè",
+        "meaning": "more and more",
+        "count": 1
+      },
+      {
+        "id": "mv_86c8717ce11961",
+        "hanzi": "最好",
+        "pinyin": "zuì hǎo",
+        "meaning": "best",
+        "count": 1
+      },
+      {
+        "id": "mv_bfe99299dc68df",
+        "hanzi": "每次",
+        "pinyin": "měicì",
+        "meaning": "each time; every time",
+        "count": 1
+      },
+      {
+        "id": "mv_7b8ef4b58a3377",
+        "hanzi": "爱",
+        "pinyin": "ài",
+        "meaning": "to love",
+        "count": 1
+      },
+      {
+        "id": "mv_4f537ba46b8d06",
+        "hanzi": "唉",
+        "pinyin": "āi",
+        "meaning": "interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh",
+        "count": 1
+      },
+      {
+        "id": "mv_62229d0f6a7c11",
+        "hanzi": "比如说",
+        "pinyin": "bǐrúshuō",
+        "meaning": "for example",
+        "count": 1
+      },
+      {
+        "id": "mv_543ab3c9f8f4c9",
+        "hanzi": "吃完",
+        "pinyin": "chīwán",
+        "meaning": "to finish eating",
+        "count": 1
+      },
+      {
+        "id": "mv_82202bb725d734",
+        "hanzi": "再见",
+        "pinyin": "zàijiàn",
+        "meaning": "goodbye",
+        "count": 1
+      },
+      {
+        "id": "mv_8e07590ef76d6b",
+        "hanzi": "发生",
+        "pinyin": "fāshēng",
+        "meaning": "to happen",
+        "count": 1
+      },
+      {
+        "id": "mv_c70ef50a35f1ca",
+        "hanzi": "不会",
+        "pinyin": "búhuì",
+        "meaning": "cannot; will not",
+        "count": 1
+      },
+      {
+        "id": "mv_76aac2ff5fb066",
+        "hanzi": "找",
+        "pinyin": "zhǎo",
+        "meaning": "to look for",
+        "count": 1
+      },
+      {
+        "id": "mv_eba4161da48411",
+        "hanzi": "所有",
+        "pinyin": "suǒyǒu",
+        "meaning": "all; every",
+        "count": 1
+      },
+      {
+        "id": "mv_4556b8fdaf05fa",
+        "hanzi": "难受",
+        "pinyin": "nánshòu",
+        "meaning": "to feel unwell; to suffer pain",
+        "count": 1
+      },
+      {
+        "id": "mv_dab2ced9277bcd",
+        "hanzi": "房间",
+        "pinyin": "fángjiān",
+        "meaning": "room",
+        "count": 1
+      },
+      {
+        "id": "mv_4cc5c5757117e6",
+        "hanzi": "嘛",
+        "pinyin": "ma",
+        "meaning": "modal particle indicating that sth is obvious",
+        "count": 1
+      },
+      {
+        "id": "mv_c14905ca86dfba",
+        "hanzi": "睡",
+        "pinyin": "shuì",
+        "meaning": "to sleep",
+        "count": 1
+      },
+      {
+        "id": "mv_9273cc90ea1860",
+        "hanzi": "张",
+        "pinyin": "zhāng",
+        "meaning": "to open; measure word for flat objects",
+        "count": 1
+      },
+      {
+        "id": "mv_a30d8f6da6058e",
+        "hanzi": "床",
+        "pinyin": "chuáng",
+        "meaning": "bed; bottom (of rivers, oceans, gardens etc); frame; chassis",
+        "count": 1
+      },
+      {
+        "id": "mv_181e0105241fcf",
+        "hanzi": "尴尬",
+        "pinyin": "gāngà",
+        "meaning": "awkward; embarrassed",
+        "count": 1
+      },
+      {
+        "id": "mv_8861243a56bc63",
+        "hanzi": "大哭",
+        "pinyin": "dàkū",
+        "meaning": "to cry loudly",
+        "count": 1
+      },
+      {
+        "id": "mv_e32df4992baf82",
+        "hanzi": "怎么办",
+        "pinyin": "zěnme bàn",
+        "meaning": "what to do",
+        "count": 1
+      },
+      {
+        "id": "mv_f3c1000292ffd1",
+        "hanzi": "苦",
+        "pinyin": "kǔ",
+        "meaning": "bitter",
+        "count": 1
+      },
+      {
+        "id": "mv_ed2da64971b628",
+        "hanzi": "难",
+        "pinyin": "nán",
+        "meaning": "difficult; (to make difficult)",
+        "count": 1
+      },
+      {
+        "id": "mv_03219c11a1b022",
+        "hanzi": "一定",
+        "pinyin": "yídìng",
+        "meaning": "certain; certainly",
+        "count": 1
+      },
+      {
+        "id": "mv_91e31a915f0168",
+        "hanzi": "怎么样",
+        "pinyin": "zěnmeyàng",
+        "meaning": "how about, what do you think",
+        "count": 1
+      },
+      {
+        "id": "mv_ab440c8ee491d3",
+        "hanzi": "当",
+        "pinyin": "dāng",
+        "meaning": "when / at the time of; to act as / be",
+        "count": 1
+      },
+      {
+        "id": "mv_1a26edf94a81a7",
+        "hanzi": "其他",
+        "pinyin": "qítā",
+        "meaning": "other / the rest",
+        "count": 1
+      },
+      {
+        "id": "mv_b79cb26e1cea8a",
+        "hanzi": "认识",
+        "pinyin": "rènshi",
+        "meaning": "to know, to recognize",
+        "count": 1
+      },
+      {
+        "id": "mv_7006917c18a4fa",
+        "hanzi": "我会",
+        "pinyin": "wǒhuì",
+        "meaning": "I can; I will",
+        "count": 1
+      },
+      {
+        "id": "mv_ffb2a15a3c0da5",
+        "hanzi": "不好意思",
+        "pinyin": "bù hǎoyìsi",
+        "meaning": "sorry, embarrassed",
+        "count": 1
+      },
+      {
+        "id": "mv_b847a1b638e2b9",
+        "hanzi": "请假",
+        "pinyin": "qǐngjià",
+        "meaning": "to request leave of absence",
+        "count": 1
+      },
+      {
+        "id": "mv_18f5d6e11ca769",
+        "hanzi": "请",
+        "pinyin": "qǐng",
+        "meaning": "please",
+        "count": 1
+      },
+      {
+        "id": "mv_4a1e3b19faa5f9",
+        "hanzi": "坐",
+        "pinyin": "zuò",
+        "meaning": "to take/ride (a vehicle)",
+        "count": 1
+      },
+      {
+        "id": "mv_70b208202ce59f",
+        "hanzi": "选择",
+        "pinyin": "xuǎnzé",
+        "meaning": "to choose",
+        "count": 1
+      },
+      {
+        "id": "mv_360048231512c1",
+        "hanzi": "那些",
+        "pinyin": "nàxiē",
+        "meaning": "those",
+        "count": 1
+      },
+      {
+        "id": "mv_1f68f47fa2bb2c",
+        "hanzi": "风景",
+        "pinyin": "fēngjǐng",
+        "meaning": "scenery; landscape",
+        "count": 1
+      },
+      {
+        "id": "mv_c924451b02d14c",
+        "hanzi": "有意思",
+        "pinyin": "yǒu yìsi",
+        "meaning": "interesting, enjoyable",
+        "count": 1
+      },
+      {
+        "id": "mv_7a924341148292",
+        "hanzi": "分享",
+        "pinyin": "fēnxiǎng",
+        "meaning": "to share (esp. sth enjoyable, useful or beneficial)",
+        "count": 1
+      },
+      {
+        "id": "mv_8f07f53d63e166",
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "meaning": "five",
+        "count": 1
+      },
+      {
+        "id": "mv_25849378cb5df0",
+        "hanzi": "男朋友",
+        "pinyin": "nánpéngyou",
+        "meaning": "boyfriend",
+        "count": 1
+      },
+      {
+        "id": "mv_514d3f649b09c0",
+        "hanzi": "起来",
+        "pinyin": "qǐlái",
+        "meaning": "to get up, to stand up; (used after verbs for upward movement or beginning)",
+        "count": 1
+      },
+      {
+        "id": "mv_b76783d38c00a7",
+        "hanzi": "学生",
+        "pinyin": "xuéshēng",
+        "meaning": "student",
+        "count": 1
+      },
+      {
+        "id": "mv_cd963c6bfd83ac",
+        "hanzi": "哪",
+        "pinyin": "nǎ",
+        "meaning": "which",
+        "count": 1
+      },
+      {
+        "id": "mv_f6f477a9c9f400",
+        "hanzi": "留言",
+        "pinyin": "liúyán",
+        "meaning": "to leave a message; to leave one's comments; message",
+        "count": 1
+      },
+      {
+        "id": "mv_a6caf2effb1c0d",
+        "hanzi": "下",
+        "pinyin": "xià",
+        "meaning": "down, below; to go down; next",
+        "count": 1
+      },
+      {
+        "id": "mv_d65fa821b050db",
+        "hanzi": "见",
+        "pinyin": "jiàn",
+        "meaning": "to see",
+        "count": 1
+      }
+    ]
+  },
+  {
     "step": 7,
     "title": "An Elephant Sitting Still (2018)",
     "transcriptSource": "https://2.assrt.net/xml/sub/650/650355.xml",

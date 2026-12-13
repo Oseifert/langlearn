@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=112', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=113', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=112', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=113', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -183,7 +183,7 @@ function renderMovieDetail(root, title, resolveWord) {
   const isSong = !!title.artist;
   const words = (title.words || []).map(resolveWord);
   const coverage = movieCoverage(words);
-  root.append(el('h2', { class: 'movie-title' }, title.title), el('p', { class: 'hint' }, isSong ? title.artist : title.collection === 'lower-intermediate' ? 'Xiaogua Chinese · Lower intermediate' : `Step ${title.step} of 41`));
+  root.append(el('h2', { class: 'movie-title' }, title.title), el('p', { class: 'hint' }, isSong ? title.artist : title.collection === 'lower-intermediate' ? `${title.creator || 'Xiaogua Chinese'} · Lower intermediate` : `Step ${title.step} of 41`));
   if (title.video) {
     const label = title.videoLabel || (isSong ? 'Listen on YouTube'
       : title.video.includes('youtube.com') ? 'Watch on YouTube' : 'Open video page');
@@ -369,7 +369,7 @@ async function renderMovieReading(root, title, words, startStudy) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=112`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=113`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
@@ -384,7 +384,11 @@ async function renderMovieReading(root, title, words, startStudy) {
   const byIndex = data.wordIds.map(id => vocabulary.get(id));
   const linesPerPage = isSong ? data.lines.length : 24;
   const pageCount = Math.ceil(data.lines.length / linesPerPage);
-  let page = 0;
+  const bookmarkKey = `readingBookmark:${title.step}`;
+  const savedPage = isSong ? undefined : await DB.getMeta(bookmarkKey).catch(() => undefined);
+  let bookmark = Number.isInteger(savedPage) && savedPage >= 0 && savedPage < pageCount ? savedPage : null;
+  let page = bookmark ?? 0;
+  let savingBookmark = false;
   const heading = el('h3', { tabindex: '-1' }, isSong ? 'Pinyin lyrics' : 'Pinyin transcript');
   const passage = el('div', { class: 'reading-passage' });
   const top = el('nav', { class: 'reading-pages', 'aria-label': 'Transcript pages' });
@@ -446,17 +450,48 @@ async function renderMovieReading(root, title, words, startStudy) {
     viewport?.addEventListener('resize', positionDefinition, options);
   }
 
-  function show(next, moveFocus = false) {
-    page = next;
-    if (definition.matches(':popover-open')) definition.hidePopover();
+  function renderBookmarkControls() {
+    return el('div', { class: 'reading-bookmark' },
+      el('button', { class: 'btn ghost', type: 'button', disabled: page === bookmark || savingBookmark ? '' : null,
+        onclick: async event => {
+          if (savingBookmark) return;
+          const currentPage = page;
+          savingBookmark = true;
+          event.currentTarget.disabled = true;
+          try {
+            await DB.setMeta(bookmarkKey, currentPage);
+            bookmark = currentPage;
+            toast(`Bookmarked page ${currentPage + 1}`);
+          } catch (error) {
+            toast('Could not save the bookmark.');
+          } finally {
+            savingBookmark = false;
+            updatePageControls();
+          }
+        } }, page === bookmark ? 'Page bookmarked' : 'Bookmark page'),
+      bookmark !== null && bookmark !== page
+        ? el('button', { class: 'btn ghost', type: 'button', onclick: () => show(bookmark, true) },
+          `Go to bookmark · page ${bookmark + 1}`)
+        : null);
+  }
+
+  function updatePageControls() {
+    if (isSong) return;
     for (const controls of [top, bottom]) {
       controls.replaceChildren(
         el('button', { class: 'btn ghost', type: 'button', disabled: page === 0 ? '' : null,
           onclick: () => show(page - 1, true) }, 'Previous'),
         el('span', { role: 'status' }, `Page ${page + 1} of ${pageCount}`),
         el('button', { class: 'btn ghost', type: 'button', disabled: page + 1 >= pageCount ? '' : null,
-          onclick: () => show(page + 1, true) }, 'Next'));
+          onclick: () => show(page + 1, true) }, 'Next'),
+        renderBookmarkControls());
     }
+  }
+
+  function show(next, moveFocus = false) {
+    page = next;
+    if (definition.matches(':popover-open')) definition.hidePopover();
+    updatePageControls();
     const start = page * linesPerPage;
     passage.replaceChildren(...data.lines.slice(start, start + linesPerPage).map((tokens, offset) => {
       if (!tokens.length) return el('div', { class: 'lyric-break', 'aria-hidden': 'true' });
@@ -500,7 +535,7 @@ async function renderMovieReading(root, title, words, startStudy) {
     root.replaceChildren(heading, readingCoverage, progress, instructions, ...(timingHelp ? [timingHelp] : []),
       top, passage, bottom, definition, movieLink(title.transcriptSource, 'Transcript source'));
   }
-  show(0);
+  show(page);
   return () => {
     const updated = movieCoverage(words);
     readingCoverage.textContent = `${moviePercent(updated)} known`;

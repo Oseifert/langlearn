@@ -1,17 +1,17 @@
 /* 语卡 service worker — network-first for app code so updates land immediately */
-const CACHE = 'yuka-v112';
+const CACHE = 'yuka-v113';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=112',
-  './core.js?v=112',
-  './sync.js?v=112',
-  './today.js?v=112',
-  './app.js?v=112',
-  './movies.js?v=112',
-  './movie-path.json?v=112',
-  './song-path.json?v=112',
-  ...[1, 2, 3, 4, 5, 6, 7, 101, 102, 103, 104, 105].map(step => `./reading/${step}.json?v=112`),
+  './styles.css?v=113',
+  './core.js?v=113',
+  './sync.js?v=113',
+  './today.js?v=113',
+  './app.js?v=113',
+  './movies.js?v=113',
+  './movie-path.json?v=113',
+  './song-path.json?v=113',
+  ...[1, 2, 3, 4, 5, 6, 7, 101, 102, 103, 104, 105, 106].map(step => `./reading/${step}.json?v=113`),
   './manifest.webmanifest',
   './seed.json',
   './icons/icon-192.png',

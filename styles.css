@@ -254,3 +254,5 @@ button.movie-word-content{cursor:pointer}
 .goal-form input,.chapter-form input,.chapter-form textarea,.chapter-pick select{width:100%;color:var(--text);background:var(--panel2);border:1px solid var(--line);padding:.65rem;border-radius:.55rem;font:inherit}
 .goal-form input{max-width:9rem}
 .chapter-form textarea{resize:vertical}
+.reading-bookmark{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem}
+.reading-bookmark .btn{width:auto}

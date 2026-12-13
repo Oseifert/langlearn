@@ -23,3 +23,5 @@ Steps 5–7 also have Reading and vocabulary. Step 5 uses [Xiaogua Chinese’s t
 Reading timestamps use cue start and end times from the subtitle sources. Step 1 aligns its Hanzimatic rows against the [creator’s timed captions](https://cdn.lazychinese.com/srt/2URyuCI89Os.srt). Only matching rows get timestamps. The tracks supply no speaker identities. The reader can flag rows containing explicit quotation marks, which identify reported speech in the text and do not establish whose voice is on the audio.
 
 The lower-intermediate listening section adds five Xiaogua Chinese lessons between steps 6 and 7. Their public creator transcripts supply the Chinese dialogue and cue timestamps. The original 41 step numbers are retained.
+
+*Travelling With Your Best Friends?* is a lower-intermediate Lazy Chinese lesson. Its reader uses all 823 cues from the [creator’s Chinese subtitles](https://cdn.lazychinese.com/srt/xMzSTrFbAbg.srt).
