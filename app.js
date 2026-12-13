@@ -468,6 +468,7 @@ const app = {
 async function render() {
   const { view, params } = app.cur();
   const root = $('#view');
+  root.querySelector('.reading-definition:popover-open')?.hidePopover();
   root.innerHTML = '';
   renderMainTabs(view);
   $('#backBtn').hidden = app.stack.length <= 1;
@@ -536,7 +537,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v111 · lower-intermediate listening';
+const BUILD = 'v112 · anchored word definitions';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date

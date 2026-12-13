@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=111', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=112', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=111', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=112', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -369,7 +369,7 @@ async function renderMovieReading(root, title, words, startStudy) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=111`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=112`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
@@ -390,20 +390,60 @@ async function renderMovieReading(root, title, words, startStudy) {
   const top = el('nav', { class: 'reading-pages', 'aria-label': 'Transcript pages' });
   const bottom = el('nav', { class: 'reading-pages', 'aria-label': 'Transcript pages' });
   const definition = el('div', { class: 'reading-definition', popover: 'auto', role: 'status' });
+  let anchorEvents;
+  definition.addEventListener('beforetoggle', event => {
+    if (event.newState === 'closed') anchorEvents?.abort();
+  });
+
   function showDefinition(button, word) {
     if (definition.matches(':popover-open')) definition.hidePopover();
     definition.replaceChildren(
       el('div', {}, el('strong', { lang: 'zh-Latn' }, word.pinyin), el('div', {}, word.meaning || 'Definition unavailable')),
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close definition',
         onclick: () => definition.hidePopover() }, '×'));
+    // Measure at a neutral origin. A previous left offset can otherwise
+    // constrain the width of a fixed popover and change its wrapping.
+    definition.style.left = '0px';
+    definition.style.top = '0px';
     definition.showPopover();
-    const anchor = button.getBoundingClientRect();
-    const box = definition.getBoundingClientRect();
-    const left = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - box.width - 8));
-    const top = anchor.bottom + box.height + 16 < window.innerHeight
-      ? anchor.bottom + 6 : Math.max(8, anchor.top - box.height - 6);
-    definition.style.left = `${left}px`;
-    definition.style.top = `${top}px`;
+    anchorEvents = new AbortController();
+    const options = { passive: true, signal: anchorEvents.signal };
+    const viewport = window.visualViewport;
+    function positionDefinition() {
+      if (!button.isConnected) {
+        anchorEvents.abort();
+        return;
+      }
+      const anchor = button.getBoundingClientRect();
+      const margin = 8;
+      const gap = 6;
+      const viewportLeft = viewport?.offsetLeft ?? 0;
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const width = viewport?.width ?? document.documentElement.clientWidth;
+      const height = viewport?.height ?? window.innerHeight;
+      const viewportRight = viewportLeft + width;
+      const viewportBottom = viewportTop + height;
+      if (anchor.bottom < viewportTop || anchor.top > viewportBottom
+          || anchor.right < viewportLeft || anchor.left > viewportRight) {
+        definition.hidePopover();
+        return;
+      }
+      definition.style.maxWidth = `min(20rem, ${width - 2 * margin}px)`;
+      const box = definition.getBoundingClientRect();
+      const left = Math.max(viewportLeft + margin, Math.min(anchor.left, viewportRight - box.width - margin));
+      const below = viewportBottom - margin - anchor.bottom;
+      const above = anchor.top - viewportTop - margin;
+      const preferred = below >= box.height + gap || below >= above
+        ? anchor.bottom + gap : anchor.top - gap - box.height;
+      const top = Math.max(viewportTop + margin, Math.min(preferred, viewportBottom - margin - box.height));
+      definition.style.left = `${left}px`;
+      definition.style.top = `${top}px`;
+    }
+    positionDefinition();
+    window.addEventListener('scroll', positionDefinition, { ...options, capture: true });
+    window.addEventListener('resize', positionDefinition, options);
+    viewport?.addEventListener('scroll', positionDefinition, options);
+    viewport?.addEventListener('resize', positionDefinition, options);
   }
 
   function show(next, moveFocus = false) {
