@@ -537,7 +537,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v113 · transcript bookmarks';
+const BUILD = 'v114 · staged daily study';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -573,7 +573,7 @@ async function renderHome(root) {
   const byDeck = new Map();
   for (const c of all) { if (!byDeck.has(c.deckId)) byDeck.set(c.deckId, []); byDeck.get(c.deckId).push(c); }
 
-  renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)));
+  renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), activeAll);
   if (!decks.length) {
     root.append(el('div', { class: 'empty' },
       el('div', { class: 'big' }, '📚'),
@@ -871,6 +871,14 @@ function appendNotes(card, c) {
 // Pre-generated Mandarin clips live at ./audio/<cardId>.mp3 (committed to the
 // repo, cached by the service worker → works offline once loaded).
 let _audioEl = null;
+function speakMandarin(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'zh-CN';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+
 function playCardAudio(c, ev) {
   if (ev) ev.stopPropagation();
   if (!c || !c.id) return;
@@ -878,7 +886,9 @@ function playCardAudio(c, ev) {
     if (!_audioEl) _audioEl = new Audio();
     _audioEl.src = `./audio/${c.id}.mp3`;
     _audioEl.currentTime = 0;
-    _audioEl.play().catch(() => {});
+    _audioEl.play().catch(error => {
+      if (error.name === 'NotSupportedError') speakMandarin(c.hanzi);
+    });
   } catch (e) { /* ignore */ }
 }
 
@@ -1318,10 +1328,13 @@ async function renderMixedReview(root, params) {
     pool.sort((a, b) => (stateForMode(a.c, a.mode).ease) - (stateForMode(b.c, b.mode).ease));
     items = pool.slice(0, 30);
   }
-  const queue = params.queue || shuffle(items);
+  const gradedQueue = params.queue || shuffle(items);
+  const previews = params.staged ? gradedQueue.filter(item => item.mode === 'zh2en' && !isMet(item.c))
+    .map(item => ({ ...item, mode: 'preview' })) : [];
+  const queue = [...previews, ...gradedQueue];
   if (!queue.length) { root.append(doneScreen('Nothing to review 🎉', {})); return; }
 
-  const sessionSize = queue.length;
+  const sessionSize = gradedQueue.length;
   const progressLabel = () => params.queue ? `${good} / ${sessionSize} correct` : `${i + 1} / ${queue.length}`;
   let i = 0, good = 0, again = 0;
   const stage = el('div', { class: 'stage' });
@@ -1329,26 +1342,49 @@ async function renderMixedReview(root, params) {
   draw();
 
   function advance(wasGood, requeueItem) {
-    if (wasGood) good++; else { again++; if (requeueItem) queue.push(requeueItem); }
+    if (wasGood) good++;
+    else {
+      again++;
+      if (requeueItem) {
+        const nextBlock = params.staged ? queue.findIndex((item, index) =>
+          index > i && item.mode !== requeueItem.mode) : -1;
+        queue.splice(nextBlock < 0 ? queue.length : nextBlock, 0, requeueItem);
+      }
+    }
     i++; draw();
   }
 
   function draw() {
     if (i >= queue.length) {
-      stage.replaceWith(doneScreen('Review complete! 🎊', { Reviewed: queue.length, Good: good, Again: again }));
+      stage.replaceWith(doneScreen('Review complete! 🎊', { Reviewed: params.staged ? good + again : queue.length, Good: good, Again: again }));
       return;
     }
     const item = queue[i];
     stage.innerHTML = '';
-    if (item.mode === 'tone') drawToneItem(item);
+    if (item.mode === 'preview') drawPreview(item.c);
+    else if (item.mode === 'tone') drawToneItem(item);
     else drawMeaningItem(item);
+  }
+
+  function drawPreview(c) {
+    const card = el('div', { class: 'card' }, el('div', { class: 'front' }, c.front), audioBtn(c));
+    const reveal = el('button', { class: 'btn primary', type: 'button', onclick: () => {
+      card.append(el('div', { class: 'divider' }), el('div', { class: 'meaning' }, c.meaning));
+      reveal.replaceWith(el('button', { class: 'btn primary', type: 'button', onclick: () => { i++; draw(); } }, 'Continue'));
+    } }, 'Reveal meaning');
+    _currentAudioCard = c;
+    maybeAutoplay(c);
+    stage.append(el('div', { class: 'progress-row' }, el('span', {}, 'First look'),
+      el('span', {}, `${i + 1} / ${previews.length}`)), card, reveal);
   }
 
   // ---- meaning card (zh2en / en2zh) ----
   function drawMeaningItem(item) {
     const { c, mode } = item;
     const dir = mode; // 'zh2en' | 'en2zh'
-    const dirLabel = dir === 'en2zh' ? 'EN→中' : '中→EN';
+    const cloze = dir === 'en2zh' && c.promptPinyin?.includes('____');
+    const dirLabel = params.staged ? (cloze ? 'Fill in the blank' : dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English')
+      : dir === 'en2zh' ? 'EN→中' : '中→EN';
     let revealed = false, saving = false;
     render();
     function render() {
@@ -1358,7 +1394,17 @@ async function renderMixedReview(root, params) {
         el('span', {}, `${dirLabel} · next ${fmtDue(stateForMode(c, dir).due)}`)));
       const card = el('div', { class: 'card', onclick: reveal });
       if (!revealed) {
-        if (dir === 'en2zh') { appendEn2zhPrompt(card, c); _currentAudioCard = null; }
+        if (dir === 'en2zh') {
+          if (params.staged && !cloze) card.append(el('div', { class: 'meaning' }, c.meaning));
+          else appendEn2zhPrompt(card, c);
+          if (params.staged && cloze && c.promptZh?.includes('____') && 'speechSynthesis' in window) {
+            card.append(el('button', { class: 'btn ghost', type: 'button', onclick: event => {
+              event.stopPropagation();
+              speakMandarin(c.promptZh.replace('____', '空白'));
+            } }, 'Listen to sentence'));
+          }
+          _currentAudioCard = null;
+        }
         else {
           card.append(el('div', { class: 'front' }, c.front)); // face-down 中→EN: no emoji (would spoil answer)
           card.append(audioBtn(c)); _currentAudioCard = c; maybeAutoplay(c);
@@ -1420,7 +1466,7 @@ async function renderMixedReview(root, params) {
     render();
     function render() {
       stage.innerHTML = '';
-      stage.append(el('div', { class: 'progress-row' }, el('span', {}, progressLabel()), el('span', {}, `🎵 ${c.meaning}`)));
+      stage.append(el('div', { class: 'progress-row' }, el('span', {}, progressLabel()), el('span', {}, `Tones · ${c.meaning}`)));
       const wrap = el('div', { class: 'card', style: 'min-height:26vh' });
       wrap.append(el('div', { class: 'drill-word' }, bare.join('')));
       wrap.append(el('div', { class: 'syllable-tones' }, ...bare.map((s, k) => {
