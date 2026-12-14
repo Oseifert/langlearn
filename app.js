@@ -537,7 +537,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v114 · staged daily study';
+const BUILD = 'v115 · cloze audio and English hints';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -807,6 +807,7 @@ function appendEn2zhPrompt(mount, c) {
   if (c.promptPinyin || c.promptZh) {
     const primary = c.promptPinyin || c.promptZh; // pinyin preferred; zh only as last resort
     mount.append(el('div', { class: 'prompt-pinyin-main' }, primary));
+    if (c.promptZh?.includes('____')) mount.append(audioBtn(c, true));
     if (c.promptEn) {
       const eng = el('div', { class: 'reveal-en', hidden: true }, c.promptEn);
       const btn = el('button', {
@@ -871,25 +872,35 @@ function appendNotes(card, c) {
 // Pre-generated Mandarin clips live at ./audio/<cardId>.mp3 (committed to the
 // repo, cached by the service worker → works offline once loaded).
 let _audioEl = null;
-function speakMandarin(text) {
-  if (!text || !('speechSynthesis' in window)) return;
+function speakMandarin(text, onError) {
+  if (!text || !('speechSynthesis' in window)) {
+    onError?.();
+    return;
+  }
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = 'zh-CN';
+  speech.onerror = event => {
+    if (!['canceled', 'interrupted'].includes(event.error)) onError?.();
+  };
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
 }
 
-function playCardAudio(c, ev) {
-  if (ev) ev.stopPropagation();
-  if (!c || !c.id) return;
+function playCardAudio(c, ev, sentence = false) {
+  ev?.stopPropagation();
+  if (!c?.id) return;
+  const text = sentence ? c.promptZh?.replaceAll('____', '空白') : c.hanzi;
+  const showError = ev ? () => toast('Mandarin audio is unavailable.') : undefined;
   try {
+    window.speechSynthesis?.cancel();
     if (!_audioEl) _audioEl = new Audio();
-    _audioEl.src = `./audio/${c.id}.mp3`;
-    _audioEl.currentTime = 0;
+    _audioEl.src = `./audio/${c.id}${sentence ? '-sentence' : ''}.mp3`;
     _audioEl.play().catch(error => {
-      if (error.name === 'NotSupportedError') speakMandarin(c.hanzi);
+      if (error.name !== 'AbortError') speakMandarin(text, showError);
     });
-  } catch (e) { /* ignore */ }
+  } catch (error) {
+    speakMandarin(text, showError);
+  }
 }
 
 // Clean inline speaker SVG (replaces the dated 🔊 emoji glyph).
@@ -923,9 +934,10 @@ function speakerSvg() {
 }
 
 // A round speaker button; stops click-propagation so it won't trigger card reveal.
-function audioBtn(c) {
-  return el('button', { class: 'audio-btn', 'aria-label': 'Play pronunciation',
-    onclick: (e) => playCardAudio(c, e) }, speakerSvg());
+function audioBtn(c, sentence = false) {
+  return el('button', { class: 'audio-btn', type: 'button',
+    'aria-label': sentence ? 'Play sentence' : 'Play pronunciation',
+    onclick: event => playCardAudio(c, event, sentence) }, speakerSvg());
 }
 
 // Clean inline checkmark SVG (replaces the ✅ emoji in the vocab list).
@@ -1397,12 +1409,6 @@ async function renderMixedReview(root, params) {
         if (dir === 'en2zh') {
           if (params.staged && !cloze) card.append(el('div', { class: 'meaning' }, c.meaning));
           else appendEn2zhPrompt(card, c);
-          if (params.staged && cloze && c.promptZh?.includes('____') && 'speechSynthesis' in window) {
-            card.append(el('button', { class: 'btn ghost', type: 'button', onclick: event => {
-              event.stopPropagation();
-              speakMandarin(c.promptZh.replace('____', '空白'));
-            } }, 'Listen to sentence'));
-          }
           _currentAudioCard = null;
         }
         else {
