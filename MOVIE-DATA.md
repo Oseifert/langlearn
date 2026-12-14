@@ -25,3 +25,5 @@ Reading timestamps use cue start and end times from the subtitle sources. Step 1
 The lower-intermediate listening section adds five Xiaogua Chinese lessons between steps 6 and 7. Their public creator transcripts supply the Chinese dialogue and cue timestamps. The original 41 step numbers are retained.
 
 *Travelling With Your Best Friends?* is a lower-intermediate Lazy Chinese lesson. Its reader uses all 823 cues from the [creator’s Chinese subtitles](https://cdn.lazychinese.com/srt/xMzSTrFbAbg.srt).
+
+Three more film readers use archived Mandarin tracks: [Au Revoir Taipei](https://2.assrt.net/xml/sub/302/302053.xml), [Waiting Alone](https://2.assrt.net/xml/sub/304/304717.xml), and [A Sun](https://2.assrt.net/xml/sub/665/665589.xml). Reading keeps the Chinese lines and their timestamps, omitting English subtitle layers and subtitle credits where identifiable. Timing and coverage depend on the source edition.

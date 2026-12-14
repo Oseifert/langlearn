@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=115', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=116', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=115', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=116', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -123,26 +123,24 @@ async function renderMovies(root, step) {
     if (title) renderMovieDetail(root, title, resolveWord);
     return;
   }
-  root.append(el('p', { class: 'hint' }, 'Try the extra lower-intermediate lessons before moving on to films. The percentage estimates vocabulary coverage.'));
-  let list = el('ol', { class: 'movie-list' });
-  let inLowerIntermediate = false;
-  root.append(list);
+  const sections = { Videos: [], Movies: [] };
   for (const title of path) {
-    const lowerIntermediate = title.collection === 'lower-intermediate';
-    if (lowerIntermediate !== inLowerIntermediate) {
-      inLowerIntermediate = lowerIntermediate;
-      list = lowerIntermediate ? el('ul', { class: 'movie-list' })
-        : el('ol', { class: 'movie-list', start: title.step });
-      root.append(el('h2', {}, lowerIntermediate ? 'Lower-intermediate listening' : 'Continue to films'), list);
+    const section = title.collection === 'lower-intermediate' || title.step <= 6 || [9, 10].includes(title.step)
+      ? sections.Videos : sections.Movies;
+    section.push({ title, coverage: movieCoverage((title.words || []).map(resolveWord)) });
+  }
+  for (const [label, entries] of Object.entries(sections)) {
+    const list = el('ul', { class: 'movie-list' });
+    entries.sort((a, b) => (b.coverage ?? -1) - (a.coverage ?? -1));
+    for (const { title, coverage } of entries) {
+      const status = coverage === null ? 'Coverage pending' : `${moviePercent(coverage)} known`;
+      list.append(el('li', {},
+        el('button', { class: 'deck movie-entry', type: 'button', onclick: () => app.go('movie', { step: title.step }) },
+          el('span', { class: 'media-entry-copy' }, el('strong', {}, title.title),
+            el('span', { class: 'sub' }, status, coverage >= MOVIE_READY ? ' · Ready to watch' : ''),
+            mediaProgress(coverage, 'Estimated dialogue word coverage')))));
     }
-    const coverage = movieCoverage((title.words || []).map(resolveWord));
-    const status = coverage === null ? 'Coverage pending' : `${moviePercent(coverage)} known`;
-    list.append(el('li', {},
-      el('button', { class: 'deck movie-entry', type: 'button', onclick: () => app.go('movie', { step: title.step }) },
-        lowerIntermediate ? null : el('span', { class: 'movie-step' }, title.step),
-        el('span', { class: 'media-entry-copy' }, el('strong', {}, title.title),
-          el('span', { class: 'sub' }, status, coverage >= MOVIE_READY ? ' · Ready to watch' : ''),
-          mediaProgress(coverage, 'Estimated dialogue word coverage')))));
+    root.append(el('h2', {}, label), list);
   }
   root.append(movieLink('https://hanzimatic.com/blog/posts/chinese-media-difficulty-and-learning-paths/', 'Original learning path'));
 }
@@ -369,7 +367,7 @@ async function renderMovieReading(root, title, words, startStudy) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=115`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=116`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
