@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T03:01:37.121Z",
+  "generatedAt": "2026-12-14T03:10:41.169Z",
   "decks": [
     {
       "id": "hw_20261210_class",
@@ -25,7 +25,7 @@
           "promptPinyin": "Kèrén zǒu le，qǐng ____ zhè jiān kèfáng.",
           "promptZh": "客人走了，请____这间客房。",
           "promptStyle": "cloze",
-          "promptEn": "The guest has left. Please ____ this room."
+          "promptEn": "The guest has left. Please ____ this room. (to clean)"
         },
         {
           "id": "c_3d5179631add",
@@ -42,7 +42,7 @@
           "promptPinyin": "Wǒ míngtiān zǎoshang kāichē ____ nǐ qù jīchǎng.",
           "promptZh": "我明天早上开车____你去机场。",
           "promptStyle": "cloze",
-          "promptEn": "Tomorrow morning I’ll ____ you to the airport by car."
+          "promptEn": "Tomorrow morning I’ll ____ you to the airport by car. (to deliver; to take someone somewhere)"
         },
         {
           "id": "c_ddae265e2d39",
@@ -61,7 +61,7 @@
           "promptPinyin": "Wǒmen dìng le yì jiān ____，zài sān lóu.",
           "promptZh": "我们订了一间____，在三楼。",
           "promptStyle": "cloze",
-          "promptEn": "We booked a ____ on the third floor."
+          "promptEn": "We booked a ____ on the third floor. (guest room; hotel room)"
         },
         {
           "id": "c_264082ffca11",
@@ -80,7 +80,7 @@
           "promptPinyin": "Wǒ gěi māma ____，ránhòu bǎ xìn jì gěi tā.",
           "promptZh": "我给妈妈____，然后把信寄给她。",
           "promptStyle": "cloze",
-          "promptEn": "I’ll ____ to Mom, then mail it to her."
+          "promptEn": "I’ll ____ to Mom, then mail it to her. (to write a letter)"
         },
         {
           "id": "c_fb02f3625b8a",
@@ -105,7 +105,7 @@
           "promptPinyin": "Wǒ méi yǒu kèhù de diànhuà hàomǎ，wǒ kěyǐ gěi tā ____.",
           "promptZh": "我没有客户的电话号码，我可以给他____。",
           "promptStyle": "cloze",
-          "promptEn": "I don’t have the client’s phone number. I can ____ to him."
+          "promptEn": "I don’t have the client’s phone number. I can ____ to him. (to write an email)"
         },
         {
           "id": "c_07cba920763f",
@@ -122,7 +122,7 @@
           "promptPinyin": "Wǒ xiě hǎo diànzǐ yóujiàn le，xiànzài jiù ____ gěi nǐ.",
           "promptZh": "我写好电子邮件了，现在就____给你。",
           "promptStyle": "cloze",
-          "promptEn": "I finished writing the email. I’ll ____ it to you now."
+          "promptEn": "I finished writing the email. I’ll ____ it to you now. (to send (a message or email))"
         },
         {
           "id": "c_d2a8226a2831",
@@ -141,7 +141,7 @@
           "promptPinyin": "Wǒ shōudào nǐ de ____ le，míngtiān jiàn.",
           "promptZh": "我收到你的____了，明天见。",
           "promptStyle": "cloze",
-          "promptEn": "I got your ____. See you tomorrow."
+          "promptEn": "I got your ____. See you tomorrow. (text message)"
         },
         {
           "id": "c_98bd063bfcae",
@@ -164,7 +164,7 @@
           "promptPinyin": "Nǐ dào jiǔdiàn yǐhòu，qǐng ____ wǒ.",
           "promptZh": "你到酒店以后，请____我。",
           "promptStyle": "cloze",
-          "promptEn": "After you get to the hotel, please ____ me."
+          "promptEn": "After you get to the hotel, please ____ me. (to send a text message to someone)"
         },
         {
           "id": "c_e4576f4685ff",
@@ -183,7 +183,7 @@
           "promptPinyin": "Nǐ ____ wǒ fā de yóujiàn le ma?",
           "promptZh": "你____我发的邮件了吗？",
           "promptStyle": "cloze",
-          "promptEn": "Did you ____ the email I sent?"
+          "promptEn": "Did you ____ the email I sent? (to receive)"
         },
         {
           "id": "c_c84fa6bf1c11",
@@ -200,7 +200,7 @@
           "promptPinyin": "Wǒ xiànzài hěn máng，wǎn yìdiǎn zài ____ nǐ de duǎnxìn.",
           "promptZh": "我现在很忙，晚一点再____你的短信。",
           "promptStyle": "cloze",
-          "promptEn": "I’m busy now. I’ll ____ to your text a little later."
+          "promptEn": "I’m busy now. I’ll ____ to your text a little later. (to reply (to a message))"
         },
         {
           "id": "c_d374edf2b647",
@@ -219,7 +219,7 @@
           "promptPinyin": "Nǐ kěyǐ zuò dìtiě qù，____ jiào chē qù.",
           "promptZh": "你可以坐地铁去，____叫车去。",
           "promptStyle": "cloze",
-          "promptEn": "You can take the subway ____ call a ride."
+          "promptEn": "You can take the subway ____ call a ride. (or; alternatively)"
         },
         {
           "id": "c_bef07a51f7b8",
@@ -236,7 +236,7 @@
           "promptPinyin": "Wǒ jīntiān shōudào le sān ____ diànzǐ yóujiàn.",
           "promptZh": "我今天收到了三____电子邮件。",
           "promptStyle": "cloze",
-          "promptEn": "I got three ____ emails today. (Use the measure word.)"
+          "promptEn": "I got three ____ emails today. (Use the measure word.) (measure word for letters and emails)"
         },
         {
           "id": "c_d1078aa61273",
@@ -255,7 +255,7 @@
           "promptPinyin": "Wǒ xiàwǔ yào gěi yí wèi xīn ____ dǎ diànhuà.",
           "promptZh": "我下午要给一位新____打电话。",
           "promptStyle": "cloze",
-          "promptEn": "I’m calling a new ____ this afternoon."
+          "promptEn": "I’m calling a new ____ this afternoon. (client; customer)"
         },
         {
           "id": "c_443d1a1b44a6",
@@ -274,7 +274,7 @@
           "promptPinyin": "Wǒmen yào qù jīchǎng，nǐ néng bāng wǒmen ____ ma?",
           "promptZh": "我们要去机场，你能帮我们____吗？",
           "promptStyle": "cloze",
-          "promptEn": "We’re going to the airport. Could you help us ____?"
+          "promptEn": "We’re going to the airport. Could you help us ____? (to call or book a ride)"
         },
         {
           "id": "c_8032a54ef6d4",
@@ -294,7 +294,7 @@
           "promptPinyin": "Wǒ méi dài xiànjīn，kěyǐ ____ ma?",
           "promptZh": "我没带现金，可以____吗？",
           "promptStyle": "cloze",
-          "promptEn": "I didn’t bring cash. Can I ____?"
+          "promptEn": "I didn’t bring cash. Can I ____? (to pay by card)"
         },
         {
           "id": "c_8605a4e5e835",
@@ -313,7 +313,7 @@
           "promptPinyin": "Lǎoshī wèn le yí ge wèntí，qǐng nǐ yòng Zhōngwén ____.",
           "promptZh": "老师问了一个问题，请你用中文____。",
           "promptStyle": "cloze",
-          "promptEn": "The teacher asked a question. Please ____ in Chinese."
+          "promptEn": "The teacher asked a question. Please ____ in Chinese. (to answer; to reply to a question)"
         }
       ]
     },
@@ -340,7 +340,7 @@
           "promptPinyin": "Wǒ míngtiān yào qù Shànghǎi ____，bù shì qù dùjià.",
           "promptZh": "我明天要去上海____，不是去度假。",
           "promptStyle": "cloze",
-          "promptEn": "Tomorrow I’m going to Shanghai to ____, rather than for a vacation."
+          "promptEn": "Tomorrow I’m going to Shanghai to ____, rather than for a vacation. (to go on a business trip)"
         },
         {
           "id": "c_3d1113e98186",
@@ -359,7 +359,7 @@
           "promptPinyin": "Wǒ xǐhuan gēn péngyou yìqǐ ____.",
           "promptZh": "我喜欢跟朋友一起____。",
           "promptStyle": "cloze",
-          "promptEn": "I like to ____ with friends."
+          "promptEn": "I like to ____ with friends. (to travel; a trip)"
         },
         {
           "id": "c_dc1e05bf2649",
@@ -380,7 +380,7 @@
           "promptPinyin": "Wǒ qù ____ wèn yíxià，kàn tāmen néng bù néng bāng wǒ dìng fáng.",
           "promptZh": "我去____问一下，看他们能不能帮我订房。",
           "promptStyle": "cloze",
-          "promptEn": "I’ll ask the ____ if they can book a room for me."
+          "promptEn": "I’ll ask the ____ if they can book a room for me. (travel agency)"
         },
         {
           "id": "c_7736124e8a41",
@@ -397,7 +397,7 @@
           "promptPinyin": "Wǒ xiǎng ____ yì jiān dānrénfáng.",
           "promptZh": "我想____一间单人房。",
           "promptStyle": "cloze",
-          "promptEn": "I’d like to ____ a single room."
+          "promptEn": "I’d like to ____ a single room. (to book; to reserve)"
         },
         {
           "id": "c_332d7ed7656b",
@@ -418,7 +418,7 @@
           "promptPinyin": "Wǒ yí ge rén zhù，qǐng gěi wǒ yì jiān ____.",
           "promptZh": "我一个人住，请给我一间____。",
           "promptStyle": "cloze",
-          "promptEn": "I’m staying by myself. Please give me a ____."
+          "promptEn": "I’m staying by myself. Please give me a ____. (single room)"
         },
         {
           "id": "c_bde9ed308711",
@@ -439,7 +439,7 @@
           "promptPinyin": "Wǒmen liǎng ge rén zhù，qǐng gěi wǒmen yì jiān ____.",
           "promptZh": "我们两个人住，请给我们一间____。",
           "promptStyle": "cloze",
-          "promptEn": "There are two of us staying. Please give us a ____."
+          "promptEn": "There are two of us staying. Please give us a ____. (double room; room for two)"
         },
         {
           "id": "c_9e84573c86f1",
@@ -458,7 +458,7 @@
           "promptPinyin": "Wǒmen yào dìng yì jiān ____，yǒu yí ge wòshì hé yí ge kètīng.",
           "promptZh": "我们要订一间____，有一个卧室和一个客厅。",
           "promptStyle": "cloze",
-          "promptEn": "We’d like to book a ____ with a bedroom and a living room."
+          "promptEn": "We’d like to book a ____ with a bedroom and a living room. (suite)"
         },
         {
           "id": "c_dddaba94f0f3",
@@ -477,7 +477,7 @@
           "promptPinyin": "Wǒ yǒu yí ge wèntí，xiǎng gēn nǐmen de ____ shuō.",
           "promptZh": "我有一个问题，想跟你们的____说。",
           "promptStyle": "cloze",
-          "promptEn": "I have a question and would like to speak with your ____."
+          "promptEn": "I have a question and would like to speak with your ____. (manager)"
         },
         {
           "id": "c_00671b8da44a",
@@ -496,7 +496,7 @@
           "promptPinyin": "Wǒ xià ge yuè bù gōngzuò，yào qù hǎibiān ____.",
           "promptZh": "我下个月不工作，要去海边____。",
           "promptStyle": "cloze",
-          "promptEn": "I won’t be working next month. I’m going to the seaside to ____."
+          "promptEn": "I won’t be working next month. I’m going to the seaside to ____. (to go on vacation)"
         },
         {
           "id": "c_4cbd4c5670d0",
@@ -515,7 +515,7 @@
           "promptPinyin": "Wǒ zài jiǔdiàn yì lóu de ____ děng nǐ.",
           "promptZh": "我在酒店一楼的____等你。",
           "promptStyle": "cloze",
-          "promptEn": "I’ll wait for you in the ____ on the hotel’s first floor."
+          "promptEn": "I’ll wait for you in the ____ on the hotel’s first floor. (lobby)"
         },
         {
           "id": "c_e5cb0df24edb",
@@ -534,7 +534,7 @@
           "promptPinyin": "Qǐng qù jiǔdiàn de ____ dēngjì.",
           "promptZh": "请去酒店的____登记。",
           "promptStyle": "cloze",
-          "promptEn": "Please go to the hotel’s ____ to check in."
+          "promptEn": "Please go to the hotel’s ____ to check in. (front desk; reception)"
         },
         {
           "id": "c_e2dedd8484ac",
@@ -553,7 +553,7 @@
           "promptPinyin": "Jīntiān yǒu jǐ wèi ____ yào zhù zài zhè jiā jiǔdiàn?",
           "promptZh": "今天有几位____要住在这家酒店？",
           "promptStyle": "cloze",
-          "promptEn": "How many ____ are staying at this hotel today?"
+          "promptEn": "How many ____ are staying at this hotel today? (guest; customer)"
         },
         {
           "id": "c_a4ebdb944ce1",
@@ -572,7 +572,7 @@
           "promptPinyin": "Qǐng zài qiántái ____ nǐ de míngzi.",
           "promptZh": "请在前台____你的名字。",
           "promptStyle": "cloze",
-          "promptEn": "Please ____ your name at the front desk."
+          "promptEn": "Please ____ your name at the front desk. (to register; to check in)"
         },
         {
           "id": "c_5a65aaf79d5d",
@@ -591,7 +591,7 @@
           "promptPinyin": "Qǐng gěi wǒ kàn yíxià nǐ de ____，hùzhào yě kěyǐ.",
           "promptZh": "请给我看一下你的____，护照也可以。",
           "promptStyle": "cloze",
-          "promptEn": "Please show me your ____. A passport is fine too."
+          "promptEn": "Please show me your ____. A passport is fine too. (identification document; credentials)"
         },
         {
           "id": "c_141184e8419e",
@@ -612,7 +612,7 @@
           "promptPinyin": "Wǒ xiǎng yùndòng，jiǔdiàn yǒu ____ ma?",
           "promptZh": "我想运动，酒店有____吗？",
           "promptStyle": "cloze",
-          "promptEn": "I want to exercise. Does the hotel have a ____?"
+          "promptEn": "I want to exercise. Does the hotel have a ____? (gym; fitness room)"
         },
         {
           "id": "c_3b29fd309148",
@@ -633,7 +633,7 @@
           "promptPinyin": "Wǒ qù lóu xià de ____ mǎi yì píng shuǐ.",
           "promptZh": "我去楼下的____买一瓶水。",
           "promptStyle": "cloze",
-          "promptEn": "I’m going to the ____ downstairs to buy a bottle of water."
+          "promptEn": "I’m going to the ____ downstairs to buy a bottle of water. (small shop; kiosk)"
         },
         {
           "id": "c_7c7950b1abc4",
@@ -652,7 +652,7 @@
           "promptPinyin": "Zhè shì wǒ gěi nǐ mǎi de shēngrì ____.",
           "promptZh": "这是我给你买的生日____。",
           "promptStyle": "cloze",
-          "promptEn": "This is the birthday ____ I bought you."
+          "promptEn": "This is the birthday ____ I bought you. (gift)"
         },
         {
           "id": "c_f6e6ea43ed3a",
@@ -671,7 +671,7 @@
           "promptPinyin": "Wǒ de ____ tài zhòng le，nǐ néng bāng wǒ ná yíxià ma?",
           "promptZh": "我的____太重了，你能帮我拿一下吗？",
           "promptStyle": "cloze",
-          "promptEn": "My ____ is too heavy. Could you help me carry it?"
+          "promptEn": "My ____ is too heavy. Could you help me carry it? (luggage)"
         },
         {
           "id": "c_ff786e3653e0",
@@ -692,7 +692,7 @@
           "promptPinyin": "Wǒ wàng le dài ____，kěyǐ yòng hùzhào ma?",
           "promptZh": "我忘了带____，可以用护照吗？",
           "promptStyle": "cloze",
-          "promptEn": "I forgot to bring my ____. Can I use my passport?"
+          "promptEn": "I forgot to bring my ____. Can I use my passport? (identity card)"
         },
         {
           "id": "c_7bb994e4c6f1",
@@ -713,7 +713,7 @@
           "promptPinyin": "Wǒ méiyǒu xiànjīn，kěyǐ yòng ____ ma?",
           "promptZh": "我没有现金，可以用____吗？",
           "promptStyle": "cloze",
-          "promptEn": "I don’t have cash. Can I use a ____?"
+          "promptEn": "I don’t have cash. Can I use a ____? (credit card)"
         },
         {
           "id": "c_2a9e85af11e2",
@@ -734,7 +734,7 @@
           "promptPinyin": "Wǒ xiǎng pāi zhàopiàn，dànshì wǒ méi dài ____.",
           "promptZh": "我想拍照片，但是我没带____。",
           "promptStyle": "cloze",
-          "promptEn": "I want to take pictures, but I didn’t bring my ____."
+          "promptEn": "I want to take pictures, but I didn’t bring my ____. (camera)"
         },
         {
           "id": "c_eb73d9cb95e9",
@@ -753,7 +753,7 @@
           "promptPinyin": "Zhè jiā diàn bù néng shuākǎ，zhǐ shōu ____.",
           "promptZh": "这家店不能刷卡，只收____。",
           "promptStyle": "cloze",
-          "promptEn": "This shop takes ____ only. You can’t pay by card."
+          "promptEn": "This shop takes ____ only. You can’t pay by card. (cash)"
         },
         {
           "id": "c_9aa1cafd7fb9",
@@ -778,7 +778,7 @@
           "promptPinyin": "Wǒ qǐng ____ sòng liǎng tiáo máojīn dào fángjiān.",
           "promptZh": "我请____送两条毛巾到房间。",
           "promptStyle": "cloze",
-          "promptEn": "I asked the ____ to bring two towels to the room."
+          "promptEn": "I asked the ____ to bring two towels to the room. (hotel room attendant)"
         },
         {
           "id": "c_8cc03893f5ce",
@@ -799,7 +799,7 @@
           "promptPinyin": "Měitiān zǎoshang，____ dōu lái qīngjié dàtáng.",
           "promptZh": "每天早上，____都来清洁大堂。",
           "promptStyle": "cloze",
-          "promptEn": "Every morning, the ____ comes to clean the lobby."
+          "promptEn": "Every morning, the ____ comes to clean the lobby. (cleaner; janitor)"
         },
         {
           "id": "c_dffb259e134d",
@@ -822,7 +822,7 @@
           "promptPinyin": "Wǒ zài dàtáng yǒu yí ge wèntí，xiǎng zhǎo ____.",
           "promptZh": "我在大堂有一个问题，想找____。",
           "promptStyle": "cloze",
-          "promptEn": "I have a problem in the lobby and would like to find the ____."
+          "promptEn": "I have a problem in the lobby and would like to find the ____. (lobby manager)"
         }
       ]
     },
