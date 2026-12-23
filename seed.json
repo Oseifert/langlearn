@@ -1,7 +1,262 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T03:10:41.169Z",
+  "generatedAt": "2026-12-23T21:32:28.341Z",
   "decks": [
+    {
+      "id": "hw_20261223_class",
+      "title": "Movement, Body Parts, and Everyday Vocabulary",
+      "source": "Class vocabulary",
+      "createdAt": "2026-12-23T21:32:28.341Z",
+      "cards": [
+        {
+          "id": "c_b2f2068ab250",
+          "front": "ná qǐlai",
+          "pinyin": "ná qǐlai",
+          "meaning": "to pick up",
+          "hanzi": "拿起来",
+          "tones": [
+            2,
+            3,
+            5
+          ],
+          "syllables": [
+            "ná",
+            "qǐ",
+            "lai"
+          ],
+          "promptPinyin": "Qǐng ____ zhuōzi shàng de shū.",
+          "promptZh": "请____桌子上的书。",
+          "promptStyle": "cloze",
+          "promptEn": "Please ____ the book on the table. (to pick up)"
+        },
+        {
+          "id": "c_2fcb1b3e83e5",
+          "front": "jìnqù",
+          "pinyin": "jìnqù",
+          "meaning": "to go in",
+          "hanzi": "进去",
+          "tones": [
+            4,
+            4
+          ],
+          "syllables": [
+            "jìn",
+            "qù"
+          ],
+          "promptPinyin": "Wǒ zài wàimiàn děng nǐ, nǐ xiān ____ ba.",
+          "promptZh": "我在外面等你，你先____吧。",
+          "promptStyle": "cloze",
+          "promptEn": "I’ll wait for you outside. You can ____ first. (to go in)"
+        },
+        {
+          "id": "c_28d765b8f8d1",
+          "front": "chūlái",
+          "pinyin": "chūlái",
+          "meaning": "to come out",
+          "hanzi": "出来",
+          "tones": [
+            1,
+            2
+          ],
+          "syllables": [
+            "chū",
+            "lái"
+          ],
+          "promptPinyin": "Wǒ zài ménkǒu děng nǐ, nǐ kěyǐ ____ le.",
+          "promptZh": "我在门口等你，你可以____了。",
+          "promptStyle": "cloze",
+          "promptEn": "I’m waiting by the door. You can ____ now. (to come out)"
+        },
+        {
+          "id": "c_ea79e41233c3",
+          "front": "ěrduo",
+          "pinyin": "ěrduo",
+          "meaning": "ear",
+          "hanzi": "耳朵",
+          "tones": [
+            3,
+            5
+          ],
+          "syllables": [
+            "ěr",
+            "duo"
+          ],
+          "promptPinyin": "Wǒ de zuǒ ____ yǒudiǎn téng.",
+          "promptZh": "我的左____有点疼。",
+          "promptStyle": "cloze",
+          "promptEn": "My left ____ hurts a little. (ear)"
+        },
+        {
+          "id": "c_7e444c6e3c48",
+          "front": "bízi",
+          "pinyin": "bízi",
+          "meaning": "nose",
+          "hanzi": "鼻子",
+          "tones": [
+            2,
+            5
+          ],
+          "syllables": [
+            "bí",
+            "zi"
+          ],
+          "promptPinyin": "Wǒ de ____ tài xiǎo le.",
+          "promptZh": "我的____太小了。",
+          "promptStyle": "cloze",
+          "promptEn": "My ____ is too small. (nose)"
+        },
+        {
+          "id": "c_8a83081ae3b8",
+          "front": "zuǐba",
+          "pinyin": "zuǐba",
+          "meaning": "mouth",
+          "hanzi": "嘴巴",
+          "tones": [
+            3,
+            5
+          ],
+          "syllables": [
+            "zuǐ",
+            "ba"
+          ],
+          "promptPinyin": "Chī dōngxi de shíhou, ____ lǐ yǒu dōngxi jiù bié shuōhuà.",
+          "promptZh": "吃东西的时候，____里有东西就别说话。",
+          "promptStyle": "cloze",
+          "promptEn": "When you’re eating, don’t talk with food in your ____. (mouth)"
+        },
+        {
+          "id": "c_f8917d61701c",
+          "front": "shǒu",
+          "pinyin": "shǒu",
+          "meaning": "hand",
+          "hanzi": "手",
+          "tones": [
+            3
+          ],
+          "syllables": [
+            "shǒu"
+          ],
+          "promptPinyin": "Chīfàn qián, qǐng xiān xǐ ____.",
+          "promptZh": "吃饭前，请先洗____。",
+          "promptStyle": "cloze",
+          "promptEn": "Please wash your ____ before eating. (hand)"
+        },
+        {
+          "id": "c_59bef335eee0",
+          "front": "jiǎo",
+          "pinyin": "jiǎo",
+          "meaning": "foot",
+          "hanzi": "脚",
+          "tones": [
+            3
+          ],
+          "syllables": [
+            "jiǎo"
+          ],
+          "promptPinyin": "Jīntiān zǒu le hěn duō lù, wǒ de ____ hěn téng.",
+          "promptZh": "今天走了很多路，我的____很疼。",
+          "promptStyle": "cloze",
+          "promptEn": "I walked a lot today, and my ____ hurts. (foot)"
+        },
+        {
+          "id": "c_8df760af30c9",
+          "front": "fàngjià",
+          "pinyin": "fàngjià",
+          "meaning": "to have time off",
+          "hanzi": "放假",
+          "tones": [
+            4,
+            4
+          ],
+          "syllables": [
+            "fàng",
+            "jià"
+          ],
+          "promptPinyin": "Míngtiān xuéxiào ____, bú yòng shàngkè.",
+          "promptZh": "明天学校____，不用上课。",
+          "promptStyle": "cloze",
+          "promptEn": "Tomorrow we ____ from school, so there’s no class. (to have time off)"
+        },
+        {
+          "id": "c_22a46f488f12",
+          "front": "páizi",
+          "pinyin": "páizi",
+          "meaning": "brand",
+          "hanzi": "牌子",
+          "tones": [
+            2,
+            5
+          ],
+          "syllables": [
+            "pái",
+            "zi"
+          ],
+          "promptPinyin": "Nǐ de shǒujī shì shénme ____?",
+          "promptZh": "你的手机是什么____？",
+          "promptStyle": "cloze",
+          "promptEn": "What ____ is your phone? (brand)"
+        },
+        {
+          "id": "c_967d65e68a3f",
+          "front": "bǎ",
+          "pinyin": "bǎ",
+          "meaning": "particle that puts the affected object before the verb",
+          "hanzi": "把",
+          "tones": [
+            3
+          ],
+          "syllables": [
+            "bǎ"
+          ],
+          "promptPinyin": "Wǒ ____ wǒ de shǒujī fàng zài zhuōzi shàng.",
+          "promptZh": "我____我的手机放在桌子上。",
+          "promptStyle": "cloze",
+          "promptEn": "I put my phone on the table. (particle that puts the affected object before the verb)"
+        },
+        {
+          "id": "c_59abc1026b68",
+          "front": "xiāngshuǐ",
+          "pinyin": "xiāngshuǐ",
+          "meaning": "perfume",
+          "hanzi": "香水",
+          "tones": [
+            1,
+            3
+          ],
+          "syllables": [
+            "xiāng",
+            "shuǐ"
+          ],
+          "promptPinyin": "Māma hěn xǐhuan zhège ____.",
+          "promptZh": "妈妈很喜欢这个____。",
+          "promptStyle": "cloze",
+          "promptEn": "Mom really likes this ____. (perfume)"
+        },
+        {
+          "id": "c_e357eddac2a6",
+          "front": "nánshì xiāngshuǐ",
+          "pinyin": "nánshì xiāngshuǐ",
+          "meaning": "men’s cologne",
+          "hanzi": "男士香水",
+          "tones": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "syllables": [
+            "nán",
+            "shì",
+            "xiāng",
+            "shuǐ"
+          ],
+          "promptPinyin": "Wǒ mǎi le ____ sòng gěi bàba.",
+          "promptZh": "我买了____送给爸爸。",
+          "promptStyle": "cloze",
+          "promptEn": "I bought ____ for Dad. (men’s cologne)"
+        }
+      ]
+    },
     {
       "id": "hw_20261210_class",
       "title": "Messages and Everyday Services",

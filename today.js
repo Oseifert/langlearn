@@ -124,7 +124,7 @@ async function startDailyReview(chapterId, kind) {
 
 function renderToday(root, daily, decks, cards) {
   const { target, correct, streak } = daily;
-  const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_20261210_class'));
+  const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_20261223_class'));
   const complete = correct.size >= target;
   const goal = el('input', { type: 'number', min: 1, max: 500, value: target, required: '', inputmode: 'numeric', 'aria-label': 'Daily review goal' });
   const settings = el('details', { class: 'goal-settings' }, el('summary', {}, 'Change goal'),
