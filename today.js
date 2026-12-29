@@ -54,6 +54,7 @@ const DAILY_GROUPS = [
 ];
 
 function dailyMeaningMode(card) {
+  if (card.recallFirst) return 'en2zh';
   const hasRecalled = card.enZhState.reps > 0 || (card.enZhState.lapses > 0 && card.zhEnState.reps > 0);
   return hasRecalled || card.zhEnState.reps >= 2 ? 'en2zh' : 'zh2en';
 }
@@ -68,7 +69,9 @@ function planDailyReview(all, chapterId, kind, { target, correct, missed }, time
     const inChapter = c.deckId === chapterId;
     if (!inChapter && !isMet(c)) continue;
     const meaning = dailyMeaningMode(c);
-    const modes = kind === 'chapter' || !isMet(c) || !cardHasTones(c) ? [meaning] : [meaning, 'tone'];
+    const needsFirstRecall = c.recallFirst && !c.enZhState.reps;
+    const modes = kind === 'chapter' || needsFirstRecall || !isMet(c) || !cardHasTones(c)
+      ? [meaning] : [meaning, 'tone'];
     for (const mode of modes) {
       const key = reviewKey(c, mode);
       if (kind !== 'chapter' && correct.has(key)) continue;

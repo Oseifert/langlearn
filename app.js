@@ -313,6 +313,7 @@ async function importDeck(deckRaw, notify = true) {
   const byId = new Map(existingCards.map(c => [c.id, c]));
   const recs = (deckRaw.cards || []).map(raw => {
     const rec = makeCardRecord(raw, deckId);
+    if (deck.source === 'Class vocabulary') rec.recallFirst = true;
     const prev = byId.get(rec.id);
     if (prev) {
       // migrate: old schema had single meaningState -> seed both directions from it
@@ -537,7 +538,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v119 · Everyday class vocabulary';
+const BUILD = 'v120 · Direct class practice';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date

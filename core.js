@@ -111,12 +111,13 @@
   }
 
   // ---------- new-card introduction (batched Learn) ----------
-  // A card is "met" once it has been introduced (graduated into the SRS via a
+  // Class vocabulary is ready for practice on import. A card is also "met"
+  // once it has been introduced (graduated into the SRS via a
   // Learn batch) OR it already has at least one successful rep in any mode
   // (covers cards learned before this feature existed). We never require reps
   // here so introducing a card doesn't fake mastery progress.
   function isMet(c) {
-    if (c && c.introduced) return true;
+    if (c?.recallFirst || c?.introduced) return true;
     if (!c) return false;
     for (const mode of modesFor(c)) { const s = stateForMode(c, mode); if (s && s.reps >= 1) return true; }
     return false;
