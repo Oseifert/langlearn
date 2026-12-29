@@ -1,7 +1,189 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T21:32:28.341Z",
+  "generatedAt": "2026-12-29T23:00:28.009Z",
   "decks": [
+    {
+      "id": "hw_20261229_everyday",
+      "title": "Everyday Actions and Objects",
+      "source": "Class vocabulary",
+      "createdAt": "2026-12-29T23:00:28.009Z",
+      "cards": [
+        {
+          "id": "c_017c000935f9",
+          "front": "guòlái",
+          "pinyin": "guòlái",
+          "meaning": "to come over",
+          "hanzi": "过来",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "guò",
+            "lái"
+          ],
+          "promptPinyin": "Nǐ xiànzài néng ____ ma?",
+          "promptZh": "你现在能____吗？",
+          "promptStyle": "cloze",
+          "promptEn": "Can you ____ now? (to come over)"
+        },
+        {
+          "id": "c_31e5cccd9af9",
+          "front": "guānshàng",
+          "pinyin": "guānshàng",
+          "meaning": "to close or shut",
+          "hanzi": "关上",
+          "tones": [
+            1,
+            4
+          ],
+          "syllables": [
+            "guān",
+            "shàng"
+          ],
+          "promptPinyin": "Wàimiàn hěn lěng, qǐng ____ chuānghu.",
+          "promptZh": "外面很冷，请____窗户。",
+          "promptStyle": "cloze",
+          "promptEn": "It’s cold outside. Please ____ the window. (to close or shut)",
+          "notes": "For turning a phone off, use guānjī or guān shǒujī."
+        },
+        {
+          "id": "c_735984b5793d",
+          "front": "kōngtiáo",
+          "pinyin": "kōngtiáo",
+          "meaning": "air conditioner",
+          "hanzi": "空调",
+          "tones": [
+            1,
+            2
+          ],
+          "syllables": [
+            "kōng",
+            "tiáo"
+          ],
+          "promptPinyin": "Fángjiān tài rè le, qǐng kāi ____.",
+          "promptZh": "房间太热了，请开____。",
+          "promptStyle": "cloze",
+          "promptEn": "The room is too hot. Please turn on the ____. (air conditioner)"
+        },
+        {
+          "id": "c_98d7938bf93d",
+          "front": "huànchéng",
+          "pinyin": "huànchéng",
+          "meaning": "to change into or convert to",
+          "hanzi": "换成",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "huàn",
+            "chéng"
+          ],
+          "promptPinyin": "Qǐng bǎ zhèxiē Měiyuán ____ Rénmínbì.",
+          "promptZh": "请把这些美元____人民币。",
+          "promptStyle": "cloze",
+          "promptEn": "Please ____ these US dollars to Chinese yuan. (to change into or convert to)"
+        },
+        {
+          "id": "c_9acd47aac711",
+          "front": "huàn qián",
+          "pinyin": "huàn qián",
+          "meaning": "to exchange money",
+          "hanzi": "换钱",
+          "tones": [
+            4,
+            2
+          ],
+          "syllables": [
+            "huàn",
+            "qián"
+          ],
+          "promptPinyin": "Wǒ míngtiān yào qù yínháng ____.",
+          "promptZh": "我明天要去银行____。",
+          "promptStyle": "cloze",
+          "promptEn": "I’m going to the bank tomorrow to ____. (to exchange money)"
+        },
+        {
+          "id": "c_be6e66c8407e",
+          "front": "chōuyān",
+          "pinyin": "chōuyān",
+          "meaning": "to smoke cigarettes",
+          "hanzi": "抽烟",
+          "tones": [
+            1,
+            1
+          ],
+          "syllables": [
+            "chōu",
+            "yān"
+          ],
+          "promptPinyin": "Zhèlǐ bù néng ____.",
+          "promptZh": "这里不能____。",
+          "promptStyle": "cloze",
+          "promptEn": "You can’t ____ here. (to smoke cigarettes)"
+        },
+        {
+          "id": "c_6b6d682de1c7",
+          "front": "chē yàoshi",
+          "pinyin": "chē yàoshi",
+          "meaning": "car keys",
+          "hanzi": "车钥匙",
+          "tones": [
+            1,
+            4,
+            5
+          ],
+          "syllables": [
+            "chē",
+            "yào",
+            "shi"
+          ],
+          "promptPinyin": "Wǒ yào kāichē, kěshì wǒ zhǎo bú dào ____.",
+          "promptZh": "我要开车，可是我找不到____。",
+          "promptStyle": "cloze",
+          "promptEn": "I need to drive, but I can’t find my ____. (car keys)"
+        },
+        {
+          "id": "c_826792221bd9",
+          "front": "kǒudài",
+          "pinyin": "kǒudài",
+          "meaning": "pocket",
+          "hanzi": "口袋",
+          "tones": [
+            3,
+            4
+          ],
+          "syllables": [
+            "kǒu",
+            "dài"
+          ],
+          "promptPinyin": "Wǒ de shǒujī zài kùzi de ____ lǐ.",
+          "promptZh": "我的手机在裤子的____里。",
+          "promptStyle": "cloze",
+          "promptEn": "My phone is in my pants ____. (pocket)"
+        },
+        {
+          "id": "c_f903567ff649",
+          "front": "qiāo mén",
+          "pinyin": "qiāo mén",
+          "meaning": "to knock on the door",
+          "hanzi": "敲门",
+          "tones": [
+            1,
+            2
+          ],
+          "syllables": [
+            "qiāo",
+            "mén"
+          ],
+          "promptPinyin": "Mén guān zhe, nǐ xiān ____ ba.",
+          "promptZh": "门关着，你先____吧。",
+          "promptStyle": "cloze",
+          "promptEn": "The door is closed. Please ____ first. (to knock on the door)"
+        }
+      ]
+    },
     {
       "id": "hw_20261223_class",
       "title": "Movement, Body Parts, and Everyday Vocabulary",
