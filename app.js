@@ -474,8 +474,9 @@ function modeDue(cards, mode) {
 const app = {
   stack: [],
   async go(view, params) {
+    this.cur().scroll = window.scrollY;
     this.stack.push({ view, params });
-    await render();
+    await renderDestination();
   },
   // Navigate to a view that logically lives ABOVE the current one in the nav
   // hierarchy (e.g. a "Back to deck" / "Back to home" button). Instead of
@@ -490,29 +491,37 @@ const app = {
       const f = this.stack[k];
       if (f.view === view && (want === undefined || (f.params && f.params.deckId) === want)) {
         this.stack.length = k + 1;        // truncate everything above the match
-        await render();
+        await renderDestination(this.cur().scroll);
         return;
       }
     }
     // No ancestor to return to — replace the current frame rather than push,
     // so transient screens (learn/done) don't linger in history.
     this.stack[this.stack.length - 1] = { view, params };
-    await render();
+    await renderDestination();
   },
   async back() {
     this.stack.pop();
     if (!this.stack.length) this.stack.push({ view: 'home' });
-    await render();
+    await renderDestination(this.cur().scroll);
   },
   // Swap the current frame in place (no depth change). Used when a transient
   // screen hands off to another transient screen at the same level (e.g. the
   // Learn done-screen starting the next Learn batch) so history stays flat.
   async replace(view, params = {}) {
     this.stack[this.stack.length - 1] = { view, params };
-    await render();
+    await renderDestination();
   },
   cur() { return this.stack[this.stack.length - 1] || { view: 'home' }; },
 };
+
+async function renderDestination(scroll = 0) {
+  const frame = app.cur();
+  await render();
+  if (app.cur() !== frame) return;
+  $('#title').focus({ preventScroll: true });
+  window.scrollTo(0, scroll);
+}
 
 async function render() {
   const { view, params } = app.cur();
@@ -520,13 +529,15 @@ async function render() {
   root.querySelector('.reading-definition:popover-open')?.hidePopover();
   root.innerHTML = '';
   renderMainTabs(view);
+  root.dataset.view = view;
+  const isRoot = ['home', 'movies', 'songs'].includes(view);
+  document.body.classList.toggle('has-tabs', isRoot);
+  $('#settingsBtn').hidden = !isRoot;
   $('#backBtn').hidden = app.stack.length <= 1;
-  // ＋ upload button only makes sense on the home screen.
-  $('#uploadBtn').hidden = view !== 'home';
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
-  if (view === 'movies' || view === 'movie' || view === 'focus') return renderMovies(root, params?.step, view === 'focus', params?.segmentStart);
-  if (view === 'home') return renderHome(root);
+  if (['movies', 'movie', 'focus', 'browse'].includes(view)) return renderMovies(root, params?.step, view === 'focus', params?.segmentStart, view === 'browse');
+  if (view === 'home' || view === 'decks') return renderHome(root, view === 'decks');
   if (view === 'chapter-import') return renderChapterImport(root);
   if (view === 'deck') return renderDeck(root, params.deckId);
   if (view === 'practice') return renderPractice(root, params);
@@ -538,12 +549,12 @@ async function render() {
 
 // ---- Settings / Backup ----
 async function renderSettings(root) {
-  $('#title').textContent = 'Backup';
+  $('#title').textContent = 'Settings';
   const hasTok = await YukaSync.hasToken();
   const last = await YukaSync.lastBackup();
   const lastStr = last ? new Date(last).toLocaleString() : 'never';
 
-  const wrap = el('div', { class: 'settings' });
+  const wrap = el('div', { class: 'settings' }, el('h2', {}, 'Backup'));
   wrap.append(el('p', { class: 'hint' },
     'GitHub backup restores synced progress on a new device.'));
 
@@ -556,7 +567,7 @@ async function renderSettings(root) {
 
   const input = el('input', { type: 'password', id: 'tokenInput', placeholder: 'GitHub token (ghp_… or github_pat_…)', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
   input.value = hasTok ? '••••••••••••' : '';
-  wrap.append(el('label', { class: 'hint' }, 'Token (stored only on this device, never in the repo):'), input);
+  wrap.append(el('label', { class: 'hint', for: 'tokenInput' }, 'Token (stored only on this device, never in the repo):'), input);
 
   const saveBtn = el('button', { class: 'btn primary', onclick: async () => {
     const v = input.value.trim();
@@ -582,11 +593,12 @@ async function renderSettings(root) {
   }
   wrap.append(el('p', { class: 'hint', style: 'opacity:.5;margin-top:1rem' },
     'Progress is merged newest-first across devices, so backing up never erases newer progress made elsewhere.'));
-  root.append(wrap);
+  const { target } = await dailySummary();
+  root.append(el('section', { class: 'settings settings-goal' }, el('h2', {}, 'Study goal'), reviewGoalForm(target)), wrap);
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v126 · Pinyin listening checks';
+const BUILD = 'v127 · Field Notes';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -607,9 +619,9 @@ function sortKey(d) {
   return '';
 }
 
-async function renderHome(root) {
+async function renderHome(root, catalogOnly) {
   const frame = app.cur();
-  $('#title').textContent = '语卡 Flashcards';
+  $('#title').textContent = catalogOnly ? 'Your decks' : 'Yuka';
   const decks = (await DB.getAllDecks()).filter(deck => deck.id !== MOVIE_DECK_ID);
   // Most recently uploaded deck first. Weekly decks (id wk_YYYY_NN) fall back to
   // an ISO-week-derived date so they always sort correctly even if createdAt is
@@ -622,12 +634,13 @@ async function renderHome(root) {
   const byDeck = new Map();
   for (const c of all) { if (!byDeck.has(c.deckId)) byDeck.set(c.deckId, []); byDeck.get(c.deckId).push(c); }
 
-  renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), activeAll);
+  if (!catalogOnly) {
+    renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)));
+    return;
+  }
   if (!decks.length) {
-    root.append(el('div', { class: 'empty' },
-      el('div', { class: 'big' }, '📚'),
-      el('p', {}, 'No decks yet.'),
-      el('p', { class: 'hint' }, 'Tap ＋ to upload homework (.json / .txt / .md), or send it to the tutor bot and re-sync.')));
+    root.append(el('p', { class: 'empty' }, 'No decks yet.'), el('button', { class: 'btn primary',
+      onclick: () => app.go('chapter-import') }, 'Add vocabulary'));
     return;
   }
 
@@ -643,12 +656,11 @@ async function renderHome(root) {
   if (metWords < totals.cards) {
     reviewStats.insertBefore(el('span', { class: 'pill' }, `${metWords} / ${totals.cards} met`), reviewStats.firstChild);
   }
-  const reviewCard = el('div', { class: 'deck review-all', onclick: () => app.go('mixed', {}) },
-    el('h3', {}, '🔁 Review Everything'),
-    el('div', { class: 'sub' }, 'Mixed across every deck — EN→中 + tones (中→EN is covered by EN→中)'),
+  const reviewCard = el('button', { class: 'deck review-all library-row', type: 'button', onclick: () => app.go('mixed', {}) },
+    el('strong', {}, 'Review all decks'),
     el('div', { class: 'bar' }, el('i', { style: `width:${totals.total ? Math.round(100 * totals.mastered / totals.total) : 0}%` })),
     reviewStats);
-  const catalog = el('details', { class: 'all-decks' }, el('summary', {}, 'All decks'));
+  const catalog = el('section', { class: 'deck-catalog', 'aria-label': 'Deck catalog' });
   root.append(catalog);
   catalog.append(reviewCard);
 
@@ -667,8 +679,8 @@ async function renderHome(root) {
       el('span', { class: 'pill due' }, `${sMet.due} due`),
       el('span', { class: 'pill mastered' }, `${s.wordsMastered} mastered`));
     if (ms.unseen > 0) pills.append(el('span', { class: 'pill', style: 'background:var(--accent);color:#fff' }, `${ms.unseen} new`));
-    catalog.append(el('div', { class: 'deck', onclick: () => app.go('deck', { deckId: d.id }) },
-      el('h3', {}, d.title),
+    catalog.append(el('button', { class: 'deck library-row', type: 'button', onclick: () => app.go('deck', { deckId: d.id }) },
+      el('strong', {}, d.title),
       el('div', { class: 'sub' }, d.source || ''),
       el('div', { class: 'bar' }, el('i', { style: `width:${pct}%` })),
       pills));
@@ -682,8 +694,8 @@ async function renderHome(root) {
     for (const d of archivedDecks) {
       const cards = byDeck.get(d.id) || [];
       const s = deckStats(cards);
-      root.append(el('div', { class: 'deck archived', onclick: () => app.go('deck', { deckId: d.id }) },
-        el('h3', {}, d.title),
+      root.append(el('button', { class: 'deck archived library-row', type: 'button', onclick: () => app.go('deck', { deckId: d.id }) },
+        el('strong', {}, d.title),
         el('div', { class: 'sub' }, `${s.cards} words · ${s.wordsMastered} mastered · tap to open / unarchive`)));
     }
   }
@@ -738,9 +750,9 @@ async function renderDeck(root, deckId) {
   // A mode with something due gets a highlighted border (call to action);
   // modes with nothing due stay as plain secondary buttons. No always-primary.
   const modeClass = (mode) => modeDue(metCards, mode) > 0 ? 'btn due-cta' : 'btn';
-  actions.append(el('button', { class: modeClass('zh2en'), onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'zh2en' }) }, label('Practice 中→EN', 'zh2en', mZhEn)));
-  actions.append(el('button', { class: modeClass('en2zh'), onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'en2zh' }) }, label('Practice EN→中', 'en2zh', mEnZh)));
-  const toneBtn = el('button', { class: toneCards.length ? modeClass('tone') : 'btn', onclick: () => app.go('tones', { deckId }) }, mTone.applicable ? label('🎵 Tone drills', 'tone', mTone) : '🎵 Tone drills · n/a');
+  actions.append(el('button', { class: modeClass('zh2en'), onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'zh2en' }) }, label('Pinyin → English', 'zh2en', mZhEn)));
+  actions.append(el('button', { class: modeClass('en2zh'), onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'en2zh' }) }, label('English → pinyin', 'en2zh', mEnZh)));
+  const toneBtn = el('button', { class: toneCards.length ? modeClass('tone') : 'btn', onclick: () => app.go('tones', { deckId }) }, mTone.applicable ? label('Tone drills', 'tone', mTone) : 'Tone drills · unavailable');
   if (!toneCards.length) toneBtn.disabled = true;
   actions.append(toneBtn);
   // Review everything due in this deck across all modes (中→EN, EN→中, tone),
@@ -749,14 +761,14 @@ async function renderDeck(root, deckId) {
     ensureStates(c);
     return n + modesFor(c).filter(m => stateForMode(c, m).due <= now()).length;
   }, 0);
-  actions.append(el('button', { class: dueAll ? 'btn due-cta' : 'btn', onclick: () => app.go('mixed', { deckId }) },
-    dueAll ? `🔁 Review all · ${dueAll} due` : '🔁 Review all · caught up'));
+  actions.prepend(el('button', { class: 'btn primary', onclick: () => app.go('mixed', { deckId }) },
+    dueAll ? `Review deck · ${dueAll} due` : 'Review deck'));
   root.append(actions);
   // Archive / unarchive: archived decks keep all progress but drop out of
   // "Review Everything" and collapse to the bottom of home. Toggle here.
   {
     const archived = await isArchivedDeck(deckId);
-    const archBtn = el('button', { class: 'btn', style: 'width:100%;margin:.3rem 0;opacity:.85',
+    const archBtn = el('button', { class: 'btn ghost deck-management',
       onclick: async () => {
         const set = await getArchived();
         if (set.has(deckId)) set.delete(deckId); else set.add(deckId);
@@ -764,18 +776,17 @@ async function renderDeck(root, deckId) {
         toast(set.has(deckId) ? `Archived “${deck.title}”` : `Unarchived “${deck.title}”`);
         app.back();
       } },
-      archived ? '📤 Unarchive this deck' : '📦 Archive this deck (hide from Review Everything)');
+      archived ? 'Unarchive deck' : 'Archive deck');
     root.append(archBtn);
   }
   // Small, low-emphasis entry point for the peek-first Learn pass — mainly
   // useful the first time you meet a new deck.
   // Low-emphasis link to re-peek any words you've already met (no grading).
-  const learnLink = el('a', { class: 'learn-link', href: '#', onclick: (e) => { e.preventDefault(); app.go('learn', { deckId }); } }, ms.unseen > 0 ? '👀 Learn (peek-first, no grading)' : '👀 Re-peek words (no grading)');
+  const learnLink = el('a', { class: 'learn-link', href: '#', onclick: (e) => { e.preventDefault(); app.go('learn', { deckId }); } }, ms.unseen > 0 ? 'Preview new words' : 'Preview words');
   root.append(el('div', { style: 'text-align:center;margin:.1rem 0 .3rem' }, learnLink));
-  root.append(el('div', { class: 'hint' }, 'Master a word in all its modes to fully master it — a green ✓ marks a fully mastered word; “n/N” shows how many modes are done so far.'));
 
   // card list preview
-  root.append(el('div', { class: 'hint' }, 'Cards in this deck:'));
+  root.append(el('h2', { class: 'deck-words-title' }, 'Vocabulary'));
   for (const c of cards) {
     ensureStates(c);
     const full = fullyMastered(c);
@@ -790,7 +801,7 @@ async function renderDeck(root, deckId) {
     const frontRow = el('div', { style: 'display:flex;align-items:center;gap:.45rem' });
     if (marker) frontRow.append(marker);
     frontRow.append(el('strong', {}, c.front));
-    root.append(el('div', { class: 'deck', style: 'cursor:default;padding:.7rem 1rem' },
+    root.append(el('div', { class: 'deck-word-row' },
       el('div', { style: 'display:flex;justify-content:space-between;gap:1rem;align-items:center' },
         frontRow,
         el('span', { class: 'sub', style: 'margin:0' }, c.meaning))));
@@ -1134,10 +1145,10 @@ async function renderLearn(root, params) {
 
 async function renderPractice(root, params) {
   const dir = params.dir === 'en2zh' ? 'en2zh' : 'zh2en';
-  const dirLabel = params.movie ? 'Pinyin → English' : dir === 'en2zh' ? 'EN→中' : '中→EN';
+  const dirLabel = dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English';
   $('#title').textContent = (params.mode === 'all' ? 'Review All' : 'Practice') + ' · ' + dirLabel;
   const { queue, aheadUsed } = params.movie ? { queue: [...params.queue] } : await buildQueue(params);
-  if (!queue.length) { root.append(doneScreen('Nothing to practice 🎉', {})); return; }
+  if (!queue.length) { root.append(doneScreen('Nothing to practice', {})); return; }
   // If nothing was due and we're in "get ahead" mode, tell the user up front so
   // they know these cards weren't actually due yet.
   if (aheadUsed) {
@@ -1173,8 +1184,7 @@ async function renderPractice(root, params) {
         maybeAutoplay(c);
       }
     }
-    card.append(el('div', { class: 'flip-hint' }, 'tap to reveal'));
-    stage.append(card);
+    stage.append(card, el('button', { class: 'btn primary reveal-action', type: 'button', onclick: reveal }, 'Reveal answer'));
   }
   function reveal() {
     if (revealed) return; revealed = true;
@@ -1278,7 +1288,7 @@ async function renderToneDrill(root, params) {
   draw();
 
   function draw() {
-    if (i >= queue.length) { stage.replaceWith(doneScreen('Tone drill done! 🎵', { Words: queue.length, Correct: hits, Missed: misses })); return; }
+    if (i >= queue.length) { stage.replaceWith(doneScreen('Tone drill complete', { Words: queue.length, Correct: hits, Missed: misses })); return; }
     const c = queue[i];
     const syls = (c.syllables && c.syllables.length ? c.syllables : (c.pinyin.includes(' ') ? c.pinyin.split(/\s+/) : [c.pinyin]));
     const answers = c.tones.slice();
@@ -1393,7 +1403,7 @@ async function renderMixedReview(root, params) {
   const previews = params.staged ? gradedQueue.filter(item => item.mode === 'zh2en' && (item.firstLook ?? !isMet(item.c)))
     .map(item => ({ ...item, mode: 'preview' })) : [];
   const queue = [...previews, ...gradedQueue];
-  if (!queue.length) { root.append(doneScreen('Nothing to review 🎉', {})); return; }
+  if (!queue.length) { root.append(doneScreen('Nothing to review', {})); return; }
 
   const sessionSize = gradedQueue.length;
   const progressLabel = () => params.queue ? `${good} / ${sessionSize} correct` : `${i + 1} / ${queue.length}`;
@@ -1417,7 +1427,7 @@ async function renderMixedReview(root, params) {
 
   function draw() {
     if (i >= queue.length) {
-      stage.replaceWith(doneScreen('Review complete! 🎊', { Reviewed: params.staged ? good + again : queue.length, Good: good, Again: again }));
+      stage.replaceWith(doneScreen('Review complete', { Reviewed: params.staged ? good + again : queue.length, Good: good, Again: again }));
       return;
     }
     const item = queue[i];
@@ -1445,7 +1455,7 @@ async function renderMixedReview(root, params) {
     const dir = mode; // 'zh2en' | 'en2zh'
     const cloze = dir === 'en2zh' && c.promptPinyin?.includes('____');
     const dirLabel = params.staged ? (cloze ? 'Fill in the blank' : dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English')
-      : dir === 'en2zh' ? 'EN→中' : '中→EN';
+      : dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English';
     let revealed = false, saving = false;
     render();
     function render() {
@@ -1464,8 +1474,7 @@ async function renderMixedReview(root, params) {
           card.append(el('div', { class: 'front' }, c.front)); // face-down 中→EN: no emoji (would spoil answer)
           card.append(audioBtn(c)); _currentAudioCard = c; maybeAutoplay(c);
         }
-        card.append(el('div', { class: 'flip-hint' }, 'tap to reveal'));
-        stage.append(card);
+        stage.append(card, el('button', { class: 'btn primary reveal-action', type: 'button', onclick: reveal }, 'Reveal answer'));
       } else {
         if (dir === 'en2zh') {
           card.append(el('div', { class: 'meaning', style: 'font-size:1.35rem' }, c.meaning));
@@ -1572,7 +1581,7 @@ async function renderMixedReview(root, params) {
 }
 
 function doneScreen(title, stats) {
-  const wrap = el('div', { class: 'done-screen' }, el('div', { class: 'big' }, '✅'), el('h2', {}, title));
+  const wrap = el('div', { class: 'done-screen' }, el('h2', {}, title));
   const keys = Object.keys(stats);
   if (keys.length) {
     const grid = el('div', { class: 'stat-grid' });
@@ -1594,25 +1603,27 @@ $('#autoplayBtn').addEventListener('click', async () => {
 });
 $('#autoplayBtn').innerHTML = '';
 $('#autoplayBtn').append(speakerSvg());
-$('#uploadBtn').addEventListener('click', () => $('#fileInput').click());
 $('#fileInput').addEventListener('change', async (e) => {
   const files = [...e.target.files];
   e.target.value = '';
+  let imported = false;
   for (const f of files) {
     try {
       const text = await f.text();
       if (f.name.endsWith('.json')) {
         const data = JSON.parse(text);
         const decks = Array.isArray(data) ? data : data.decks ? data.decks : [data];
-        for (const d of decks) await importDeck(d, true);
+        for (const d of decks) { await importDeck(d, true); imported = true; }
       } else {
         const deck = parseTextUpload(text, f.name);
         if (!deck.cards.length) { toast(`No cards found in ${f.name}`); continue; }
         await importDeck(deck, true);
+        imported = true;
       }
     } catch (err) { toast(`Failed: ${f.name}`); console.error(err); }
   }
-  if (app.cur().view === 'home' || app.cur().view === 'deck') render();
+  if (app.cur().view === 'chapter-import' && imported) await app.back();
+  else if (['home', 'deck', 'decks'].includes(app.cur().view)) await render();
 });
 
 $('#backBtn').addEventListener('click', () => app.back());

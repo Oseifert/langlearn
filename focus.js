@@ -289,32 +289,59 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     const check = button('Start listening check', startCheck);
     function startCheck() {
       quiz.hidden = false;
+      card.classList.add('checking');
       reading.hidden = true;
       read.textContent = 'Read transcript';
       const setCount = segment.checks.length / FOCUS_QUESTION_COUNT;
       const offset = (saved.attempts || 0) % setCount * FOCUS_QUESTION_COUNT;
       const questions = segment.checks.slice(offset, offset + FOCUS_QUESTION_COUNT);
       const form = el('form');
-      const submit = el('button', { class: 'btn primary', type: 'submit' }, 'Score check');
-      questions.forEach(([question, correct, ...alternatives], index) => {
-        const field = el('fieldset', {}, el('legend', { lang: 'zh-Latn' }, question));
+      let current = 0;
+      const position = el('p', { class: 'sub quiz-progress', role: 'status' });
+      const controls = el('div', { class: 'quiz-controls' });
+      const fields = questions.map(([question, correct, ...alternatives], index) => {
+        const field = el('fieldset', {}, el('legend', { lang: 'zh-Latn', tabindex: '-1' }, question));
         for (const option of shuffle([correct, ...alternatives])) {
-          field.append(el('label', { lang: 'zh-Latn' }, el('input', { type: 'radio', name: `q${index}`, value: option, required: '' }), option));
+          field.append(el('label', { lang: 'zh-Latn' }, el('input', { type: 'radio', name: `q${index}`, value: option,
+            onchange: () => { next.disabled = false; } }), option));
         }
-        form.append(field);
+        return field;
       });
-      form.append(submit);
+      const previous = button('Previous question', () => showQuestion(current - 1));
+      const next = el('button', { class: 'btn primary', type: 'submit' }, 'Next question');
+      const close = button('Back to segment', () => {
+        quiz.hidden = true;
+        card.classList.remove('checking');
+        check.focus();
+      });
+      function showQuestion(index) {
+        current = index;
+        fields.forEach((field, i) => { field.hidden = i !== index; });
+        previous.hidden = index === 0;
+        position.textContent = `Question ${index + 1} of ${questions.length}`;
+        next.textContent = index === questions.length - 1 ? 'Score check' : 'Next question';
+        next.disabled = !fields[index].querySelector(':checked');
+        fields[index].querySelector('legend').focus();
+      }
+      controls.append(previous, next);
+      form.append(position, ...fields, controls);
       form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (!fields[current].querySelector(':checked')) return;
+        if (current < questions.length - 1) {
+          showQuestion(current + 1);
+          return;
+        }
         const answers = new FormData(form);
         const score = questions.filter(([, correct], index) => answers.get(`q${index}`) === correct).length;
-        submit.disabled = true;
+        next.disabled = true;
         if (!await save({ attempts: (saved.attempts || 0) + 1, first: saved.first ?? score,
           latest: score, best: Math.max(saved.best ?? 0, score) })) {
-          submit.disabled = false;
+          next.disabled = false;
           return;
         }
         const didPass = score >= FOCUS_PASS;
+        if (didPass && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(18);
         const resultHeading = el('h4', { tabindex: '-1' }, didPass ? 'Segment passed' : 'Listening check complete');
         const result = el('div', { class: `focus-result${didPass ? ' passed' : ''}` }, resultHeading,
           el('div', { class: 'focus-score' }, String(score), el('span', {}, ' / 5')),
@@ -327,12 +354,12 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
             answer === correct ? null : el('span', { lang: 'zh-Latn' }, `Zhèngquè dá'àn: ${correct}`));
         }));
         quiz.replaceChildren(result, el('h4', {}, 'Answer review'), answersList,
-          el('div', { class: 'focus-result-actions' }, button('Try another check', startCheck)));
+          el('div', { class: 'focus-result-actions' }, close, button('Try another check', startCheck)));
         resultHeading.focus();
         result.scrollIntoView({ block: 'start' });
       });
-      quiz.replaceChildren(el('p', { class: 'hint' }, 'Listen without the transcript, then choose the best answer.'), form);
-      form.querySelector('input').focus();
+      quiz.replaceChildren(close, form);
+      showQuestion(0);
     }
 
     if (work.length) actions.append(button(`Study ${work.length} key words`, study));

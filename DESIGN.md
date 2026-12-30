@@ -1,6 +1,6 @@
 # Yuka mobile redesign
 
-**Status:** Audit and visual direction for review. Design tokens and components below are proposals. Runtime files and the deployed app are untouched.
+**Status:** Field Notes approved and implemented in v127. The audit and other directions remain as a record of the design review.
 
 ## Product brief
 
@@ -84,6 +84,14 @@ Each direction includes mockups for Study, recall, and a Focus segment. Counts a
 ### UI library decision
 
 Use semantic HTML and CSS for core controls and the existing browser Popover API where it does the job. Use native dialog semantics for a genuinely modal flow after keyboard and focus testing. Shortlist [Floating UI DOM](https://floating-ui.com/docs/getting-started) if the transcript anchor needs cross-viewport collision handling, and [Web Awesome](https://webawesome.com/) if a small framework-independent component materially reduces accessible behavior work. [Base UI](https://base-ui.com/) is a good reference for interactions, but bringing in React solely for those primitives would change the project’s stack. Start motion in CSS with reduced-motion support. No library decision here requires a runtime dependency during discovery.
+
+## v127 implementation
+
+The app uses Field Notes tokens and sans-serif typography, with a matching dark palette when the device requests it. The three root tabs sit at the bottom. Decks and Browse are separate destinations, the daily action sits low on Study, Settings owns the daily goal, and regular flashcard reveal is an explicit button. Full media vocabulary remains available through searchable, paginated rows. The pinyin reader still opens definitions at the word. Focus runs one quiz question at a time and uses the existing score calculations and history.
+
+Browser validation covers representative study, deck, flashcard, tone, import, media, reader, quiz/result, and settings states with seeded data. The runtime remains a static PWA. App Back and parent scroll restoration are implemented within the app. Browser-history integration, real-device assistive technology and keyboard testing, and iOS-native haptics remain outside this release. The quiz uses a short vibration only when the host exposes the web vibration API and motion is permitted.
+
+[Field Notes QA contact sheet](design/field-notes-qa.png)
 
 ## Implementation and QA gate
 

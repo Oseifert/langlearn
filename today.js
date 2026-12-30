@@ -125,34 +125,17 @@ async function startDailyReview(chapterId, kind) {
   await app.go('mixed', { queue, staged: true, sessionTitle: kind === 'chapter' ? 'Study chapter' : kind === 'extra' ? 'Extra review' : 'Today’s review' });
 }
 
-function renderToday(root, daily, decks, cards) {
+function renderToday(root, daily, decks) {
   const { target, correct, streak } = daily;
   const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_20261229_everyday'));
   const complete = correct.size >= target;
-  const goal = el('input', { type: 'number', min: 1, max: 500, value: target, required: '', inputmode: 'numeric', 'aria-label': 'Daily review goal' });
-  const settings = el('details', { class: 'goal-settings' }, el('summary', {}, 'Change goal'),
-    el('form', { class: 'goal-form', onsubmit: async event => {
-      event.preventDefault();
-      await DB.setDailyGoal(goal.valueAsNumber, reviewDay());
-      window.YukaSync?.scheduleBackup();
-      await render();
-    } }, el('label', {}, 'Correct answers per day', goal), el('button', { class: 'btn', type: 'submit' }, 'Save')));
   const progress = mediaProgress(Math.min(100, 100 * correct.size / target), 'Daily review progress');
   progress.classList.toggle('ready', complete);
-  const planned = planDailyReview(cards, chapter?.id, complete ? 'extra' : 'today', daily);
-  const breakdown = el('div', { class: 'daily-breakdown', 'aria-label': 'Next session' },
-    ...DAILY_GROUPS.map(([mode, label]) => el('div', {}, el('strong', {},
-      planned.filter(item => item.mode === mode).length), el('span', {}, label))));
-
   root.append(el('section', { class: 'deck home-section today-section' },
     el('div', { class: 'today-heading' }, el('h2', {}, 'Today'),
       el('span', { class: 'pill' }, `${streak}-day streak`)),
     el('p', { class: 'today-count' }, `${correct.size} / ${target} correct`, complete ? ' · Goal complete' : ''),
-    progress,
-    breakdown,
-    el('button', { class: 'btn primary', type: 'button', onclick: () => startDailyReview(chapter?.id, complete ? 'extra' : 'today') },
-      complete ? 'Review extra' : 'Continue today'),
-    settings));
+    progress));
 
   const picker = el('select', { 'aria-label': 'Current chapter', onchange: async event => {
     await DB.setMeta('currentChapter', event.target.value);
@@ -161,16 +144,30 @@ function renderToday(root, daily, decks, cards) {
   for (const deck of decks) picker.append(el('option', { value: deck.id }, deck.title));
   picker.value = chapter?.id || '';
   const classSection = el('section', { class: 'deck home-section' },
-    el('h2', {}, 'Class'), el('label', { class: 'chapter-pick' }, 'Current chapter', picker),
+    el('label', { class: 'chapter-pick' }, 'Current chapter', picker),
     el('div', { class: 'class-actions' },
       el('button', { type: 'button', class: 'btn', disabled: chapter ? null : '', onclick: () => startDailyReview(chapter.id, 'chapter') }, 'Study chapter'),
       el('button', { type: 'button', class: 'btn', onclick: () => app.go('chapter-import') }, 'Add vocabulary')));
-  root.append(classSection);
+  root.append(classSection, el('button', { class: 'btn list-action', type: 'button',
+    onclick: () => app.go('decks') }, 'Your decks', el('span', { 'aria-hidden': 'true' }, '›')),
+    el('div', { class: 'today-action' }, el('button', { class: 'btn primary', type: 'button',
+      onclick: () => startDailyReview(chapter?.id, complete ? 'extra' : 'today') }, complete ? 'Review extra' : 'Continue today')));
+}
+
+function reviewGoalForm(target) {
+  const goal = el('input', { type: 'number', min: 1, max: 500, value: target, required: '', inputmode: 'numeric' });
+  return el('form', { class: 'goal-form', onsubmit: async event => {
+    event.preventDefault();
+    await DB.setDailyGoal(goal.valueAsNumber, reviewDay());
+    window.YukaSync?.scheduleBackup();
+    toast('Daily goal saved');
+  } }, el('label', {}, 'Correct answers per day', goal), el('button', { class: 'btn', type: 'submit' }, 'Save goal'));
 }
 
 function renderChapterImport(root) {
   $('#title').textContent = 'Add vocabulary';
   const title = el('input', { required: '', placeholder: 'Chapter title' });
+  root.append(el('button', { class: 'btn ghost import-file', type: 'button', onclick: () => $('#fileInput').click() }, 'Upload a vocabulary file'));
   const content = el('textarea', { required: '', rows: 10, placeholder: 'pinyin - English meaning' });
   const error = el('p', { class: 'hint', role: 'status' });
   const submit = el('button', { class: 'btn primary', type: 'submit' }, 'Save chapter');
@@ -179,13 +176,14 @@ function renderChapterImport(root) {
     const name = title.value.trim();
     const lines = content.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     const cards = lines.map(line => parseTextUpload(line, name).cards[0]);
-    if (!name || !cards.length || cards.some(card => !card || /\p{Script=Han}/u.test(card.pinyin + card.meaning))) {
-      error.textContent = 'Enter a chapter title and one pinyin - English pair per line.';
+    const invalid = cards.findIndex(card => !card || /\p{Script=Han}/u.test(card.pinyin + card.meaning));
+    if (!name || !cards.length || invalid >= 0) {
+      error.textContent = invalid < 0 ? 'Enter a chapter title and at least one word.' : `Vocabulary entry ${invalid + 1} needs a pinyin - English pair.`;
       return;
     }
     submit.disabled = true;
     try {
-      const deck = await importDeck({ title: name, cards }, false);
+      const deck = await importDeck({ title: name, source: 'Class vocabulary', cards }, false);
       await DB.setMeta('currentChapter', deck.id);
       await app.back();
     } catch (err) {

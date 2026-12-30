@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=126', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=127', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=126', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=127', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -106,8 +106,8 @@ function renderMainTabs(view) {
   }
 }
 
-async function renderMovies(root, step, focusOnly, segmentStart) {
-  $('#title').textContent = focusOnly ? 'Focus video' : 'Movies';
+async function renderMovies(root, step, focusOnly, segmentStart, browseOnly) {
+  $('#title').textContent = focusOnly ? 'Focus video' : step ? 'Video library' : browseOnly ? 'Browse' : 'Watch';
   const frame = app.cur();
   let path, cards;
   try {
@@ -135,18 +135,32 @@ async function renderMovies(root, step, focusOnly, segmentStart) {
     return;
   }
   const focus = path.find(title => title.step === FOCUS_CURRENT);
-  if (focus) {
+  if (!browseOnly && focus) {
     try { await renderFocusVideo(root, focus, [], true); }
     catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
   }
   if (app.cur() !== frame) return;
+  if (!browseOnly) {
+    root.append(el('button', { class: 'btn list-action', type: 'button',
+      onclick: () => app.go('browse') }, 'Browse videos and films', el('span', { 'aria-hidden': 'true' }, '›')));
+    return;
+  }
   const sections = { Videos: [], Movies: [] };
   for (const title of path) {
     const section = title.collection === 'lower-intermediate' || title.step <= 6 || [9, 10].includes(title.step)
       ? sections.Videos : sections.Movies;
     section.push({ title, coverage: movieCoverage((title.words || []).map(resolveWord)) });
   }
+  const selector = el('div', { class: 'movie-filters', role: 'group', 'aria-label': 'Media type' });
+  const lists = new Map();
+  function selectCategory(label) {
+    for (const [name, list] of lists) list.hidden = name !== label;
+    for (const button of selector.children) button.setAttribute('aria-pressed', String(button.dataset.category === label));
+  }
+  root.append(selector);
   for (const [label, entries] of Object.entries(sections)) {
+    selector.append(el('button', { class: 'btn ghost', type: 'button', 'data-category': label,
+      onclick: () => selectCategory(label) }, label === 'Movies' ? 'Films' : label));
     const list = el('ul', { class: 'movie-list' });
     entries.sort((a, b) => (b.coverage ?? -1) - (a.coverage ?? -1));
     for (const { title, coverage } of entries) {
@@ -157,8 +171,10 @@ async function renderMovies(root, step, focusOnly, segmentStart) {
             el('span', { class: 'sub' }, status, coverage >= MOVIE_READY ? ' · Ready to watch' : ''),
             mediaProgress(coverage, 'Estimated dialogue word coverage')))));
     }
-    root.append(el('h2', {}, label), list);
+    lists.set(label, list);
+    root.append(list);
   }
+  selectCategory('Videos');
   root.append(movieLink('https://hanzimatic.com/blog/posts/chinese-media-difficulty-and-learning-paths/', 'Original learning path'));
 }
 
@@ -257,12 +273,18 @@ function renderMovieDetail(root, title, resolveWord) {
   const controls = el('div', { class: 'movie-filters' });
   const list = el('ul', { class: 'movie-list' });
   const undo = el('button', { class: 'movie-undo', type: 'button', disabled: '' }, 'Undo last mark');
+  const pageSize = 24;
+  let page = 0;
   let filter = 'All';
+  const search = el('input', { type: 'search', placeholder: 'Find a word', 'aria-label': 'Search vocabulary',
+    oninput: () => { page = 0; show(); } });
+  const pager = el('nav', { class: 'reading-pages', 'aria-label': 'Vocabulary pages' });
   let lastMark;
   let saving = false;
   for (const label of ['All', 'To study', 'Known']) {
     const button = el('button', { class: 'btn ghost', type: 'button', onclick: () => {
       filter = label;
+      page = 0;
       show();
     } }, label);
     controls.append(button);
@@ -352,15 +374,33 @@ function renderMovieDetail(root, title, resolveWord) {
     batchButton.hidden = !count;
     batchButton.textContent = `Study ${count} unfamiliar words`;
     for (const control of controls.children) control.setAttribute('aria-pressed', String(control.textContent === filter));
-    const items = filter === 'All' ? words : filter === 'Known' ? words.filter(word => word.known) : unknown;
+    const query = stripToneMarks(search.value.trim().toLowerCase());
+    const filtered = filter === 'All' ? words : filter === 'Known' ? words.filter(word => word.known) : unknown;
+    const items = query ? filtered.filter(word => [word.pinyin, word.meaning].some(value =>
+      stripToneMarks((value || '').toLowerCase()).includes(query))) : filtered;
+    const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
+    page = Math.min(page, pageCount - 1);
+    const visible = items.slice(page * pageSize, (page + 1) * pageSize);
+    pager.hidden = pageCount <= 1;
+    function movePage(delta) {
+      page += delta;
+      show();
+      list.firstElementChild?.querySelector('button')?.focus();
+    }
+    pager.replaceChildren(
+      el('button', { class: 'btn ghost', type: 'button', disabled: page === 0 ? '' : null,
+        onclick: () => movePage(-1) }, 'Previous'),
+      el('span', { role: 'status' }, `${page + 1} of ${pageCount}`),
+      el('button', { class: 'btn ghost', type: 'button', disabled: page + 1 >= pageCount ? '' : null,
+        onclick: () => movePage(1) }, 'Next'));
     const focused = focusId && document.activeElement?.dataset.word === focusId;
-    list.replaceChildren(...(items.length ? items.map(wordRow) : [el('li', { class: 'hint' }, 'No words in this view.')]));
+    list.replaceChildren(...(visible.length ? visible.map(wordRow) : [el('li', { class: 'hint' }, 'No words in this view.')]));
     if (focused) list.querySelector(`[data-word="${focusId}"]`)?.focus({ preventScroll: true });
   }
 
-  root.append(summary, batchButton, controls,
+  root.append(summary, batchButton, search, controls,
     el('div', { class: 'movie-mark-help' }, el('p', { class: 'hint' }, 'Swipe right for known, left for unfamiliar, or tap a mark button.'), undo),
-    list, title.transcriptSource ? movieLink(title.transcriptSource, 'Vocabulary source') : null);
+    list, pager, title.transcriptSource ? movieLink(title.transcriptSource, 'Vocabulary source') : null);
   show();
 }
 
@@ -398,7 +438,7 @@ async function renderMovieReading(root, title, words, startStudy, segment) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=126`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=127`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
@@ -589,6 +629,6 @@ for (const button of document.querySelectorAll('#mainTabs button')) {
   button.addEventListener('click', () => {
     if (app.cur().view === button.dataset.view) return;
     app.stack = [{ view: button.dataset.view }];
-    render();
+    renderDestination();
   });
 }
