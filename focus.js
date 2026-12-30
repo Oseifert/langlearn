@@ -9,11 +9,11 @@ const FOCUS_LESSONS = {
         ['mv_0cfa09d980cbc1', 'Suǒyǐ dāngshí wǒ juéde hěn ____.', '所以当时我觉得很____。', 'So I felt very ____ at the time. (angry)'],
       ],
       checks: [
-        ['What were the couple looking at buying?', 'A home', 'A car', 'Furniture'],
-        ['Who did the salesperson hand the paper to?', 'Her husband', 'Her', 'A coworker'],
-        ['How did her husband answer the pitch?', 'He said they didn’t need it', 'He asked for a discount', 'He agreed to buy it'],
-        ['How did she feel about the salesperson’s assumption?', 'Angry', 'Relieved', 'Proud'],
-        ['Who did her husband say makes the big decisions?', 'His wife', 'His friends', 'His parents'],
+        ["Tāmen xiǎng mǎi shénme?", "Fángzi", "Chē", "Jiājù"],
+        ["Mài fángzi de rén bǎ zhǐ gěi le shéi?", "Tā de lǎogōng", "Tā", "Yí ge tóngshì"],
+        ["Tā lǎogōng zěnme shuō?", "Bú yòng le", "Néng piányi yìdiǎn ma?", "Wǒmen mǎi ba"],
+        ["Tā dāngshí juéde zěnmeyàng?", "Hěn shēngqì", "Hěn fàngxīn", "Hěn zìháo"],
+        ["Tā lǎogōng shuō, dàshì shéi shuō le suàn?", "Tā de lǎopo", "Tā de péngyou", "Tā de fùmǔ"],
       ],
     },
     {
@@ -24,11 +24,11 @@ const FOCUS_LESSONS = {
         ['mv_fbb4e755bb2386', 'Ràng wǒmen juéde zhè shì ____ de.', '让我们觉得这是____的。', 'Make us feel that it’s ____. (fair)'],
       ],
       checks: [
-        ['What kind of restaurant is the first example about?', 'Hot pot', 'A bakery', 'A coffee shop'],
-        ['Why might a server focus on the man?', 'She assumes he’ll pay', 'He works there', 'He booked a party'],
-        ['Who says she’s the one spending money in her household?', 'The woman telling the restaurant story', 'The server', 'The man at the restaurant'],
-        ['How does she want staff to speak to a couple?', 'Speak to both people', 'Always speak to the person who pays', 'Wait until one of them asks'],
-        ['How does the next speaker describe her experience?', 'A little different from the other two', 'Exactly the same as both others', 'Something she can’t remember'],
+        ["Tāmen shuō de dì yī jiā diàn mài shénme?", "Huǒguō", "Miànbāo", "Kāfēi"],
+        ["Fúwùyuán wèishénme xiān gēn nán de shuōhuà?", "Tā juéde nán de huì fùqián", "Nán de zài nàli gōngzuò", "Nán de dìng le zhuōzi"],
+        ["Shéi shuō zài tā jiā shì tā huā qián?", "Jiǎng chī huǒguō gùshi de nǚrén", "Fúwùyuán", "Chī huǒguō de nánrén"],
+        ["Tā xīwàng fúwùyuán gēn shéi shuōhuà?", "Gēn liǎng ge rén dōu shuō", "Zhǐ gēn fùqián de rén shuō", "Děng tāmen xiān kāikǒu"],
+        ["Xià yí ge rén juéde zìjǐ de gùshi zěnmeyàng?", "Gēn tāmen de yǒu diǎn bù yíyàng", "Gēn tāmen de wánquán yíyàng", "Tā bù jìde le"],
       ],
     },
     {
@@ -39,11 +39,11 @@ const FOCUS_LESSONS = {
         ['mv_c31abccbf3a5c1', 'Nà ge ____ méiyǒu kàn wǒ.', '那个____没有看我。', 'That ____ didn’t look at me. (server)'],
       ],
       checks: [
-        ['Where was the restaurant in this story?', 'Hong Kong', 'Beijing', 'Shenzhen'],
-        ['What kind of restaurant did they go to?', 'A Michelin restaurant', 'A street food stall', 'A school cafeteria'],
-        ['Who did the server keep asking questions?', 'Her boyfriend', 'Both of them', 'Her'],
-        ['What bothered her about the server’s eye contact?', 'He never looked at her', 'He stared at her the whole time', 'He looked at both of them equally'],
-        ['What did a friend suggest the boyfriend say?', 'My girlfriend will choose', 'Please bring the bill', 'We’ll come back tomorrow'],
+        ["Nà jiā cāntīng zài nǎli?", "Xiānggǎng", "Běijīng", "Shēnzhèn"],
+        ["Tāmen qù le shénme yàng de cāntīng?", "Mǐqílín cāntīng", "Lùbiān de xiǎochī tān", "Xuéxiào shítáng"],
+        ["Fúwùyuán yìzhí zài wèn shéi?", "Tā de nánpéngyou", "Tāmen liǎng ge rén", "Tā"],
+        ["Fúwùyuán zěnme kàn tā?", "Yì cì yě méi kàn tā", "Yìzhí kàn zhe tā", "Liǎng ge rén dōu kàn"],
+        ["Péngyou juéde tā nánpéngyou kěyǐ zěnme shuō?", "Wǒ de nǚpéngyou lái xuǎn", "Qǐng mǎidān", "Wǒmen míngtiān zài lái"],
       ],
     },
     {
@@ -54,11 +54,11 @@ const FOCUS_LESSONS = {
         ['mv_fbb4e755bb2386', 'Nǐ yīnggāi duì wǒmen shì ____ de.', '你应该对我们是____的。', 'You should treat us ____. (fairly)'],
       ],
       checks: [
-        ['Where were the servers in the next example?', 'Bali', 'Hong Kong', 'Morocco'],
-        ['What does one woman suggest doing with the menu?', 'Take it and order for herself', 'Put it down and leave', 'Hand it back without ordering'],
-        ['Should a server treat the person paying better?', 'No, both guests should get service', 'Yes, if it’s a nice restaurant', 'Yes, if they pay in cash'],
-        ['Why might one speaker choose not to explain the problem?', 'She doesn’t see herself as the server’s teacher', 'She wants the server to guess her order', 'She thinks nobody can hear her'],
-        ['What can make her less upset?', 'The server includes her by asking her too', 'The server offers free food', 'Her boyfriend orders quickly'],
+        ["Xià yí ge gùshi lǐ de cāntīng zài nǎli?", "Bālí Dǎo", "Xiānggǎng", "Móluògē"],
+        ["Yǒu rén jiànyì zěnme yòng càidān?", "Ná guòlái, zìjǐ diǎncài", "Fàng xià càidān, jiù zǒu", "Bǎ càidān huán gěi fúwùyuán"],
+        ["Fúwùyuán yīnggāi duì fùqián de rén gèng hǎo ma?", "Bù, liǎng wèi kèrén dōu yào zhàogù", "Duì, rúguǒ shì hǎo cāntīng", "Duì, rúguǒ tā yòng xiànjīn"],
+        ["Tā wèishénme kěnéng bù xiǎng shuō zhè ge wèntí?", "Tā bú shì fúwùyuán de lǎoshī", "Tā xiǎng ràng fúwùyuán cāi tā yào shénme", "Tā juéde méi rén tīng de jiàn"],
+        ["Shénme huì ràng tā méi nàme shēngqì?", "Fúwùyuán yě wèn tā", "Fúwùyuán sòng tā yì dào cài", "Tā nánpéngyou hěn kuài jiù diǎn le cài"],
       ],
     },
     {
@@ -69,11 +69,11 @@ const FOCUS_LESSONS = {
         ['mv_1375012f2db23b', 'Tā lái ____.', '她来____。', 'She’ll ____. (decide)'],
       ],
       checks: [
-        ['Why is one speaker less inclined to take it personally abroad?', 'She’s in someone else’s country and considers local culture', 'She never eats out abroad', 'She sits at a separate table'],
-        ['What can a partner say if a server only speaks to him?', 'Ask my wife', 'Bring us the bill', 'I’ll do all the talking'],
-        ['How does one boyfriend help her feel included?', 'He lets her decide', 'He asks her to wait outside', 'He orders before the server arrives'],
-        ['Who do they invite to share their own views?', 'The viewers', 'Only restaurant owners', 'Only their partners'],
-        ['Why do they think speaking up can help?', 'Some people may not have thought about the issue', 'It makes dinner cheaper', 'It lets them skip the line'],
+        ["Zài guówài, tā wèishénme méi nàme zàiyì?", "Tā zài biérén de guójiā, yě huì xiǎng dào tāmen de wénhuà", "Tā zài guówài cónglái bú chūqù chīfàn", "Tā zuò zài lìng yì zhāng zhuōzi pángbiān"],
+        ["Rúguǒ fúwùyuán zhǐ gēn nán de shuōhuà, nán de kěyǐ zěnme shuō?", "Nǐ wènwen wǒ de lǎopo", "Qǐng mǎidān", "Wǒ lái shuō jiù hǎo"],
+        ["Yǒu yí ge nánpéngyou zěnme bāng tā?", "Ràng tā lái juédìng", "Qǐng tā zài wàimiàn děng", "Fúwùyuán hái méi lái, tā jiù diǎn le cài"],
+        ["Tāmen qǐng shéi shuōshuo zìjǐ de kànfǎ?", "Kàn shìpín de péngyoumen", "Zhǐ qǐng cāntīng lǎobǎn", "Zhǐ qǐng tāmen de nánpéngyou"],
+        ["Wèishénme bǎ xiǎngfǎ shuō chūlái huì yǒu bāngzhù?", "Yǒuxiē rén kěnéng méi xiǎng guo zhè ge wèntí", "Kěyǐ shǎo huā qián", "Kěyǐ bú yòng páiduì"],
       ],
     },
   ],
@@ -87,16 +87,16 @@ const FOCUS_LESSONS = {
       ['mv_cd99b225a08ea0', 'Wǒ bú huì shuō tāmen de ____.', '我不会说他们的____。', 'I can’t speak their ____. (language)'],
     ],
     checks: [
-      ['Where did Jiaqi stay?', 'Morocco', 'Beijing', 'Shanghai'],
-      ['What could she sleep on?', 'A mattress', 'A sofa', 'A chair'],
-      ['Why did she stay somewhere so basic?', 'She had little money while traveling', 'She wanted to be near her school', 'She had lost her keys'],
-      ['What work did she do there?', 'She helped build a house', 'She cooked dinner', 'She cleaned guest rooms'],
-      ['What could she see at night from the roof?', 'Lots of stars', 'Cars going by', 'Lights from a hotel'],
-      ['What was the house made of?', 'Earth', 'Wood', 'Glass'],
-      ['What did the others compare the house to?', 'A place for animals', 'A hotel room', 'A school'],
-      ['What did she get in exchange for work?', 'A place to stay and food', 'A plane ticket', 'A new phone'],
-      ['What did she move up to the roof?', 'Her mattress', 'A table', 'Her suitcase'],
-      ['What made the place feel like another world?', 'She didn’t speak the language or know much about the culture', 'She already knew everyone', 'It reminded her of her hometown'],
+      ["Jiāqí zài nǎli zhù?", "Móluògē", "Běijīng", "Shànghǎi"],
+      ["Tā shuì zài shénme shàng?", "Chuángdiàn", "Shāfā", "Yǐzi"],
+      ["Tā wèishénme zhù zài nàli?", "Tā lǚxíng de shíhou méi shénme qián", "Tā xiǎng zhù de lí xuéxiào jìn yìdiǎn", "Tā zhǎo bú dào yàoshi le"],
+      ["Tā zài nàli zuò shénme gōngzuò?", "Bāng tāmen gài fángzi", "Bāng tāmen zuò wǎnfàn", "Bāng tāmen dǎsǎo fángjiān"],
+      ["Wǎnshang zài fángdǐng shàng, tā kàn de jiàn shénme?", "Hěn duō xīngxing", "Hěn duō chē", "Jiǔdiàn de dēng"],
+      ["Nà ge fángzi shì yòng shénme zuò de?", "Tǔ", "Mùtou", "Bōli"],
+      ["Biérén shuō nà ge fángzi xiàng shénme?", "Dòngwù zhù de dìfang", "Jiǔdiàn de fángjiān", "Xuéxiào"],
+      ["Tā gōngzuò yǐhòu, tāmen gěi tā shénme?", "Zhù de dìfang hé fàn", "Yì zhāng fēijī piào", "Yí bù xīn shǒujī"],
+      ["Tā bǎ shénme ná dào fángdǐng shàng?", "Chuángdiàn", "Zhuōzi", "Xíngli xiāng"],
+      ["Wèishénme nàli yǒu diǎn xiàng bié de shìjiè?", "Tā bú huì shuō tāmen de yǔyán, yě bù tài liǎojiě tāmen de wénhuà", "Tā rènshi měi yí ge rén", "Nàli hěn xiàng tā de jiāxiāng"],
     ],
   },
   {
@@ -107,16 +107,16 @@ const FOCUS_LESSONS = {
       ['mv_92c1b6c8fd3f40', 'Rúguǒ wǒ qù ____…', '如果我去____……', 'If I go ____… (traveling)'],
     ],
     checks: [
-      ['What was the only thing in Sasha’s room?', 'A bed', 'A desk', 'A chair'],
-      ['Which city was the room in?', 'Beijing', 'Shanghai', 'Chongqing'],
-      ['How close did the voices sound?', 'Right by her ear', 'Far down the street', 'Like they were upstairs'],
-      ['Where were the beds in the next room?', 'Right beside her bed', 'Across the hall', 'On another floor'],
-      ['What does someone tease Sasha about doing four or five times a day?', 'Eating meals', 'Calling home', 'Taking naps'],
-      ['What could Sasha do as soon as she opened the door?', 'Get into bed', 'Open a window', 'Make tea'],
-      ['How was the big house arranged?', 'Many people lived in small rooms', 'One family used the whole house', 'Everyone slept in one room'],
-      ['Which room did Sasha have?', 'The smallest', 'The biggest', 'The one on the roof'],
-      ['What could Jiaqi use as her bedroom?', 'The roof', 'The kitchen', 'The next room'],
-      ['What does the speaker near the end want to avoid eating on trips?', 'The same food she eats at home', 'Anything she has never tried', 'Anything cooked by friends'],
+      ["Sàsà de fángjiān lǐ zhǐ yǒu shénme?", "Yì zhāng chuáng", "Yì zhāng zhuōzi", "Yì bǎ yǐzi"],
+      ["Nà ge fángjiān zài nǎ ge chéngshì?", "Běijīng", "Shànghǎi", "Chóngqìng"],
+      ["Biérén shuōhuà de shēngyīn tīng qǐlái yǒu duō jìn?", "Hǎoxiàng jiù zài ěrduo pángbiān", "Hǎoxiàng zài hěn yuǎn de jiē shàng", "Hǎoxiàng zài lóu shàng"],
+      ["Biérén de chuáng zài nǎli?", "Jiù zài tā de chuáng pángbiān", "Zài duìmiàn", "Zài lìng yì céng lóu"],
+      ["Tāmen shuō Sàsà yì tiān zuò sì wǔ cì shénme?", "Chīfàn", "Gěi jiālǐ dǎ diànhuà", "Shuì wǔjiào"],
+      ["Sàsà yì kāi mén jiù néng zuò shénme?", "Shàng chuáng", "Kāi chuānghu", "Pào chá"],
+      ["Nà zuò dà fángzi lǐ, dàjiā zěnme zhù?", "Hěn duō rén fēnkāi zhù zài xiǎo fángjiān lǐ", "Yì jiā rén zhù zhěng zuò fángzi", "Dàjiā dōu shuì zài yí ge fángjiān lǐ"],
+      ["Sàsà zhù zài nǎ yì jiān?", "Zuì xiǎo de yì jiān", "Zuì dà de yì jiān", "Fángdǐng shàng de yì jiān"],
+      ["Jiāqí kěyǐ zài nǎli shuìjiào?", "Fángdǐng shàng", "Chúfáng lǐ", "Gébì fángjiān"],
+      ["Tā qù lǚxíng de shíhou bù xiǎng chī shénme?", "Píngshí zài jiā chī de dōngxi", "Cónglái méi chī guo de dōngxi", "Péngyou zuò de fàn"],
     ],
   },
   {
@@ -128,16 +128,16 @@ const FOCUS_LESSONS = {
       ['mv_1ebc6f41710493', 'Wǒ zhù le chàbuduō ____.', '我住了差不多____。', 'I lived there for about ____. (half a year)'],
     ],
     checks: [
-      ['Where was Fanfan’s room?', 'Below ground', 'On the roof', 'Above a shop'],
-      ['What did the neighbors on the left make to sell?', 'Breakfast', 'Clothes', 'Furniture'],
-      ['Around what time did those neighbors get up?', 'Three in the morning', 'Six in the morning', 'Nine in the morning'],
-      ['How much was the rent per month?', 'About 600 yuan', 'About 60 yuan', 'About 1,600 yuan'],
-      ['Whose place do the others vote the worst?', 'Fanfan’s', 'Jiaqi’s', 'Sasha’s'],
-      ['What made Fanfan’s room so dark?', 'It had no windows or sunlight', 'She painted it black', 'The light broke one night'],
-      ['When did the noise keep her from sleeping?', 'At night and early in the morning', 'Only in the afternoon', 'Only on weekends'],
-      ['How long did she live there?', 'About half a year', 'About two weeks', 'About two years'],
-      ['What would bring Jiaqi back for one night?', 'Seeing the stars', 'Meeting old neighbors', 'Eating breakfast'],
-      ['Why does Fanfan say she wouldn’t go back?', 'It was too loud to sleep', 'It was too far from Beijing', 'The rent was too high'],
+      ["Fànfàn de fángjiān zài nǎli?", "Dìxià", "Fángdǐng shàng", "Shāngdiàn lóu shàng"],
+      ["Zuǒbian nà jiā rén zuò shénme lái mài?", "Zǎocān", "Yīfu", "Jiājù"],
+      ["Tāmen dàgài jǐ diǎn qǐchuáng?", "Língchén sān diǎn", "Zǎoshang liù diǎn", "Zǎoshang jiǔ diǎn"],
+      ["Nà ge fángjiān yí ge yuè duōshao qián?", "Chàbuduō liù bǎi kuài", "Chàbuduō liù shí kuài", "Chàbuduō yì qiān liù bǎi kuài"],
+      ["Dàjiā juéde shéi de fángzi zuì bù hǎo?", "Fànfàn de", "Jiāqí de", "Sàsà de"],
+      ["Fànfàn de fángjiān wèishénme nàme hēi?", "Méiyǒu chuānghu, yě méiyǒu yángguāng", "Qiáng shì hēisè de", "Dēng yǒu yì tiān huài le"],
+      ["Shénme shíhou tài chǎo, ràng tā shuì bù zháo?", "Wǎnshang hé yì dà zǎo", "Zhǐ yǒu xiàwǔ", "Zhǐ yǒu zhōumò"],
+      ["Tā zài nàli zhù le duō jiǔ?", "Chàbuduō bàn nián", "Chàbuduō liǎng ge xīngqī", "Chàbuduō liǎng nián"],
+      ["Jiāqí wèishénme yuànyì huíqù zhù yì wǎn?", "Wèile kàn xīngxing", "Wèile jiàn yǐqián de línjū", "Wèile chī zǎocān"],
+      ["Fànfàn wèishénme bù xiǎng huíqù?", "Tài chǎo le, tā shuì bù zháo", "Lí Běijīng tài yuǎn le", "Fángzū tài guì le"],
     ],
   },
   ],
@@ -297,9 +297,9 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
       const form = el('form');
       const submit = el('button', { class: 'btn primary', type: 'submit' }, 'Score check');
       questions.forEach(([question, correct, ...alternatives], index) => {
-        const field = el('fieldset', {}, el('legend', {}, question));
+        const field = el('fieldset', {}, el('legend', { lang: 'zh-Latn' }, question));
         for (const option of shuffle([correct, ...alternatives])) {
-          field.append(el('label', {}, el('input', { type: 'radio', name: `q${index}`, value: option, required: '' }), option));
+          field.append(el('label', { lang: 'zh-Latn' }, el('input', { type: 'radio', name: `q${index}`, value: option, required: '' }), option));
         }
         form.append(field);
       });
@@ -322,20 +322,16 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
         const answersList = el('ol', { class: 'focus-answer-list' }, ...questions.map(([question, correct], index) => {
           const answer = answers.get(`q${index}`);
           return el('li', { class: answer === correct ? 'correct' : 'incorrect' },
-            el('strong', {}, question),
-            el('span', {}, answer === correct ? `✓ ${correct}` : `Your answer: ${answer}`),
-            answer === correct ? null : el('span', {}, `Correct answer: ${correct}`));
+            el('strong', { lang: 'zh-Latn' }, question),
+            el('span', { lang: 'zh-Latn' }, answer === correct ? `✓ ${correct}` : `Nǐ de dá'àn: ${answer}`),
+            answer === correct ? null : el('span', { lang: 'zh-Latn' }, `Zhèngquè dá'àn: ${correct}`));
         }));
-        const nextSegment = segments[segments.indexOf(segment) + 1];
-        const nextAction = didPass && nextSegment
-          ? button('Next segment', () => openSegment(nextSegment), true) : null;
-        quiz.replaceChildren(result,
-          el('div', { class: 'focus-result-actions' }, nextAction, button('Try another check', startCheck)),
-          el('h4', {}, 'Answer review'), answersList);
+        quiz.replaceChildren(result, el('h4', {}, 'Answer review'), answersList,
+          el('div', { class: 'focus-result-actions' }, button('Try another check', startCheck)));
         resultHeading.focus();
         result.scrollIntoView({ block: 'start' });
       });
-      quiz.replaceChildren(el('p', { class: 'hint' }, 'Listen without the transcript, then answer in English.'), form);
+      quiz.replaceChildren(el('p', { class: 'hint' }, 'Listen without the transcript, then choose the best answer.'), form);
       form.querySelector('input').focus();
     }
 
@@ -346,16 +342,16 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     const index = segments.indexOf(segment);
     const previous = segments[index - 1];
     const next = segments[index + 1];
-    function openSegment(destination) {
-      return app.replace('focus', { step: title.step, segmentStart: destination.start });
+    async function openSegment(destination) {
+      await app.replace('focus', { step: title.step, segmentStart: destination.start });
+      window.scrollTo(0, 0);
     }
     const navigation = el('nav', { class: 'focus-segment-nav', 'aria-label': 'Segments' },
-      previous ? button('Previous', () => openSegment(previous)) : el('span'),
+      previous ? button('Previous segment', () => openSegment(previous)) : el('span'),
       el('span', { class: 'sub' }, `${index + 1} of ${segments.length}`),
-      next ? button('Next', () => openSegment(next)) : el('span'));
-    card.prepend(navigation);
+      next ? button('Next segment', () => openSegment(next)) : el('span'));
     card.append(detail, watchControls, position, el('h4', { class: 'focus-practice-heading' }, 'Practice'),
-      actions, reading, quiz);
+      actions, reading, quiz, navigation);
     refresh();
   }
 }
