@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=120', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=121', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=120', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=121', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -120,9 +120,21 @@ async function renderMovies(root, step) {
   const resolveWord = movieVocabulary(cards, path);
   if (step) {
     const title = path.find(entry => entry.step === step);
-    if (title) renderMovieDetail(root, title, resolveWord);
+    if (title) {
+      if (step === FOCUS_STEP) {
+        try { await renderFocusVideo(root, title, (title.words || []).map(resolveWord), false); }
+        catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
+      }
+      if (app.cur() === frame) renderMovieDetail(root, title, resolveWord);
+    }
     return;
   }
+  const focus = path.find(title => title.step === FOCUS_STEP);
+  if (focus) {
+    try { await renderFocusVideo(root, focus, [], true); }
+    catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
+  }
+  if (app.cur() !== frame) return;
   const sections = { Videos: [], Movies: [] };
   for (const title of path) {
     const section = title.collection === 'lower-intermediate' || title.step <= 6 || [9, 10].includes(title.step)
@@ -361,28 +373,33 @@ function captionDetails(cue, video) {
   return el('div', { class: 'caption-details' }, timestamp, quoted ? el('span', {}, 'Contains quoted speech') : null);
 }
 
-async function renderMovieReading(root, title, words, startStudy) {
+async function renderMovieReading(root, title, words, startStudy, segment) {
   root.replaceChildren(el('p', { class: 'hint', role: 'status' }, 'Loading transcript…'));
   const isSong = !!title.artist;
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=120`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=121`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
   } catch (error) {
     root.replaceChildren(
       el('p', { class: 'hint', role: 'status' }, 'Could not load the transcript.'),
-      el('button', { class: 'btn', type: 'button', onclick: () => renderMovieReading(root, title, words, startStudy) }, 'Try again'));
+      el('button', { class: 'btn', type: 'button', onclick: () => renderMovieReading(root, title, words, startStudy, segment) }, 'Try again'));
     return;
   }
 
+  if (segment) {
+    const indexes = data.cues.flatMap(([start], index) =>
+      start >= segment.start && start < segment.end ? [index] : []);
+    data = { ...data, lines: indexes.map(index => data.lines[index]), cues: indexes.map(index => data.cues[index]) };
+  }
   const vocabulary = new Map(words.map(word => [word.id, word]));
   const byIndex = data.wordIds.map(id => vocabulary.get(id));
   const linesPerPage = isSong ? data.lines.length : 24;
   const pageCount = Math.ceil(data.lines.length / linesPerPage);
-  const bookmarkKey = `readingBookmark:${title.step}`;
+  const bookmarkKey = `readingBookmark:${title.step}${segment ? ':' + segment.start : ''}`;
   const savedPage = isSong ? undefined : await DB.getMeta(bookmarkKey).catch(() => undefined);
   let bookmark = Number.isInteger(savedPage) && savedPage >= 0 && savedPage < pageCount ? savedPage : null;
   let page = bookmark ?? 0;

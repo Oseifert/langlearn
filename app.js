@@ -109,10 +109,13 @@ const DB = (() => {
     async dailyBackup() {
       const days = {};
       let preference;
+      let focus;
       await tx('meta', 'readonly', t => {
         const meta = t.objectStore('meta');
         const goal = meta.get('dailyGoal');
         const changed = meta.get('dailyGoalUpdated');
+        const focusRequest = meta.get(FOCUS_KEY);
+        focusRequest.onsuccess = () => { focus = focusRequest.result?.v; };
         changed.onsuccess = () => {
           if (goal.result) preference = { value: goal.result.v, updatedAt: changed.result?.v || 0 };
         };
@@ -123,7 +126,7 @@ const DB = (() => {
           cursor.continue();
         };
       });
-      return { days, preference };
+      return { days, preference, focus };
     },
     async mergeDailyBackup(backup) {
       if (!backup) return;
@@ -139,6 +142,32 @@ const DB = (() => {
               meta.put({ k: 'dailyGoal', v: value });
               meta.put({ k: 'dailyGoalUpdated', v: updatedAt });
             }
+          };
+        }
+        if (backup.focus) {
+          const request = meta.get(FOCUS_KEY);
+          request.onsuccess = () => {
+            const merged = { ...request.result?.v };
+            for (const segment of FOCUS_SEGMENTS) {
+              const key = segment.start;
+              const remote = backup.focus[key];
+              if (!remote || !Number.isFinite(remote.updatedAt)) continue;
+              const local = merged[key];
+              if (!local) {
+                merged[key] = remote;
+                continue;
+              }
+              const latest = remote.updatedAt > local.updatedAt ? remote : local;
+              merged[key] = {
+                ...latest,
+                first: local.first ?? remote.first,
+                best: Math.max(local.best ?? 0, remote.best ?? 0),
+                attempts: Math.max(local.attempts ?? 0, remote.attempts ?? 0),
+                watches: Math.max(local.watches ?? 0, remote.watches ?? 0),
+                reads: Math.max(local.reads ?? 0, remote.reads ?? 0),
+              };
+            }
+            meta.put({ k: FOCUS_KEY, v: merged });
           };
         }
         for (const [date, remote] of Object.entries(backup.days || {})) {
@@ -167,6 +196,19 @@ const DB = (() => {
     },
     async deleteCards(ids) { return tx('cards', 'readwrite', t => { const s = t.objectStore('cards'); ids.forEach(id => s.delete(id)); }); },
     async getMeta(k) { let v; await tx('meta', 'readonly', t => { t.objectStore('meta').get(k).onsuccess = e => (v = e.target.result); }); return v ? v.v : undefined; },
+    async saveFocusSegment(start, update) {
+      let progress;
+      await tx('meta', 'readwrite', t => {
+        const meta = t.objectStore('meta');
+        const request = meta.get(FOCUS_KEY);
+        request.onsuccess = () => {
+          progress = { ...request.result?.v };
+          progress[start] = { ...progress[start], ...update, updatedAt: now() };
+          meta.put({ k: FOCUS_KEY, v: progress });
+        };
+      });
+      return progress;
+    },
     async setMeta(k, v) { return tx('meta', 'readwrite', t => t.objectStore('meta').put({ k, v })); },
   };
 })();
@@ -538,7 +580,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v120 · Direct class practice';
+const BUILD = 'v121 · Focus video';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
