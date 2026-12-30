@@ -517,10 +517,11 @@ const app = {
 
 async function renderDestination(scroll = 0) {
   const frame = app.cur();
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   await render();
   if (app.cur() !== frame) return;
   $('#title').focus({ preventScroll: true });
-  window.scrollTo(0, scroll);
+  window.scrollTo({ top: scroll, left: 0, behavior: 'instant' });
 }
 
 async function render() {
@@ -532,11 +533,12 @@ async function render() {
   root.dataset.view = view;
   const isRoot = ['home', 'movies', 'songs'].includes(view);
   document.body.classList.toggle('has-tabs', isRoot);
+  document.body.classList.toggle('study-home', view === 'home');
   $('#settingsBtn').hidden = !isRoot;
   $('#backBtn').hidden = app.stack.length <= 1;
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
-  if (['movies', 'movie', 'focus', 'browse'].includes(view)) return renderMovies(root, params?.step, view === 'focus', params?.segmentStart, view === 'browse');
+  if (['movies', 'movie', 'focus', 'browse'].includes(view)) return renderMovies(root, params?.step, view === 'focus', params?.segmentStart, view === 'browse', params?.reading);
   if (view === 'home' || view === 'decks') return renderHome(root, view === 'decks');
   if (view === 'chapter-import') return renderChapterImport(root);
   if (view === 'deck') return renderDeck(root, params.deckId);
@@ -598,7 +600,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v127 · Field Notes';
+const BUILD = 'v128 · Simpler Focus';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date

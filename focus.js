@@ -147,15 +147,16 @@ const FOCUS_PASS = 4;
 const FOCUS_QUESTION_COUNT = 5;
 const focusKey = step => `focusVideo:${step}`;
 
-async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
+async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, focusReading) {
   const segments = FOCUS_LESSONS[title.step];
   const progress = await DB.getMeta(focusKey(title.step)) || {};
   const passed = segment => (progress[segment.start]?.best ?? 0) >= FOCUS_PASS;
   const count = segments.filter(passed).length;
   const section = el('section', { class: 'focus-video deck', 'aria-label': 'Focus video' });
   root.append(section);
-  section.append(el('span', { class: 'focus-kicker' }, 'Focus video'),
-    el('h3', {}, title.title),
+  const active = segments.find(segment => segment.start === segmentStart);
+  if (!active) section.append(
+    el('h2', { class: 'focus-title' }, title.title),
     el('div', { class: 'focus-track', 'aria-label': `${count} of ${segments.length} segments passed` },
       ...segments.map(segment => el('span', { class: passed(segment) ? 'passed' : '' }))),
     el('p', { class: 'sub' }, `${count} of ${segments.length} segments passed`));
@@ -165,7 +166,6 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     return;
   }
 
-  const active = segments.find(segment => segment.start === segmentStart);
   if (!active) {
     const list = el('ul', { class: 'focus-segment-list' });
     for (const segment of segments) {
@@ -177,28 +177,26 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
         el('small', {}, `${captionTime(segment.start)}–${captionTime(segment.end)}`)),
       el('span', { class: `focus-status${passed(segment) ? ' passed' : ''}` }, status))));
     }
-    section.append(list, el('button', { class: 'btn ghost focus-library-link', type: 'button',
+    section.append(list, el('button', { class: 'btn list-action focus-library-link', type: 'button',
       onclick: () => app.go('movie', { step: title.step }) }, 'Full vocabulary and transcript'));
     return;
   }
 
-  renderSegment(active);
+  return renderSegment(active);
 
-  function renderSegment(segment) {
+  async function renderSegment(segment) {
     const saved = progress[segment.start] || {};
     const card = el('section', { class: 'focus-segment' });
     section.append(card);
     const status = el('span', { class: 'focus-status', 'aria-live': 'polite' });
-    card.append(el('h4', {}, segment.title),
+    card.append(el('h2', { class: 'focus-title' }, segment.title),
       el('p', { class: 'sub' }, `${captionTime(segment.start)}–${captionTime(segment.end)} · `, status));
     const actions = el('div', { class: 'focus-practice-actions' });
-    const reading = el('section', { hidden: '' });
     const quiz = el('section', { hidden: '', class: 'focus-quiz' });
-    const resumeTime = el('input', { type: 'text', inputmode: 'text', placeholder: 'm:ss', 'aria-label': 'Where you stopped in the video' });
-    const resumeLabel = el('label', {}, 'Stopped at ', resumeTime);
     const watch = movieLink(title.video, 'Watch on YouTube');
     watch.classList.add('btn', 'primary', 'focus-watch');
-    const detail = el('p', { class: 'sub', 'aria-live': 'polite' });
+    const logStatus = el('span', { class: 'sub', 'aria-live': 'polite' });
+    const quizStatus = el('small', { class: 'sub' });
     const work = segment.words.flatMap(([id, promptPinyin, promptZh, promptEn]) => {
       const word = words.find(entry => entry.id === id);
       return word?.card ? [{ word, promptPinyin, promptZh, promptEn }] : [];
@@ -209,11 +207,10 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
       const complete = (saved.best ?? 0) >= FOCUS_PASS;
       status.textContent = complete ? '✓ Passed' : 'Not passed yet';
       status.classList.toggle('passed', complete);
-      detail.textContent = `${saved.watches || 0} watched · ${saved.reads || 0} read`
-        + (saved.attempts ? ` · First ${saved.first}/5 · Latest ${saved.latest}/5 · Best ${saved.best}/5` : '');
-      const start = saved.resume ?? segment.start;
-      const destination = setTimestampLink(watch, title.video, start);
-      watch.textContent = `${saved.resume == null ? 'Watch' : 'Resume'} at ${captionTime(start)} in ${destination} ↗`;
+      const watches = saved.watches || 0;
+      logStatus.textContent = `${watches} ${watches === 1 ? 'watch' : 'watches'} logged`;
+      quizStatus.textContent = saved.attempts ? `Best score: ${saved.best}/5` : '5 questions';
+
     }
 
     async function save(update) {
@@ -224,10 +221,6 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
         Object.assign(saved, progress[segment.start]);
         window.YukaSync?.scheduleBackup();
         refresh();
-        const markers = section.querySelector('.focus-track');
-        markers.setAttribute('aria-label', `${segments.filter(passed).length} of ${segments.length} segments passed`);
-        [...markers.children].forEach((marker, i) => marker.classList.toggle('passed', passed(segments[i])));
-        markers.nextElementSibling.textContent = markers.getAttribute('aria-label');
         return true;
       } catch {
         toast('Could not save your progress. Try again.');
@@ -239,22 +232,11 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     const button = (label, onclick, primary = false) => el('button', {
       class: primary ? 'btn primary' : 'btn ghost', type: 'button', onclick,
     }, label);
-    const log = button('Log full watch', async () => {
-      if (await save({ watches: (saved.watches || 0) + 1, resume: null })) {
-        resumeTime.value = '';
-        toast('Watch logged');
-      }
+    const log = button('Log watch', async () => {
+      if (await save({ watches: (saved.watches || 0) + 1 })) toast('Watch logged');
     });
-    const resume = button('Save position', async () => {
-      const parts = /^(\d+):([0-5]\d)$/.exec(resumeTime.value.trim());
-      const time = parts ? (Number(parts[1]) * 60 + Number(parts[2])) * 1000 : NaN;
-      if (!(time >= segment.start && time < segment.end)) {
-        toast('Enter a time within this segment, like 7:05.');
-        return;
-      }
-      if (await save({ resume: time })) toast('Position saved');
-    });
-    if (saved.resume != null) resumeTime.value = captionTime(saved.resume);
+    const destination = setTimestampLink(watch, title.video, segment.start);
+    watch.textContent = destination === 'Brave' ? 'Watch in Brave ↗' : 'Watch on YouTube ↗';
 
     async function study() {
       const cards = await DB.cardsFor(MOVIE_DECK_ID);
@@ -274,24 +256,28 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
         queue: [...recognition, ...recall, ...tones] });
     }
 
-    const read = button('Read transcript', async () => {
-      reading.hidden = !reading.hidden;
-      read.textContent = reading.hidden ? 'Read transcript' : 'Hide transcript';
-      if (!reading.hidden) quiz.hidden = true;
-      if (!reading.hidden && !reading.childNodes.length) {
-        const passage = el('div');
-        reading.append(passage, button('Log reading', async () => {
-          if (await save({ reads: (saved.reads || 0) + 1 })) toast('Reading logged');
-        }));
-        await renderMovieReading(passage, title, words, study, segment);
-      }
-    });
-    const check = button('Start listening check', startCheck);
+    if (focusReading) {
+      const passage = el('div');
+      const status = el('span', { class: 'sub', role: 'status' });
+      const refreshReads = () => {
+        const reads = saved.reads || 0;
+        status.textContent = `${reads} ${reads === 1 ? 'read' : 'reads'} logged`;
+      };
+      const logReading = button('Log reading', async () => {
+        if (await save({ reads: (saved.reads || 0) + 1 })) refreshReads();
+      });
+      refreshReads();
+      card.append(passage, el('div', { class: 'focus-log' }, status, logReading));
+      return renderMovieReading(passage, title, words, study, segment);
+    }
+
+    const read = button('Read transcript', () => app.go('focus', {
+      step: title.step, segmentStart: segment.start, reading: true,
+    }));
+    const check = button('Listening check', startCheck);
     function startCheck() {
       quiz.hidden = false;
       card.classList.add('checking');
-      reading.hidden = true;
-      read.textContent = 'Read transcript';
       const setCount = segment.checks.length / FOCUS_QUESTION_COUNT;
       const offset = (saved.attempts || 0) % setCount * FOCUS_QUESTION_COUNT;
       const questions = segment.checks.slice(offset, offset + FOCUS_QUESTION_COUNT);
@@ -363,22 +349,24 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     }
 
     if (work.length) actions.append(button(`Study ${work.length} key words`, study));
+    check.append(quizStatus);
     actions.append(read, check);
-    const watchControls = el('div', { class: 'focus-watch-controls' }, watch, log);
-    const position = el('div', { class: 'focus-resume' }, resumeLabel, resume);
+    for (const action of actions.children) {
+      action.append(el('span', { class: 'focus-row-arrow', 'aria-hidden': 'true' }, '›'));
+    }
+    const watchControls = el('div', { class: 'focus-watch-controls' }, watch,
+      el('div', { class: 'focus-log' }, logStatus, log));
     const index = segments.indexOf(segment);
     const previous = segments[index - 1];
     const next = segments[index + 1];
-    async function openSegment(destination) {
-      await app.replace('focus', { step: title.step, segmentStart: destination.start });
-      window.scrollTo(0, 0);
+    function openSegment(destination) {
+      return app.replace('focus', { step: title.step, segmentStart: destination.start });
     }
     const navigation = el('nav', { class: 'focus-segment-nav', 'aria-label': 'Segments' },
       previous ? button('Previous segment', () => openSegment(previous)) : el('span'),
       el('span', { class: 'sub' }, `${index + 1} of ${segments.length}`),
       next ? button('Next segment', () => openSegment(next)) : el('span'));
-    card.append(detail, watchControls, position, el('h4', { class: 'focus-practice-heading' }, 'Practice'),
-      actions, reading, quiz, navigation);
+    card.append(watchControls, actions, quiz, navigation);
     refresh();
   }
 }

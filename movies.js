@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=127', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=128', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=127', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=128', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -106,8 +106,8 @@ function renderMainTabs(view) {
   }
 }
 
-async function renderMovies(root, step, focusOnly, segmentStart, browseOnly) {
-  $('#title').textContent = focusOnly ? 'Focus video' : step ? 'Video library' : browseOnly ? 'Browse' : 'Watch';
+async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, focusReading) {
+  $('#title').textContent = focusOnly ? (focusReading ? 'Transcript' : 'Focus video') : step ? 'Video library' : browseOnly ? 'Browse' : 'Watch';
   const frame = app.cur();
   let path, cards;
   try {
@@ -122,14 +122,11 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly) {
     const title = path.find(entry => entry.step === step);
     if (title) {
       if (focusOnly && FOCUS_LESSONS[step]) {
-        try { await renderFocusVideo(root, title, (title.words || []).map(resolveWord), false, segmentStart); }
+        try { await renderFocusVideo(root, title, (title.words || []).map(resolveWord), false, segmentStart, focusReading); }
         catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
       } else {
-        if (FOCUS_LESSONS[step] && app.stack.at(-2)?.view !== 'focus') {
-          root.append(el('button', { class: 'btn ghost', type: 'button',
-            onclick: () => app.go('focus', { step }) }, 'Open focus practice'));
-        }
-        renderMovieDetail(root, title, resolveWord);
+        const openFocus = FOCUS_LESSONS[step] && app.stack.at(-2)?.view !== 'focus';
+        renderMovieDetail(root, title, resolveWord, openFocus);
       }
     }
     return;
@@ -224,16 +221,26 @@ function setTimestampLink(link, video, milliseconds) {
   return appleMobile ? 'Brave' : 'YouTube';
 }
 
-function renderMovieDetail(root, title, resolveWord) {
+function renderMovieDetail(root, title, resolveWord, openFocus) {
   const isSong = !!title.artist;
   const words = (title.words || []).map(resolveWord);
   const coverage = movieCoverage(words);
   root.append(el('h2', { class: 'movie-title' }, title.title), el('p', { class: 'hint' }, isSong ? title.artist : title.collection === 'lower-intermediate' ? `${title.creator || 'Xiaogua Chinese'} · Lower intermediate` : `Step ${title.step} of 41`));
+  const mediaActions = el('div', { class: 'video-actions' });
   if (title.video) {
-    const label = title.videoLabel || (isSong ? 'Listen on YouTube'
-      : title.video.includes('youtube.com') ? 'Watch on YouTube' : 'Open video page');
-    root.append(movieLink(title.video, label));
+    const link = movieLink(title.video, title.videoLabel || (isSong ? 'Listen on YouTube' : 'Open video ↗'));
+    if (!isSong && ['www.youtube.com', 'youtube.com', 'youtu.be'].includes(new URL(title.video).hostname)) {
+      const destination = setTimestampLink(link, title.video, 0);
+      link.textContent = destination === 'Brave' ? 'Watch in Brave ↗' : 'Watch on YouTube ↗';
+    }
+    link.classList.add('btn', 'primary');
+    mediaActions.append(link);
   }
+  if (openFocus) {
+    mediaActions.append(el('button', { class: 'btn ghost', type: 'button',
+      onclick: () => app.go('focus', { step: title.step }) }, 'Focus segments'));
+  }
+  if (mediaActions.children.length) root.append(mediaActions);
   if (coverage === null) {
     root.append(el('p', { class: 'hint' }, 'Coverage pending. Word counts are needed for this title.'));
     return;
@@ -241,11 +248,11 @@ function renderMovieDetail(root, title, resolveWord) {
   if (title.reading) {
     const vocabulary = el('section');
     const reading = el('section', { hidden: '' });
-    const switcher = el('div', { class: 'movie-filters', role: 'group', 'aria-label': isSong ? 'Song view' : 'Movie view' });
+    const switcher = el('div', { class: 'movie-filters media-view-switch', role: 'group', 'aria-label': isSong ? 'Song view' : 'Video view' });
     const vocabularyButton = el('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'true',
       onclick: () => selectView(false) }, 'Vocabulary');
     const readingButton = el('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'false',
-      onclick: () => selectView(true) }, isSong ? 'Lyrics' : 'Reading');
+      onclick: () => selectView(true) }, isSong ? 'Lyrics' : 'Transcript');
     let reader;
     let refreshReader;
     function selectView(showReading) {
@@ -438,7 +445,7 @@ async function renderMovieReading(root, title, words, startStudy, segment) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=127`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=128`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }
