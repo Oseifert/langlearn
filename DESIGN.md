@@ -56,11 +56,11 @@ Each direction includes mockups for Study, recall, and a Focus segment. Counts a
 
 | Direction | Identity | Best fit | Design tradeoff |
 |---|---|---|---|
-| **Field Notes** | Warm paper, forest ink, serif prompts, fine rules. The signature is the pinyin line on an open page. | Quiet daily practice, transcript reading, and a personal notebook feel. | Needs a carefully tested dark companion palette for evening study. |
+| **Field Notes** | Warm paper, forest ink, sans-serif prompts, fine rules. The signature is the pinyin line on an open page. | Quiet daily practice, transcript reading, and a personal notebook feel. | Needs a carefully tested dark companion palette for evening study. |
 | **Screening Room** | Olive-black, cream type, amber play actions, and a straight segment rail. | Focus video and low-light viewing. Timestamps feel like part of the learning surface. | Dark surfaces need stronger hierarchy on routine study screens so the media identity does not overwhelm them. |
 | **Practice Studio** | Cool white, marine blue, visible checkpoints and tabular numbers. | Fast, highly legible daily review and clear quiz feedback. | Needs distinctive typography and session detail to avoid reading like a productivity tool. |
 
-**Recommendation: Field Notes.** The app starts with study and spends much of its time showing pinyin. A distinctive reading and recall treatment gives it an identity that can carry into Watch and Songs. Validate the serif with tone marks, long syllables, `ǚ`, tone-marked capitals, apostrophes, and neutral-tone text before selecting a production family.
+**Recommendation: Field Notes.** The app starts with study and spends much of its time showing pinyin. A distinctive reading and recall treatment gives it an identity that can carry into Watch and Songs. Validate the system sans with tone marks, long syllables, `ǚ`, tone-marked capitals, apostrophes, and neutral-tone text before selecting a production family.
 
 [Mockups](design/directions.html)
 
@@ -74,8 +74,8 @@ Each direction includes mockups for Study, recall, and a Focus segment. Counts a
 
 ## Design system starting points
 
-- **Type:** System sans for controls and labels. Trial a reading serif for prompts in Field Notes. Use 16 px baseline body on phone, larger pinyin prompts with generous line height, and tabular progress numerals. Keep small type for secondary status only and verify contrast.
-- **Color:** Use surface, ink, secondary ink, divider, action, success, warning, and error roles. Reuse one action color per palette. Ensure visible focus and test status with labels as well as color.
+- **Type:** System sans for controls and labels. Use the system sans for Field Notes prompts and headings, with a softer weight and more open spacing on pinyin. Use 16 px baseline body on phone, larger pinyin prompts with generous line height, and tabular progress numerals. Keep small type for secondary status only and verify contrast.
+- **Color:** Use surface, ink, secondary ink, divider, action, success, warning, and error roles. Reuse one action color per palette. Ensure visible focus and test status with labels as well as color. On warm paper, use green for demonstrated success, amber for active practice or partial progress, and red for a missed answer or a problem that needs attention. Keep future or untouched steps neutral. Keep color close to the event it explains, with a label or icon alongside it. A missed answer should feel like a chance to retry, so the red feedback stays local and the card returns to a neutral state on the next prompt.
 - **Space and shape:** Start with a 4 px base, 16–20 px phone gutters, 12 px row separation, and at least 44 px for recurring touch controls. Use dividers in dense lists and modest rounding for interactive containers.
 - **Components:** Root navigation, child header, list row, status indicator, study action area, prompt/reveal surface, reader toolbar, segmented progress, quiz choice and result, field feedback, and backup status.
 - **Icons and feedback:** Choose one familiar line-icon set, pair unfamiliar icons with visible labels, and keep checkmarks reserved for success. No generic confetti on empty queues.
