@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=123', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=124', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=123', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=124', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -194,6 +194,20 @@ function movieLink(url, label) {
   return el('a', { class: 'movie-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, label);
 }
 
+function setTimestampLink(link, video, milliseconds) {
+  const url = new URL(video);
+  url.searchParams.set('t', `${Math.floor(milliseconds / 1000)}s`);
+  const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (appleMobile) {
+    link.href = `brave://open-url?url=${encodeURIComponent(url.href)}`;
+    link.removeAttribute('target');
+  } else {
+    link.href = url.href;
+  }
+  return appleMobile ? 'Brave' : 'YouTube';
+}
+
 function renderMovieDetail(root, title, resolveWord) {
   const isSong = !!title.artist;
   const words = (title.words || []).map(resolveWord);
@@ -367,10 +381,10 @@ function captionDetails(cue, video) {
     const to = captionTime(end);
     const label = from === to ? from : `${from}–${to}`;
     const url = video && new URL(video);
-    if (url?.hostname === 'www.youtube.com') {
-      url.searchParams.set('t', `${Math.floor(start / 1000)}s`);
+    if (url && ['www.youtube.com', 'youtube.com', 'youtu.be'].includes(url.hostname)) {
       timestamp = movieLink(url.href, label);
-      timestamp.setAttribute('aria-label', `Open YouTube at ${from}`);
+      const destination = setTimestampLink(timestamp, url, start);
+      timestamp.setAttribute('aria-label', `Open in ${destination} at ${from}`);
     } else {
       timestamp = el('span', {}, label);
     }
@@ -384,7 +398,7 @@ async function renderMovieReading(root, title, words, startStudy, segment) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=123`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=124`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }

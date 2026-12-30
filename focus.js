@@ -197,8 +197,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     const quiz = el('section', { hidden: '', class: 'focus-quiz' });
     const resumeTime = el('input', { type: 'text', inputmode: 'text', placeholder: 'm:ss', 'aria-label': 'Where you stopped in the video' });
     const resumeLabel = el('label', {}, 'Stopped at ', resumeTime);
-    const watchUrl = new URL(title.video);
-    const watch = movieLink(watchUrl.href, 'Watch on YouTube');
+    const watch = movieLink(title.video, 'Watch on YouTube');
     const detail = el('p', { class: 'sub', 'aria-live': 'polite' });
     const work = segment.words.flatMap(([id, promptPinyin, promptZh, promptEn]) => {
       const word = words.find(entry => entry.id === id);
@@ -213,9 +212,8 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
       detail.textContent = `${saved.watches || 0} watched · ${saved.reads || 0} read`
         + (saved.attempts ? ` · First ${saved.first}/5 · Latest ${saved.latest}/5 · Best ${saved.best}/5` : '');
       const start = saved.resume ?? segment.start;
-      watchUrl.searchParams.set('t', `${Math.floor(start / 1000)}s`);
-      watch.href = watchUrl.href;
-      watch.textContent = `${saved.resume == null ? 'Watch' : 'Resume'} at ${captionTime(start)} ↗`;
+      const destination = setTimestampLink(watch, title.video, start);
+      watch.textContent = `${saved.resume == null ? 'Watch' : 'Resume'} at ${captionTime(start)} in ${destination} ↗`;
     }
 
     async function save(update) {
