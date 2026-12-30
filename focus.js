@@ -252,7 +252,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
       const recall = entries.map(({ c }) => ({ c, mode: 'en2zh' }));
       const tones = entries.filter(({ c }) => cardHasTones(c) && !isMastered(c.toneState))
         .map(({ c }) => ({ c, mode: 'tone' }));
-      return app.go('mixed', { staged: true, sessionTitle: 'Focus vocabulary',
+      return app.go('mixed', { staged: true, retryAtEnd: true, sessionTitle: 'Focus vocabulary',
         queue: [...recognition, ...recall, ...tones] });
     }
 

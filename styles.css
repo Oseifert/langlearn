@@ -414,3 +414,9 @@ body.study-home{display:flex;flex-direction:column;padding-bottom:0;overscroll-b
 .video-actions .btn{width:auto;display:grid;place-items:center;margin:0;padding:.6rem .8rem;text-decoration:none}
 .media-view-switch .btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 @media(max-height:620px){.study-home #view{padding-top:.65rem;padding-bottom:.55rem}.study-home .home-section{padding-bottom:.55rem;margin-bottom:.45rem}.study-home .today-count{margin:.3rem 0}.study-home .class-actions{margin-top:.35rem}.study-home .chapter-pick{margin:.45rem 0}.study-home .list-action{min-height:44px;padding-block:.5rem}}
+
+.focus-segment-link{background:transparent}
+.focus-segment-link:active{background:var(--panel2);transform:none}
+/* Keep the header in normal flow where iPad WebKit can rasterize sticky text at rest. */
+.study-home #topbar{position:relative}
+@media(min-width:700px) and (pointer:coarse){#topbar{position:relative}}

@@ -600,7 +600,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v128 · Simpler Focus';
+const BUILD = 'v129 · Focus retry order';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -623,7 +623,7 @@ function sortKey(d) {
 
 async function renderHome(root, catalogOnly) {
   const frame = app.cur();
-  $('#title').textContent = catalogOnly ? 'Your decks' : 'Yuka';
+  $('#title').textContent = catalogOnly ? 'Your decks' : 'Study';
   const decks = (await DB.getAllDecks()).filter(deck => deck.id !== MOVIE_DECK_ID);
   // Most recently uploaded deck first. Weekly decks (id wk_YYYY_NN) fall back to
   // an ISO-week-derived date so they always sort correctly even if createdAt is
@@ -1419,9 +1419,10 @@ async function renderMixedReview(root, params) {
     else {
       again++;
       if (requeueItem) {
-        const nextBlock = params.staged ? queue.findIndex((item, index) =>
+        const nextBlock = params.staged && !params.retryAtEnd ? queue.findIndex((item, index) =>
           index > i && item.mode !== requeueItem.mode) : -1;
-        queue.splice(nextBlock < 0 ? queue.length : nextBlock, 0, requeueItem);
+        queue.splice(nextBlock < 0 ? queue.length : nextBlock, 0,
+          params.retryAtEnd ? { ...requeueItem, retry: true } : requeueItem);
       }
     }
     i++; draw();
@@ -1513,7 +1514,7 @@ async function renderMixedReview(root, params) {
       if (applyReverseCredit(c, dir, g)) {
         for (let k = i + 1; k < queue.length; k++) {
           const it = queue[k];
-          if (it && it.c && it.c.id === c.id && it.mode === 'zh2en') { queue.splice(k, 1); k--; }
+          if (it && it.c && it.c.id === c.id && it.mode === 'zh2en' && !(params.retryAtEnd && it.retry)) { queue.splice(k, 1); k--; }
         }
       }
       await saveGraded(c, dir, g > 0);
