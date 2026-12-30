@@ -280,3 +280,6 @@ button.movie-word-content{cursor:pointer}
 .focus-quiz legend{padding:0 .2rem}
 .focus-quiz label{display:flex;align-items:baseline;gap:.55rem;padding:.35rem 0}
 .focus-quiz li{margin:.4rem 0}
+.focus-logging{margin:.6rem 0 .8rem;color:var(--muted);font-size:.85rem}
+.focus-logging summary{padding:.25rem 0}
+.focus-library-link{margin-top:.75rem}

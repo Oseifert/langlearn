@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=121', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=122', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=121', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=122', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -99,15 +99,15 @@ function renderMainTabs(view) {
   const section = view === 'songs' || view === 'song' || app.cur().params?.song ? 'songs'
     : view === 'movies' || view === 'movie' || app.cur().params?.movie ? 'movies' : 'home';
   const tabs = $('#mainTabs');
-  tabs.hidden = view !== 'home' && section === 'home';
+  tabs.hidden = !['home', 'movies', 'songs'].includes(view);
   for (const button of tabs.querySelectorAll('button')) {
     const current = button.dataset.view === section;
     button.setAttribute('aria-pressed', String(current));
   }
 }
 
-async function renderMovies(root, step) {
-  $('#title').textContent = 'Movies';
+async function renderMovies(root, step, focusOnly) {
+  $('#title').textContent = focusOnly ? 'Focus video' : 'Movies';
   const frame = app.cur();
   let path, cards;
   try {
@@ -121,15 +121,20 @@ async function renderMovies(root, step) {
   if (step) {
     const title = path.find(entry => entry.step === step);
     if (title) {
-      if (step === FOCUS_STEP) {
+      if (focusOnly && FOCUS_LESSONS[step]) {
         try { await renderFocusVideo(root, title, (title.words || []).map(resolveWord), false); }
         catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
+      } else {
+        if (FOCUS_LESSONS[step] && app.stack.at(-2)?.view !== 'focus') {
+          root.append(el('button', { class: 'btn ghost', type: 'button',
+            onclick: () => app.go('focus', { step }) }, 'Open focus practice'));
+        }
+        renderMovieDetail(root, title, resolveWord);
       }
-      if (app.cur() === frame) renderMovieDetail(root, title, resolveWord);
     }
     return;
   }
-  const focus = path.find(title => title.step === FOCUS_STEP);
+  const focus = path.find(title => title.step === FOCUS_CURRENT);
   if (focus) {
     try { await renderFocusVideo(root, focus, [], true); }
     catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
@@ -379,7 +384,7 @@ async function renderMovieReading(root, title, words, startStudy, segment) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=121`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=122`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }

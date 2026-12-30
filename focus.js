@@ -1,5 +1,83 @@
-const FOCUS_STEP = 103;
-const FOCUS_SEGMENTS = [
+const FOCUS_CURRENT = 5;
+const FOCUS_LESSONS = {
+  5: [
+    {
+      title: 'Who gets to buy the house?', start: 0, end: 310000,
+      words: [
+        ['mv_62b46f24ae4020', 'Tā huì gěi wǒmen ____.', '他会给我们____。', 'He would ____ places to us. (recommend)'],
+        ['mv_3ef9d19f9fd5b4', 'Tāmen huì shuō gē, jiě, lái ____ nǐ.', '他们会说哥、姐，来____你。', 'They use forms of address like brother or sister to ____ you. (show respect for)'],
+        ['mv_0cfa09d980cbc1', 'Suǒyǐ dāngshí wǒ juéde hěn ____.', '所以当时我觉得很____。', 'So I felt very ____ at the time. (angry)'],
+      ],
+      checks: [
+        ['What were the couple looking at buying?', 'A home', 'A car', 'Furniture'],
+        ['Who did the salesperson hand the paper to?', 'Her husband', 'Her', 'A coworker'],
+        ['How did her husband answer the pitch?', 'He said they didn’t need it', 'He asked for a discount', 'He agreed to buy it'],
+        ['How did she feel about the salesperson’s assumption?', 'Angry', 'Relieved', 'Proud'],
+        ['Who did her husband say makes the big decisions?', 'His wife', 'His friends', 'His parents'],
+      ],
+    },
+    {
+      title: 'Who gets greeted at dinner?', start: 310000, end: 620000,
+      words: [
+        ['mv_c31abccbf3a5c1', 'Tāmen de ____ yě měitiān hěn kāixīn.', '他们的____也每天很开心。', 'Their ____ are cheerful every day. (servers)'],
+        ['mv_b025af812c08b6', 'Tā juéde tā de gē yào ____.', '她觉得她的哥要____。', 'She thought the man was going to ____. (pay)'],
+        ['mv_fbb4e755bb2386', 'Ràng wǒmen juéde zhè shì ____ de.', '让我们觉得这是____的。', 'Make us feel that it’s ____. (fair)'],
+      ],
+      checks: [
+        ['What kind of restaurant is the first example about?', 'Hot pot', 'A bakery', 'A coffee shop'],
+        ['Why might a server focus on the man?', 'She assumes he’ll pay', 'He works there', 'He booked a party'],
+        ['Who says she’s the one spending money in her household?', 'The woman telling the restaurant story', 'The server', 'The man at the restaurant'],
+        ['How does she want staff to speak to a couple?', 'Speak to both people', 'Always speak to the person who pays', 'Wait until one of them asks'],
+        ['How does the next speaker describe her experience?', 'A little different from the other two', 'Exactly the same as both others', 'Something she can’t remember'],
+      ],
+    },
+    {
+      title: 'Invisible at the table', start: 620000, end: 932000,
+      words: [
+        ['mv_70824562078a4e', 'Tā gěi wǒ de nánpéngyou ____.', '他给我的男朋友____。', 'He gave my boyfriend the ____. (menu)'],
+        ['mv_70b208202ce59f', 'Wǒ de nǚpéngyou lái ____.', '我的女朋友来____。', 'My girlfriend will ____. (choose)'],
+        ['mv_c31abccbf3a5c1', 'Nà ge ____ méiyǒu kàn wǒ.', '那个____没有看我。', 'That ____ didn’t look at me. (server)'],
+      ],
+      checks: [
+        ['Where was the restaurant in this story?', 'Hong Kong', 'Beijing', 'Shenzhen'],
+        ['What kind of restaurant did they go to?', 'A Michelin restaurant', 'A street food stall', 'A school cafeteria'],
+        ['Who did the server keep asking questions?', 'Her boyfriend', 'Both of them', 'Her'],
+        ['What bothered her about the server’s eye contact?', 'He never looked at her', 'He stared at her the whole time', 'He looked at both of them equally'],
+        ['What did a friend suggest the boyfriend say?', 'My girlfriend will choose', 'Please bring the bill', 'We’ll come back tomorrow'],
+      ],
+    },
+    {
+      title: 'What would you do next?', start: 932000, end: 1243000,
+      words: [
+        ['mv_8a55e358bb6632', 'Wǒ bǎ càidān ná guòlái ____.', '我把菜单拿过来____。', 'I take the menu so I can ____. (order food)'],
+        ['mv_b631a889f98c1b', 'Xià cì yě yào ____ dào bié de kèrén.', '下次也要____到别的客人。', 'Next time, pay attention to the other guests too. (take care of)'],
+        ['mv_fbb4e755bb2386', 'Nǐ yīnggāi duì wǒmen shì ____ de.', '你应该对我们是____的。', 'You should treat us ____. (fairly)'],
+      ],
+      checks: [
+        ['Where were the servers in the next example?', 'Bali', 'Hong Kong', 'Morocco'],
+        ['What does one woman suggest doing with the menu?', 'Take it and order for herself', 'Put it down and leave', 'Hand it back without ordering'],
+        ['Should a server treat the person paying better?', 'No, both guests should get service', 'Yes, if it’s a nice restaurant', 'Yes, if they pay in cash'],
+        ['Why might one speaker choose not to explain the problem?', 'She doesn’t see herself as the server’s teacher', 'She wants the server to guess her order', 'She thinks nobody can hear her'],
+        ['What can make her less upset?', 'The server includes her by asking her too', 'The server offers free food', 'Her boyfriend orders quickly'],
+      ],
+    },
+    {
+      title: 'Culture and speaking up', start: 1243000, end: 1546266,
+      words: [
+        ['mv_01cd829c5b7e45', 'Wǒ bú huì tài ____ zhè jiàn shìqing.', '我不会太____这件事情。', 'I wouldn’t ____ too much about this. (care)'],
+        ['mv_6e82f8a4208339', 'Wǒmen yīnggāi zūnzhòng tāmen de ____.', '我们应该尊重他们的____。', 'We should respect their ____. (culture)'],
+        ['mv_1375012f2db23b', 'Tā lái ____.', '她来____。', 'She’ll ____. (decide)'],
+      ],
+      checks: [
+        ['Why is one speaker less inclined to take it personally abroad?', 'She’s in someone else’s country and considers local culture', 'She never eats out abroad', 'She sits at a separate table'],
+        ['What can a partner say if a server only speaks to him?', 'Ask my wife', 'Bring us the bill', 'I’ll do all the talking'],
+        ['How does one boyfriend help her feel included?', 'He lets her decide', 'He asks her to wait outside', 'He orders before the server arrives'],
+        ['Who do they invite to share their own views?', 'The viewers', 'Only restaurant owners', 'Only their partners'],
+        ['Why do they think speaking up can help?', 'Some people may not have thought about the issue', 'It makes dinner cheaper', 'It lets them skip the line'],
+      ],
+    },
+  ],
+  103: [
   {
     title: 'A house in Morocco', start: 0, end: 350900,
     words: [
@@ -62,31 +140,33 @@ const FOCUS_SEGMENTS = [
       ['Why does Fanfan say she wouldn’t go back?', 'It was too loud to sleep', 'It was too far from Beijing', 'The rent was too high'],
     ],
   },
-];
+  ],
+};
 
 const FOCUS_PASS = 4;
 const FOCUS_QUESTION_COUNT = 5;
-const FOCUS_KEY = 'focusVideo:103';
+const focusKey = step => `focusVideo:${step}`;
 
 async function renderFocusVideo(root, title, words, summaryOnly) {
-  const progress = await DB.getMeta(FOCUS_KEY) || {};
+  const segments = FOCUS_LESSONS[title.step];
+  const progress = await DB.getMeta(focusKey(title.step)) || {};
   const passed = segment => (progress[segment.start]?.best ?? 0) >= FOCUS_PASS;
-  const count = FOCUS_SEGMENTS.filter(passed).length;
+  const count = segments.filter(passed).length;
   const section = el('section', { class: 'focus-video deck', 'aria-label': 'Focus video' });
   root.append(section);
   section.append(el('span', { class: 'focus-kicker' }, 'Focus video'),
-    el('h3', {}, summaryOnly ? title.title : 'Your listening practice'),
-    el('div', { class: 'focus-track', 'aria-label': `${count} of ${FOCUS_SEGMENTS.length} segments passed` },
-      ...FOCUS_SEGMENTS.map(segment => el('span', { class: passed(segment) ? 'passed' : '' }))),
-    el('p', { class: 'sub' }, `${count} of ${FOCUS_SEGMENTS.length} segments passed`));
+    el('h3', {}, title.title),
+    el('div', { class: 'focus-track', 'aria-label': `${count} of ${segments.length} segments passed` },
+      ...segments.map(segment => el('span', { class: passed(segment) ? 'passed' : '' }))),
+    el('p', { class: 'sub' }, `${count} of ${segments.length} segments passed`));
   if (summaryOnly) {
-    section.append(el('button', { class: 'btn primary', type: 'button', onclick: () => app.go('movie', { step: FOCUS_STEP }) },
-      count === FOCUS_SEGMENTS.length ? 'Revisit focus video' : 'Open focus video'));
+    section.append(el('button', { class: 'btn primary', type: 'button', onclick: () => app.go('focus', { step: title.step }) },
+      count === segments.length ? 'Revisit focus video' : 'Open focus video'));
     return;
   }
 
-  const next = FOCUS_SEGMENTS.find(segment => !passed(segment));
-  for (const segment of FOCUS_SEGMENTS) {
+  const next = segments.find(segment => !passed(segment));
+  for (const segment of segments) {
     const saved = progress[segment.start] || {};
     const card = el('details', { class: 'focus-segment', open: segment === next ? '' : null });
     section.append(card);
@@ -124,13 +204,13 @@ async function renderFocusVideo(root, title, words, summaryOnly) {
       if (saving) return false;
       saving = true;
       try {
-        Object.assign(progress, await DB.saveFocusSegment(segment.start, update));
+        Object.assign(progress, await DB.saveFocusSegment(title.step, segment.start, update));
         Object.assign(saved, progress[segment.start]);
         window.YukaSync?.scheduleBackup();
         refresh();
         const markers = section.querySelector('.focus-track');
-        markers.setAttribute('aria-label', `${FOCUS_SEGMENTS.filter(passed).length} of ${FOCUS_SEGMENTS.length} segments passed`);
-        [...markers.children].forEach((marker, i) => marker.classList.toggle('passed', passed(FOCUS_SEGMENTS[i])));
+        markers.setAttribute('aria-label', `${segments.filter(passed).length} of ${segments.length} segments passed`);
+        [...markers.children].forEach((marker, i) => marker.classList.toggle('passed', passed(segments[i])));
         markers.nextElementSibling.textContent = markers.getAttribute('aria-label');
         return true;
       } catch {
@@ -181,7 +261,8 @@ async function renderFocusVideo(root, title, words, summaryOnly) {
       quiz.hidden = false;
       reading.hidden = true;
       read.textContent = 'Read transcript';
-      const offset = (saved.attempts || 0) % 2 * FOCUS_QUESTION_COUNT;
+      const setCount = segment.checks.length / FOCUS_QUESTION_COUNT;
+      const offset = (saved.attempts || 0) % setCount * FOCUS_QUESTION_COUNT;
       const questions = segment.checks.slice(offset, offset + FOCUS_QUESTION_COUNT);
       const form = el('form');
       const submit = el('button', { class: 'btn primary', type: 'submit' }, 'Score check');
@@ -213,11 +294,14 @@ async function renderFocusVideo(root, title, words, summaryOnly) {
       form.querySelector('input').focus();
     }
 
-    actions.append(watch, log, read);
+    actions.append(watch);
     if (work.length) actions.append(button(`Study ${work.length} key words`, study, true));
-    actions.append(check);
-    card.append(detail, actions, el('div', { class: 'focus-resume' }, resumeLabel, resume), reading, quiz);
+    actions.append(read, check);
+    const logging = el('details', { class: 'focus-logging' }, el('summary', {}, 'Log watch or save position'),
+      el('div', { class: 'focus-resume' }, log, resumeLabel, resume));
+    card.append(detail, actions, logging, reading, quiz);
     refresh();
   }
-  section.append(el('p', { class: 'hint' }, 'Watch in your preferred browser and log each full replay here.'));
+  section.append(el('button', { class: 'btn ghost focus-library-link', type: 'button',
+    onclick: () => app.go('movie', { step: title.step }) }, 'Full vocabulary and transcript'));
 }

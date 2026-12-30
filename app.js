@@ -109,13 +109,15 @@ const DB = (() => {
     async dailyBackup() {
       const days = {};
       let preference;
-      let focus;
+      const focusVideos = {};
       await tx('meta', 'readonly', t => {
         const meta = t.objectStore('meta');
         const goal = meta.get('dailyGoal');
         const changed = meta.get('dailyGoalUpdated');
-        const focusRequest = meta.get(FOCUS_KEY);
-        focusRequest.onsuccess = () => { focus = focusRequest.result?.v; };
+        for (const step of Object.keys(FOCUS_LESSONS)) {
+          const request = meta.get(focusKey(step));
+          request.onsuccess = () => { if (request.result) focusVideos[step] = request.result.v; };
+        }
         changed.onsuccess = () => {
           if (goal.result) preference = { value: goal.result.v, updatedAt: changed.result?.v || 0 };
         };
@@ -126,7 +128,7 @@ const DB = (() => {
           cursor.continue();
         };
       });
-      return { days, preference, focus };
+      return { days, preference, focusVideos };
     },
     async mergeDailyBackup(backup) {
       if (!backup) return;
@@ -144,13 +146,17 @@ const DB = (() => {
             }
           };
         }
-        if (backup.focus) {
-          const request = meta.get(FOCUS_KEY);
+        const focusVideos = { 103: backup.focus, ...backup.focusVideos };
+        for (const [step, segments] of Object.entries(FOCUS_LESSONS)) {
+          const remoteProgress = focusVideos[step];
+          if (!remoteProgress) continue;
+          const key = focusKey(step);
+          const request = meta.get(key);
           request.onsuccess = () => {
             const merged = { ...request.result?.v };
-            for (const segment of FOCUS_SEGMENTS) {
+            for (const segment of segments) {
               const key = segment.start;
-              const remote = backup.focus[key];
+              const remote = remoteProgress[key];
               if (!remote || !Number.isFinite(remote.updatedAt)) continue;
               const local = merged[key];
               if (!local) {
@@ -167,7 +173,7 @@ const DB = (() => {
                 reads: Math.max(local.reads ?? 0, remote.reads ?? 0),
               };
             }
-            meta.put({ k: FOCUS_KEY, v: merged });
+            meta.put({ k: key, v: merged });
           };
         }
         for (const [date, remote] of Object.entries(backup.days || {})) {
@@ -196,15 +202,15 @@ const DB = (() => {
     },
     async deleteCards(ids) { return tx('cards', 'readwrite', t => { const s = t.objectStore('cards'); ids.forEach(id => s.delete(id)); }); },
     async getMeta(k) { let v; await tx('meta', 'readonly', t => { t.objectStore('meta').get(k).onsuccess = e => (v = e.target.result); }); return v ? v.v : undefined; },
-    async saveFocusSegment(start, update) {
+    async saveFocusSegment(step, start, update) {
       let progress;
       await tx('meta', 'readwrite', t => {
         const meta = t.objectStore('meta');
-        const request = meta.get(FOCUS_KEY);
+        const request = meta.get(focusKey(step));
         request.onsuccess = () => {
           progress = { ...request.result?.v };
           progress[start] = { ...progress[start], ...update, updatedAt: now() };
-          meta.put({ k: FOCUS_KEY, v: progress });
+          meta.put({ k: focusKey(step), v: progress });
         };
       });
       return progress;
@@ -519,7 +525,7 @@ async function render() {
   $('#uploadBtn').hidden = view !== 'home';
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
-  if (view === 'movies' || view === 'movie') return renderMovies(root, params?.step);
+  if (view === 'movies' || view === 'movie' || view === 'focus') return renderMovies(root, params?.step, view === 'focus');
   if (view === 'home') return renderHome(root);
   if (view === 'chapter-import') return renderChapterImport(root);
   if (view === 'deck') return renderDeck(root, params.deckId);
@@ -580,7 +586,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v121 · Focus video';
+const BUILD = 'v122 · Focus navigation';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
