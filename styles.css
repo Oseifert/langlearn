@@ -268,8 +268,11 @@ button.movie-word-content{cursor:pointer}
 .focus-track span{flex:1;height:.45rem;border-radius:999px;background:var(--line)}
 .focus-track .passed{background:var(--good)}
 .focus-segment{border-top:1px solid var(--line);padding:.7rem 0}
-.focus-segment summary{cursor:pointer}
-.focus-segment summary small{display:block;color:var(--muted);margin:.2rem 0}
+.focus-segment h4{margin:.2rem 0 .35rem}
+.focus-segment-list{display:grid;gap:.45rem;list-style:none;padding:0;margin:.75rem 0}
+.focus-segment-link{display:flex;align-items:center;justify-content:space-between;gap:.7rem;text-align:left;text-wrap:pretty}
+.focus-segment-link small{display:block;color:var(--muted);margin-top:.2rem}
+.focus-segment-link .focus-status{flex-shrink:0}
 .focus-status{display:inline-block;color:var(--warn);font-size:.8rem}
 .focus-status.passed{color:var(--good)}
 .focus-actions,.focus-resume{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.65rem 0}
@@ -280,6 +283,4 @@ button.movie-word-content{cursor:pointer}
 .focus-quiz legend{padding:0 .2rem}
 .focus-quiz label{display:flex;align-items:baseline;gap:.55rem;padding:.35rem 0}
 .focus-quiz li{margin:.4rem 0}
-.focus-logging{margin:.6rem 0 .8rem;color:var(--muted);font-size:.85rem}
-.focus-logging summary{padding:.25rem 0}
 .focus-library-link{margin-top:.75rem}

@@ -525,7 +525,7 @@ async function render() {
   $('#uploadBtn').hidden = view !== 'home';
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
-  if (view === 'movies' || view === 'movie' || view === 'focus') return renderMovies(root, params?.step, view === 'focus');
+  if (view === 'movies' || view === 'movie' || view === 'focus') return renderMovies(root, params?.step, view === 'focus', params?.segmentStart);
   if (view === 'home') return renderHome(root);
   if (view === 'chapter-import') return renderChapterImport(root);
   if (view === 'deck') return renderDeck(root, params.deckId);
@@ -586,7 +586,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v122 · Focus navigation';
+const BUILD = 'v123 · Segment screens';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date

@@ -147,7 +147,7 @@ const FOCUS_PASS = 4;
 const FOCUS_QUESTION_COUNT = 5;
 const focusKey = step => `focusVideo:${step}`;
 
-async function renderFocusVideo(root, title, words, summaryOnly) {
+async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
   const segments = FOCUS_LESSONS[title.step];
   const progress = await DB.getMeta(focusKey(title.step)) || {};
   const passed = segment => (progress[segment.start]?.best ?? 0) >= FOCUS_PASS;
@@ -165,15 +165,33 @@ async function renderFocusVideo(root, title, words, summaryOnly) {
     return;
   }
 
-  const next = segments.find(segment => !passed(segment));
-  for (const segment of segments) {
+  const active = segments.find(segment => segment.start === segmentStart);
+  if (!active) {
+    const list = el('ul', { class: 'focus-segment-list' });
+    for (const segment of segments) {
+      const best = progress[segment.start]?.best;
+      const status = passed(segment) ? '✓ Passed' : best == null ? '4/5 to pass' : `${best}/5 best`;
+      list.append(el('li', {}, el('button', {
+        class: 'btn focus-segment-link', type: 'button',
+        onclick: () => app.go('focus', { step: title.step, segmentStart: segment.start }),
+      }, el('span', {}, el('strong', {}, segment.title),
+        el('small', {}, `${captionTime(segment.start)}–${captionTime(segment.end)}`)),
+      el('span', { class: `focus-status${passed(segment) ? ' passed' : ''}` }, status))));
+    }
+    section.append(list, el('button', { class: 'btn ghost focus-library-link', type: 'button',
+      onclick: () => app.go('movie', { step: title.step }) }, 'Full vocabulary and transcript'));
+    return;
+  }
+
+  renderSegment(active);
+
+  function renderSegment(segment) {
     const saved = progress[segment.start] || {};
-    const card = el('details', { class: 'focus-segment', open: segment === next ? '' : null });
+    const card = el('section', { class: 'focus-segment' });
     section.append(card);
     const status = el('span', { class: 'focus-status', 'aria-live': 'polite' });
-    card.append(el('summary', {},
-      el('span', {}, el('strong', {}, segment.title),
-        el('small', {}, `${captionTime(segment.start)}–${captionTime(segment.end)}`)), status));
+    card.append(el('h4', {}, segment.title),
+      el('p', { class: 'sub' }, `${captionTime(segment.start)}–${captionTime(segment.end)} · `, status));
     const actions = el('div', { class: 'focus-actions' });
     const reading = el('section', { hidden: '' });
     const quiz = el('section', { hidden: '', class: 'focus-quiz' });
@@ -294,14 +312,11 @@ async function renderFocusVideo(root, title, words, summaryOnly) {
       form.querySelector('input').focus();
     }
 
-    actions.append(watch);
     if (work.length) actions.append(button(`Study ${work.length} key words`, study, true));
     actions.append(read, check);
-    const logging = el('details', { class: 'focus-logging' }, el('summary', {}, 'Log watch or save position'),
-      el('div', { class: 'focus-resume' }, log, resumeLabel, resume));
-    card.append(detail, actions, logging, reading, quiz);
+    const watchControls = el('div', { class: 'focus-actions' }, watch, log);
+    const position = el('div', { class: 'focus-resume' }, resumeLabel, resume);
+    card.append(detail, watchControls, position, actions, reading, quiz);
     refresh();
   }
-  section.append(el('button', { class: 'btn ghost focus-library-link', type: 'button',
-    onclick: () => app.go('movie', { step: title.step }) }, 'Full vocabulary and transcript'));
 }
