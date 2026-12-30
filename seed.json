@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T23:30:32.082Z",
+  "generatedAt": "2026-12-30T22:57:21.698Z",
   "decks": [
     {
       "id": "hw_20261229_everyday",
@@ -181,6 +181,165 @@
           "promptZh": "门关着，你先____吧。",
           "promptStyle": "cloze",
           "promptEn": "The door is closed. Please ____ first. (to knock on the door)"
+        },
+        {
+          "id": "c_697f8a4adf93",
+          "front": "dǎqiú",
+          "pinyin": "dǎqiú",
+          "meaning": "to play a ball sport",
+          "hanzi": "打球",
+          "tones": [
+            3,
+            2
+          ],
+          "syllables": [
+            "dǎ",
+            "qiú"
+          ],
+          "promptPinyin": "Nǐ míngtiān xiǎng qù ____ ma?",
+          "promptZh": "你明天想去____吗？",
+          "promptStyle": "cloze",
+          "promptEn": "Do you want to go ____ tomorrow? (play a ball sport)"
+        },
+        {
+          "id": "c_1e5dbd1e399f",
+          "front": "fù fángzū",
+          "pinyin": "fù fángzū",
+          "meaning": "to pay rent",
+          "hanzi": "付房租",
+          "tones": [
+            4,
+            2,
+            1
+          ],
+          "syllables": [
+            "fù",
+            "fáng",
+            "zū"
+          ],
+          "promptPinyin": "Wǒ měi ge yuè yào ____.",
+          "promptZh": "我每个月要____。",
+          "promptStyle": "cloze",
+          "promptEn": "I have to ____ every month. (pay rent)"
+        },
+        {
+          "id": "c_54656c6a23c0",
+          "front": "Nuówēi",
+          "pinyin": "Nuówēi",
+          "meaning": "Norway",
+          "hanzi": "挪威",
+          "tones": [
+            2,
+            1
+          ],
+          "syllables": [
+            "Nuó",
+            "wēi"
+          ],
+          "promptPinyin": "Wǒ míngnián xiǎng qù ____ lǚxíng.",
+          "promptZh": "我明年想去____旅行。",
+          "promptStyle": "cloze",
+          "promptEn": "I want to travel to ____ next year. (Norway)"
+        },
+        {
+          "id": "c_f6844db40c47",
+          "front": "qìngzhù shēngrì",
+          "pinyin": "qìngzhù shēngrì",
+          "meaning": "to celebrate a birthday",
+          "hanzi": "庆祝生日",
+          "tones": [
+            4,
+            4,
+            1,
+            4
+          ],
+          "syllables": [
+            "qìng",
+            "zhù",
+            "shēng",
+            "rì"
+          ],
+          "promptPinyin": "Jīntiān wǎnshang wǒmen yìqǐ ____.",
+          "promptZh": "今天晚上我们一起____。",
+          "promptStyle": "cloze",
+          "promptEn": "Tonight we’re getting together to ____. (celebrate a birthday)",
+          "notes": "Qìngzhù means “to celebrate” and shēngrì means “birthday.”"
+        },
+        {
+          "id": "c_e8c8422df1cd",
+          "front": "dōngtiān",
+          "pinyin": "dōngtiān",
+          "meaning": "winter",
+          "hanzi": "冬天",
+          "tones": [
+            1,
+            1
+          ],
+          "syllables": [
+            "dōng",
+            "tiān"
+          ],
+          "promptPinyin": "Běijīng de ____ hěn lěng.",
+          "promptZh": "北京的____很冷。",
+          "promptStyle": "cloze",
+          "promptEn": "It’s very cold in Beijing in ____. (winter)"
+        },
+        {
+          "id": "c_d69fef00b632",
+          "front": "xiàtiān",
+          "pinyin": "xiàtiān",
+          "meaning": "summer",
+          "hanzi": "夏天",
+          "tones": [
+            4,
+            1
+          ],
+          "syllables": [
+            "xià",
+            "tiān"
+          ],
+          "promptPinyin": "____ tài rè le, wǒ měitiān dōu kāi kōngtiáo.",
+          "promptZh": "____太热了，我每天都开空调。",
+          "promptStyle": "cloze",
+          "promptEn": "It’s so hot in ____ that I turn on the air conditioner every day. (summer)"
+        },
+        {
+          "id": "c_5398e17619ad",
+          "front": "chūntiān",
+          "pinyin": "chūntiān",
+          "meaning": "spring",
+          "hanzi": "春天",
+          "tones": [
+            1,
+            1
+          ],
+          "syllables": [
+            "chūn",
+            "tiān"
+          ],
+          "promptPinyin": "____ lái le, huā dōu kāi le.",
+          "promptZh": "____来了，花都开了。",
+          "promptStyle": "cloze",
+          "promptEn": "____ is here, and the flowers are blooming. (spring)"
+        },
+        {
+          "id": "c_a50f77ccc1c6",
+          "front": "qiūtiān",
+          "pinyin": "qiūtiān",
+          "meaning": "fall / autumn",
+          "hanzi": "秋天",
+          "tones": [
+            1,
+            1
+          ],
+          "syllables": [
+            "qiū",
+            "tiān"
+          ],
+          "promptPinyin": "____ bù tài rè, wǒ xǐhuan chūqù zǒuzou.",
+          "promptZh": "____不太热，我喜欢出去走走。",
+          "promptStyle": "cloze",
+          "promptEn": "It’s cool enough in ____ that I like to go out for walks. (fall / autumn)"
         }
       ]
     },
