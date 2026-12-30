@@ -275,12 +275,30 @@ button.movie-word-content{cursor:pointer}
 .focus-segment-link .focus-status{flex-shrink:0}
 .focus-status{display:inline-block;color:var(--warn);font-size:.8rem}
 .focus-status.passed{color:var(--good)}
-.focus-actions,.focus-resume{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.65rem 0}
-.focus-actions .btn,.focus-resume .btn{width:auto;padding:.6rem .8rem}
-.focus-actions .movie-link{margin:0}
+.focus-segment-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;margin:0 0 1rem}
+.focus-segment-nav .btn{padding:.55rem .5rem;min-height:44px}
+.focus-watch-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;margin:.8rem 0 .5rem}
+.focus-watch-controls .btn,.focus-resume .btn{width:auto;padding:.6rem .7rem;min-height:44px}
+.focus-watch-controls .focus-watch{display:grid;place-items:center;margin:0;text-decoration:none}
+.focus-resume{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1rem}
+.focus-resume label{font-size:.85rem;color:var(--muted)}
+.focus-segment .focus-practice-heading{margin:1rem 0 .5rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.focus-practice-actions{display:grid;gap:.4rem}
+.focus-practice-actions .btn{text-align:left;min-height:44px;padding:.65rem .75rem}
 .focus-resume input{width:5rem;padding:.5rem;border-radius:.5rem;border:1px solid var(--line);background:var(--panel);color:var(--text)}
 .focus-quiz fieldset{min-width:0;margin:.7rem 0;padding:.75rem;border:1px solid var(--line);border-radius:.65rem}
 .focus-quiz legend{padding:0 .2rem}
 .focus-quiz label{display:flex;align-items:baseline;gap:.55rem;padding:.35rem 0}
 .focus-quiz li{margin:.4rem 0}
 .focus-library-link{margin-top:.75rem}
+
+.focus-result{margin:1rem 0 .75rem;padding:1.25rem;border-radius:1rem;text-align:center;background:var(--panel2);border:1px solid var(--line);scroll-margin-top:5rem}
+.focus-result.passed{border-color:var(--good)}
+.focus-result.passed .focus-score{color:var(--good)}
+.focus-score{font-size:3rem;font-weight:750;line-height:1.1;margin:.4rem 0;font-variant-numeric:tabular-nums}
+.focus-score span{font-size:.55em;color:var(--muted)}
+.focus-result p{margin:.35rem 0 0;color:var(--muted)}
+.focus-result-actions{display:flex;gap:.5rem;margin-bottom:1rem}
+.focus-answer-list{padding-left:1.4rem}
+.focus-answer-list span{display:block;color:var(--muted)}
+.focus-answer-list .correct span{color:var(--good)}

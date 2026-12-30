@@ -169,8 +169,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
   if (!active) {
     const list = el('ul', { class: 'focus-segment-list' });
     for (const segment of segments) {
-      const best = progress[segment.start]?.best;
-      const status = passed(segment) ? '✓ Passed' : best == null ? '4/5 to pass' : `${best}/5 best`;
+      const status = passed(segment) ? '✓ Passed' : 'Not passed yet';
       list.append(el('li', {}, el('button', {
         class: 'btn focus-segment-link', type: 'button',
         onclick: () => app.go('focus', { step: title.step, segmentStart: segment.start }),
@@ -192,12 +191,13 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     const status = el('span', { class: 'focus-status', 'aria-live': 'polite' });
     card.append(el('h4', {}, segment.title),
       el('p', { class: 'sub' }, `${captionTime(segment.start)}–${captionTime(segment.end)} · `, status));
-    const actions = el('div', { class: 'focus-actions' });
+    const actions = el('div', { class: 'focus-practice-actions' });
     const reading = el('section', { hidden: '' });
     const quiz = el('section', { hidden: '', class: 'focus-quiz' });
     const resumeTime = el('input', { type: 'text', inputmode: 'text', placeholder: 'm:ss', 'aria-label': 'Where you stopped in the video' });
     const resumeLabel = el('label', {}, 'Stopped at ', resumeTime);
     const watch = movieLink(title.video, 'Watch on YouTube');
+    watch.classList.add('btn', 'primary', 'focus-watch');
     const detail = el('p', { class: 'sub', 'aria-live': 'polite' });
     const work = segment.words.flatMap(([id, promptPinyin, promptZh, promptEn]) => {
       const word = words.find(entry => entry.id === id);
@@ -207,7 +207,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
 
     function refresh() {
       const complete = (saved.best ?? 0) >= FOCUS_PASS;
-      status.textContent = complete ? '✓ Passed' : saved.attempts ? `${saved.best}/5 best` : '4/5 to pass';
+      status.textContent = complete ? '✓ Passed' : 'Not passed yet';
       status.classList.toggle('passed', complete);
       detail.textContent = `${saved.watches || 0} watched · ${saved.reads || 0} read`
         + (saved.attempts ? ` · First ${saved.first}/5 · Latest ${saved.latest}/5 · Best ${saved.best}/5` : '');
@@ -256,14 +256,28 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
     });
     if (saved.resume != null) resumeTime.value = captionTime(saved.resume);
 
-    function study() {
+    async function study() {
+      const cards = await DB.cardsFor(MOVIE_DECK_ID);
+      const byId = new Map(cards.map(card => [card.id, card]));
+      const entries = work.map(({ word, ...prompt }) => {
+        const c = { ...(byId.get(word.id) ?? word.card), ...prompt };
+        ensureStates(c);
+        return { c, unfamiliar: !word.known && !isMastered(c.zhEnState) && !isMastered(c.enZhState) };
+      });
+      const recognition = entries.filter(({ unfamiliar }) => unfamiliar).map(({ c }) => ({
+        c, mode: 'zh2en', firstLook: c.zhEnState.reps === 0 && c.enZhState.reps === 0,
+      }));
+      const recall = entries.map(({ c }) => ({ c, mode: 'en2zh' }));
+      const tones = entries.filter(({ c }) => cardHasTones(c) && !isMastered(c.toneState))
+        .map(({ c }) => ({ c, mode: 'tone' }));
       return app.go('mixed', { staged: true, sessionTitle: 'Focus vocabulary',
-        queue: work.map(({ word, ...prompt }) => ({ c: { ...word.card, ...prompt }, mode: 'en2zh' })) });
+        queue: [...recognition, ...recall, ...tones] });
     }
 
     const read = button('Read transcript', async () => {
       reading.hidden = !reading.hidden;
       read.textContent = reading.hidden ? 'Read transcript' : 'Hide transcript';
+      if (!reading.hidden) quiz.hidden = true;
       if (!reading.hidden && !reading.childNodes.length) {
         const passage = el('div');
         reading.append(passage, button('Log reading', async () => {
@@ -300,21 +314,48 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart) {
           submit.disabled = false;
           return;
         }
-        quiz.replaceChildren(el('h4', { tabindex: '-1' }, score >= FOCUS_PASS ? `${score}/5 · Segment passed` : `${score}/5 · Try another listen`),
-          el('ul', {}, ...questions.map(([question, correct], index) =>
-            el('li', {}, `${answers.get(`q${index}`) === correct ? '✓' : '○'} ${question} ${correct}.`))),
-          button('Try another check', startCheck));
-        quiz.querySelector('h4').focus();
+        const didPass = score >= FOCUS_PASS;
+        const resultHeading = el('h4', { tabindex: '-1' }, didPass ? 'Segment passed' : 'Listening check complete');
+        const result = el('div', { class: `focus-result${didPass ? ' passed' : ''}` }, resultHeading,
+          el('div', { class: 'focus-score' }, String(score), el('span', {}, ' / 5')),
+          el('p', {}, `${score} of 5 correct`));
+        const answersList = el('ol', { class: 'focus-answer-list' }, ...questions.map(([question, correct], index) => {
+          const answer = answers.get(`q${index}`);
+          return el('li', { class: answer === correct ? 'correct' : 'incorrect' },
+            el('strong', {}, question),
+            el('span', {}, answer === correct ? `✓ ${correct}` : `Your answer: ${answer}`),
+            answer === correct ? null : el('span', {}, `Correct answer: ${correct}`));
+        }));
+        const nextSegment = segments[segments.indexOf(segment) + 1];
+        const nextAction = didPass && nextSegment
+          ? button('Next segment', () => openSegment(nextSegment), true) : null;
+        quiz.replaceChildren(result,
+          el('div', { class: 'focus-result-actions' }, nextAction, button('Try another check', startCheck)),
+          el('h4', {}, 'Answer review'), answersList);
+        resultHeading.focus();
+        result.scrollIntoView({ block: 'start' });
       });
       quiz.replaceChildren(el('p', { class: 'hint' }, 'Listen without the transcript, then answer in English.'), form);
       form.querySelector('input').focus();
     }
 
-    if (work.length) actions.append(button(`Study ${work.length} key words`, study, true));
+    if (work.length) actions.append(button(`Study ${work.length} key words`, study));
     actions.append(read, check);
-    const watchControls = el('div', { class: 'focus-actions' }, watch, log);
+    const watchControls = el('div', { class: 'focus-watch-controls' }, watch, log);
     const position = el('div', { class: 'focus-resume' }, resumeLabel, resume);
-    card.append(detail, watchControls, position, actions, reading, quiz);
+    const index = segments.indexOf(segment);
+    const previous = segments[index - 1];
+    const next = segments[index + 1];
+    function openSegment(destination) {
+      return app.replace('focus', { step: title.step, segmentStart: destination.start });
+    }
+    const navigation = el('nav', { class: 'focus-segment-nav', 'aria-label': 'Segments' },
+      previous ? button('Previous', () => openSegment(previous)) : el('span'),
+      el('span', { class: 'sub' }, `${index + 1} of ${segments.length}`),
+      next ? button('Next', () => openSegment(next)) : el('span'));
+    card.prepend(navigation);
+    card.append(detail, watchControls, position, el('h4', { class: 'focus-practice-heading' }, 'Practice'),
+      actions, reading, quiz);
     refresh();
   }
 }

@@ -586,7 +586,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v124 · Brave timestamp links';
+const BUILD = 'v125 · Focus practice';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -1390,7 +1390,7 @@ async function renderMixedReview(root, params) {
     items = pool.slice(0, 30);
   }
   const gradedQueue = params.queue || shuffle(items);
-  const previews = params.staged ? gradedQueue.filter(item => item.mode === 'zh2en' && !isMet(item.c))
+  const previews = params.staged ? gradedQueue.filter(item => item.mode === 'zh2en' && (item.firstLook ?? !isMet(item.c)))
     .map(item => ({ ...item, mode: 'preview' })) : [];
   const queue = [...previews, ...gradedQueue];
   if (!queue.length) { root.append(doneScreen('Nothing to review 🎉', {})); return; }
