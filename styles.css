@@ -108,8 +108,8 @@ body{
 .card .pos-tag{font-size:.8rem;font-weight:700;letter-spacing:.03em;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.14rem .6rem}
 .card .reveal-en-btn{background:transparent;border:1px dashed var(--muted);color:var(--muted);font-size:.78rem;border-radius:999px;padding:.3rem .8rem;cursor:pointer}
 .card .reveal-en-btn:active{transform:scale(.95)}
-.card .reveal-en{font-size:1.1rem;color:var(--accent);font-weight:600}
-.card .reveal-en[hidden]{display:none}
+.reveal-en{font-size:1.1rem;color:var(--accent);font-weight:600}
+.reveal-en[hidden]{display:none}
 
 /* Tone chips */
 .tones{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
@@ -420,3 +420,19 @@ body.study-home{display:flex;flex-direction:column;padding-bottom:0;overscroll-b
 /* Keep the header in normal flow where iPad WebKit can rasterize sticky text at rest. */
 .study-home #topbar{position:relative}
 @media(min-width:700px) and (pointer:coarse){#topbar{position:relative}}
+
+.deck-catalog .library-row,.library-row.archived{position:relative;padding-right:1.7rem}
+.deck-catalog .library-row::after,.library-row.archived::after{content:'›' / '';position:absolute;right:.25rem;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--accent)}
+.deck-catalog .library-row:hover,.deck-catalog .library-row:active{background:var(--panel2)}
+#view[data-view=deck] .actions .mode-action{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.4rem;padding:.7rem .85rem;background:var(--panel);border:1px solid var(--line);border-radius:.5rem;color:var(--accent)}
+.mode-action span{font-size:1.35rem;line-height:1}
+.deck-word-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem;width:100%;min-height:48px;text-align:left;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer}
+.deck-word-row .sub{text-align:right}
+.deck-dialog{width:min(25rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:1rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:.75rem}
+.deck-dialog::backdrop{background:#151b1990}
+.deck-dialog h2{margin:0 0 .75rem}
+.deck-dialog .btn{margin:.4rem 0 0;width:100%}
+.stage>.reveal-en-btn{width:min(100%,25rem);min-height:44px;border:1px solid var(--line);border-radius:.5rem;color:var(--accent);background:var(--panel2);font-size:.95rem;padding:.6rem .8rem}
+.study-vocabulary{margin:.55rem 0 0;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+
+.stage>.reveal-en{text-align:center}

@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=130', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=131', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=130', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=131', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -71,7 +71,8 @@ function movieVocabulary(cards, path) {
     const mastered = matches.some(card => isMastered(card.zhEnState || card.meaningState)
       || isMastered(card.enZhState || card.meaningState));
     const card = matches.find(card => card.deckId === MOVIE_DECK_ID && card.id === word.id);
-    return { ...word, mastered, known: card?.movieKnowledge?.known ?? mastered, card };
+    const retired = matches.some(match => match.retirement?.retired);
+    return { ...word, mastered, retired, known: retired || (card?.movieKnowledge?.known ?? mastered), card };
   };
 }
 
@@ -345,11 +346,11 @@ function renderMovieDetail(root, title, resolveWord, openFocus) {
     const content = !word.known && word.card
       ? el('button', { class: 'movie-word-content', type: 'button', onclick: () => startStudy([word]) }, detail, status)
       : el('div', { class: 'movie-word-content' }, detail, status);
-    const action = word.card && el('button', { class: 'movie-mark', type: 'button', 'data-word': word.id,
+    const action = word.card && !word.retired && el('button', { class: 'movie-mark', type: 'button', 'data-word': word.id,
       'aria-label': `Mark ${word.pinyin} as ${word.known ? 'unfamiliar' : 'known'}`,
       onclick: () => mark(word, !word.known) }, word.known ? 'Mark unfamiliar' : 'Mark known');
     const row = el('li', { class: 'movie-word' }, content, action || null);
-    if (word.card) {
+    if (word.card && !word.retired) {
       let start;
       row.addEventListener('pointerdown', event => {
         if (event.pointerType !== 'mouse' && !event.target.closest('.movie-mark')) {
@@ -445,7 +446,7 @@ async function renderMovieReading(root, title, words, startStudy, segment) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=130`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=131`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }

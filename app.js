@@ -234,7 +234,7 @@ async function isArchivedDeck(id) { return (await getArchived()).has(id); }
 async function activeCards() {
   const arch = await getArchived();
   const all = await DB.allCards();
-  return all.filter(c => c.deckId !== MOVIE_DECK_ID && !arch.has(c.deckId));
+  return all.filter(c => c.deckId !== MOVIE_DECK_ID && !arch.has(c.deckId) && !c.retirement?.retired);
 }
 
 // ---------- SM-2 scheduler (per mastery dimension) ----------
@@ -373,6 +373,7 @@ async function importDeck(deckRaw, notify = true) {
       // so met-but-not-yet-graded cards reverted to "new" and had to be
       // rediscovered in a Learn batch. This was the recurring reset.
       if (prev.introduced) rec.introduced = prev.introduced;
+      if (prev.retirement) rec.retirement = prev.retirement;
       if (prev.updatedAt) rec.updatedAt = prev.updatedAt;
     }
     return rec;
@@ -524,7 +525,10 @@ async function renderDestination(scroll = 0) {
   window.scrollTo({ top: scroll, left: 0, behavior: 'instant' });
 }
 
+let renderGeneration = 0;
+
 async function render() {
+  renderGeneration++;
   const { view, params } = app.cur();
   const root = $('#view');
   root.querySelector('.reading-definition:popover-open')?.hidePopover();
@@ -535,6 +539,7 @@ async function render() {
   document.body.classList.toggle('has-tabs', isRoot);
   document.body.classList.toggle('study-home', view === 'home');
   $('#settingsBtn').hidden = !isRoot;
+  $('#addDeckBtn').hidden = view !== 'decks';
   $('#backBtn').hidden = app.stack.length <= 1;
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
@@ -600,7 +605,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v130 · Class vocabulary';
+const BUILD = 'v131 · Deck controls';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -622,7 +627,7 @@ function sortKey(d) {
 }
 
 async function renderHome(root, catalogOnly) {
-  const frame = app.cur();
+  const generation = renderGeneration;
   $('#title').textContent = catalogOnly ? 'Your decks' : 'Study';
   const decks = (await DB.getAllDecks()).filter(deck => deck.id !== MOVIE_DECK_ID);
   // Most recently uploaded deck first. Weekly decks (id wk_YYYY_NN) fall back to
@@ -631,13 +636,17 @@ async function renderHome(root, catalogOnly) {
   decks.sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
   const arch = await getArchived();
   const [all, daily] = await Promise.all([DB.allCards(), dailySummary()]);
-  if (app.cur() !== frame) return;
+  if (generation !== renderGeneration) return;
   const activeAll = all.filter(c => c.deckId !== MOVIE_DECK_ID && !arch.has(c.deckId));
   const byDeck = new Map();
   for (const c of all) { if (!byDeck.has(c.deckId)) byDeck.set(c.deckId, []); byDeck.get(c.deckId).push(c); }
 
   if (!catalogOnly) {
-    renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)));
+    const vocabulary = all.filter(card => card.deckId !== MOVIE_DECK_ID);
+    const known = new Set(vocabulary.filter(card => card.retirement?.retired
+      || isMastered(card.zhEnState || card.meaningState) || isMastered(card.enZhState || card.meaningState))
+      .map(card => card.hanzi?.trim() || YC.stripToneMarks(card.pinyin || card.front).toLowerCase().replace(/\s+/g, '')));
+    renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), known.size);
     return;
   }
   if (!decks.length) {
@@ -648,7 +657,7 @@ async function renderHome(root, catalogOnly) {
 
   // Review everything card — EXCLUDES archived decks.
   const totals = deckStats(activeAll);
-  const metAll = activeAll.filter(isMet);
+  const metAll = activeAll.filter(c => isMet(c) && !c.retirement?.retired);
   const totalsMet = deckStats(metAll);
   const metWords = metAll.length;
   const reviewStats = el('div', { class: 'stats' },
@@ -672,9 +681,9 @@ async function renderHome(root, catalogOnly) {
   const renderDeckCard = (d) => {
     const cards = byDeck.get(d.id) || [];
     const s = deckStats(cards);
-    const metCards = cards.filter(isMet);
+    const metCards = cards.filter(c => isMet(c) && !c.retirement?.retired);
     const sMet = deckStats(metCards);
-    const ms = metStats(cards);
+    const ms = metStats(cards.filter(c => !c.retirement?.retired));
     const pct = s.total ? Math.round(100 * s.mastered / s.total) : 0;
     const pills = el('div', { class: 'stats' },
       el('span', { class: 'pill' }, `${s.cards} words`),
@@ -710,17 +719,17 @@ async function renderDeck(root, deckId) {
   const cards = await DB.cardsFor(deckId);
   $('#title').textContent = deck ? deck.title : 'Deck';
   const s = deckStats(cards);
-  const toneCards = cards.filter(cardHasTones);
+  const toneCards = cards.filter(c => !c.retirement?.retired && cardHasTones(c));
   // Cards you've actually met (introduced via Learn) — only these are quizzed.
-  const metCards = cards.filter(isMet);
-  const ms = metStats(cards);
+  const metCards = cards.filter(c => isMet(c) && !c.retirement?.retired);
+  const ms = metStats(cards.filter(c => !c.retirement?.retired));
 
   if (deck.summary) root.append(el('div', { class: 'hint' }, deck.summary));
   const deckStatsRow = el('div', { class: 'stats', style: 'margin:.4rem 0 0' },
     el('span', { class: 'pill' }, `${s.cards} words`));
   // "met" pill only while there are still unseen words — once fully met it's noise.
   if (ms.unseen > 0) deckStatsRow.append(el('span', { class: 'pill' }, `${ms.met} / ${ms.total} met`));
-  deckStatsRow.append(el('span', { class: 'pill due' }, `${s.due} / ${s.total} due`));
+  deckStatsRow.append(el('span', { class: 'pill due' }, `${deckStats(metCards).due} due`));
   deckStatsRow.append(el('span', { class: 'pill mastered' }, `${s.wordsMastered} mastered`));
   root.append(deckStatsRow);
   // Granular progress bar: fills per-mode (out of words×modes), so it climbs
@@ -751,10 +760,10 @@ async function renderDeck(root, deckId) {
   };
   // A mode with something due gets a highlighted border (call to action);
   // modes with nothing due stay as plain secondary buttons. No always-primary.
-  const modeClass = (mode) => modeDue(metCards, mode) > 0 ? 'btn due-cta' : 'btn';
-  actions.append(el('button', { class: modeClass('zh2en'), onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'zh2en' }) }, label('Pinyin → English', 'zh2en', mZhEn)));
-  actions.append(el('button', { class: modeClass('en2zh'), onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'en2zh' }) }, label('English → pinyin', 'en2zh', mEnZh)));
-  const toneBtn = el('button', { class: toneCards.length ? modeClass('tone') : 'btn', onclick: () => app.go('tones', { deckId }) }, mTone.applicable ? label('Tone drills', 'tone', mTone) : 'Tone drills · unavailable');
+  const modeClass = 'btn mode-action';
+  actions.append(el('button', { class: modeClass, onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'zh2en' }) }, label('Pinyin → English', 'zh2en', mZhEn)));
+  actions.append(el('button', { class: modeClass, onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'en2zh' }) }, label('English → pinyin', 'en2zh', mEnZh)));
+  const toneBtn = el('button', { class: toneCards.length ? modeClass : 'btn', onclick: () => app.go('tones', { deckId }) }, mTone.applicable ? label('Tone drills', 'tone', mTone) : 'Tone drills · unavailable');
   if (!toneCards.length) toneBtn.disabled = true;
   actions.append(toneBtn);
   // Review everything due in this deck across all modes (中→EN, EN→中, tone),
@@ -765,7 +774,10 @@ async function renderDeck(root, deckId) {
   }, 0);
   actions.prepend(el('button', { class: 'btn primary', onclick: () => app.go('mixed', { deckId }) },
     dueAll ? `Review deck · ${dueAll} due` : 'Review deck'));
+  for (const mode of Array.from(actions.children).slice(1)) mode.append(el('span', { 'aria-hidden': 'true' }, '›'));
   root.append(actions);
+  const options = el('dialog', { class: 'deck-dialog', 'aria-labelledby': 'deck-options-title' });
+  options.append(el('h2', { id: 'deck-options-title' }, 'Deck options'));
   // Archive / unarchive: archived decks keep all progress but drop out of
   // "Review Everything" and collapse to the bottom of home. Toggle here.
   {
@@ -776,16 +788,46 @@ async function renderDeck(root, deckId) {
         if (set.has(deckId)) set.delete(deckId); else set.add(deckId);
         await setArchived(set);
         toast(set.has(deckId) ? `Archived “${deck.title}”` : `Unarchived “${deck.title}”`);
+        options.close();
         app.back();
       } },
       archived ? 'Unarchive deck' : 'Archive deck');
-    root.append(archBtn);
+    options.append(archBtn);
   }
   // Small, low-emphasis entry point for the peek-first Learn pass — mainly
   // useful the first time you meet a new deck.
   // Low-emphasis link to re-peek any words you've already met (no grading).
-  const learnLink = el('a', { class: 'learn-link', href: '#', onclick: (e) => { e.preventDefault(); app.go('learn', { deckId }); } }, ms.unseen > 0 ? 'Preview new words' : 'Preview words');
-  root.append(el('div', { style: 'text-align:center;margin:.1rem 0 .3rem' }, learnLink));
+  options.append(el('button', { class: 'btn ghost', type: 'button',
+    onclick: () => { options.close(); app.go('learn', { deckId }); } }, 'Preview words'),
+    el('button', { class: 'btn ghost', type: 'button', onclick: () => options.close() }, 'Done'));
+  root.append(options, el('button', { class: 'btn ghost deck-management', type: 'button',
+    onclick: () => options.showModal() }, 'Deck options'));
+
+  const wordOptions = el('dialog', { class: 'deck-dialog', 'aria-labelledby': 'word-options-title' });
+  root.append(wordOptions);
+  function showWordOptions(c) {
+    const retired = !!c.retirement?.retired;
+    const toggle = el('button', { class: 'btn primary', type: 'button', onclick: async () => {
+      toggle.disabled = true;
+      const retirement = { retired: !retired, updatedAt: Math.max(now(), (c.retirement?.updatedAt || 0) + 1) };
+      try {
+        await DB.putCard({ ...c, retirement });
+        window.YukaSync?.scheduleBackup();
+        wordOptions.close();
+        toast(retired ? 'Word returned to review' : 'Word retired from review');
+        await render();
+        document.getElementById(`word-${c.id}`)?.focus({ preventScroll: true });
+      } catch {
+        toggle.disabled = false;
+        toast('Could not update review status');
+      }
+    } }, retired ? 'Return to review' : 'Retire from review');
+    wordOptions.replaceChildren(el('h2', { id: 'word-options-title', lang: 'zh-Latn' }, c.front),
+      el('p', {}, c.meaning),
+      el('p', { class: 'hint' }, retired ? 'This word is out of regular review.' : 'Retired words stay in your vocabulary and keep their mastery progress.'),
+      toggle, el('button', { class: 'btn ghost', type: 'button', onclick: () => wordOptions.close() }, 'Cancel'));
+    wordOptions.showModal();
+  }
 
   // card list preview
   root.append(el('h2', { class: 'deck-words-title' }, 'Vocabulary'));
@@ -803,10 +845,10 @@ async function renderDeck(root, deckId) {
     const frontRow = el('div', { style: 'display:flex;align-items:center;gap:.45rem' });
     if (marker) frontRow.append(marker);
     frontRow.append(el('strong', {}, c.front));
-    root.append(el('div', { class: 'deck-word-row' },
-      el('div', { style: 'display:flex;justify-content:space-between;gap:1rem;align-items:center' },
-        frontRow,
-        el('span', { class: 'sub', style: 'margin:0' }, c.meaning))));
+    root.append(el('button', { class: 'deck-word-row', type: 'button', id: `word-${c.id}`,
+      onclick: () => showWordOptions(c) }, frontRow,
+      el('span', { class: 'sub' }, c.retirement?.retired ? `${c.meaning} · Retired` : c.meaning),
+      el('span', { 'aria-hidden': 'true' }, '›')));
   }
 }
 
@@ -819,7 +861,7 @@ async function buildQueue({ mode, deckId, cram, dir }) {
   cards.forEach(ensureStates);
   // Only cards you've actually MET (introduced via Learn) enter practice. Unseen
   // cards sit out until you meet them, so a 467-card deck never floods a session.
-  cards = cards.filter(isMet);
+  cards = cards.filter(c => isMet(c) && !c.retirement?.retired);
   if (cram) return { queue: shuffle(cards), dueCount: cards.length, aheadUsed: false };
   const due = cards.filter(c => stateForMode(c, smode).due <= now());
   // If cards are due in this mode, practice EXACTLY those — never pad the
@@ -861,6 +903,13 @@ function posTag(c, { defaultNoun = false } = {}) {
 //   - When there is NO usable visual (grammar words, abstract adverbs, etc.):
 //     fall back to the English meaning text exactly as before.
 // `mount` is the card element to append into. Returns nothing.
+function appendPracticePrompt(stage, card, reveal) {
+  stage.append(card);
+  const hint = card.querySelector('.reveal-en-btn');
+  if (hint) stage.append(hint, card.querySelector('.reveal-en'));
+  stage.append(el('button', { class: 'btn primary reveal-action', type: 'button', onclick: reveal }, 'Reveal answer'));
+}
+
 function appendEn2zhPrompt(mount, c) {
   // Immersive prompt (Chinese cloze/question) takes priority when present.
   // Oliver learns PINYIN ONLY (no hanzi), so the prompt face shows the PINYIN
@@ -875,7 +924,7 @@ function appendEn2zhPrompt(mount, c) {
       const btn = el('button', {
         class: 'reveal-en-btn',
         onclick: (ev) => { ev.stopPropagation(); eng.hidden = false; btn.hidden = true; },
-      }, 'reveal English');
+      }, 'Show English hint');
       mount.append(btn, eng);
     }
     return;
@@ -895,7 +944,7 @@ function appendEn2zhPrompt(mount, c) {
   const btn = el('button', {
     class: 'reveal-en-btn',
     onclick: (ev) => { ev.stopPropagation(); eng.hidden = false; btn.hidden = true; },
-  }, 'reveal English');
+  }, 'Show English hint');
   mount.append(btn, eng);
 }
 // Example sentence block: PINYIN ONLY (Oliver learns pinyin, no hanzi).
@@ -1063,7 +1112,7 @@ function updateAutoplayBtn(view) {
 // Review rotation. The rest of the deck waits until you tap for the next batch.
 async function renderLearn(root, params) {
   const deck = await DB.getDeck(params.deckId);
-  const all = await DB.cardsFor(params.deckId);
+  const all = (await DB.cardsFor(params.deckId)).filter(c => !c.retirement?.retired);
   all.forEach(ensureStates);
   $('#title').textContent = (deck ? deck.title : 'Deck') + ' · learn';
   if (!all.length) { root.append(doneScreen('Empty deck', {})); return; }
@@ -1186,7 +1235,7 @@ async function renderPractice(root, params) {
         maybeAutoplay(c);
       }
     }
-    stage.append(card, el('button', { class: 'btn primary reveal-action', type: 'button', onclick: reveal }, 'Reveal answer'));
+    appendPracticePrompt(stage, card, reveal);
   }
   function reveal() {
     if (revealed) return; revealed = true;
@@ -1254,7 +1303,7 @@ async function renderToneDrill(root, params) {
 
   cards = cards.filter(cardHasTones);
   // Only drill words you've MET — unseen cards wait for a Learn batch.
-  cards = cards.filter(isMet);
+  cards = cards.filter(c => isMet(c) && !c.retirement?.retired);
   // Consistent with meaning practice: if tone cards are due, drill EXACTLY
   // those. If none are due, do NOT dump the deck — offer a small "get ahead"
   // batch of the least-solid cards, capped low, and flag it for the UI.
@@ -1378,7 +1427,7 @@ async function renderMixedReview(root, params) {
   cards.forEach(ensureStates);
   // Only review words you've MET — unseen cards wait for a Learn batch, so a
   // huge deck's un-introduced words never flood Review All.
-  const metCards = cards.filter(isMet);
+  const metCards = cards.filter(c => isMet(c) && !c.retirement?.retired);
   // Build one queue entry per DUE (card, mode) pair. modesFor() returns the
   // modes applicable to a card (tone only when it has tone data).
   // In global Review All we SKIP 中→EN (zh2en): passing EN→中 already credits
@@ -1477,7 +1526,7 @@ async function renderMixedReview(root, params) {
           card.append(el('div', { class: 'front' }, c.front)); // face-down 中→EN: no emoji (would spoil answer)
           card.append(audioBtn(c)); _currentAudioCard = c; maybeAutoplay(c);
         }
-        stage.append(card, el('button', { class: 'btn primary reveal-action', type: 'button', onclick: reveal }, 'Reveal answer'));
+        appendPracticePrompt(stage, card, reveal);
       } else {
         if (dir === 'en2zh') {
           card.append(el('div', { class: 'meaning', style: 'font-size:1.35rem' }, c.meaning));
@@ -1596,6 +1645,7 @@ function doneScreen(title, stats) {
 }
 
 // ---------- upload handling ----------
+$('#addDeckBtn').addEventListener('click', () => app.go('chapter-import'));
 $('#settingsBtn').addEventListener('click', () => app.go('settings', {}));
 $('#autoplayBtn').addEventListener('click', async () => {
   await setAutoplay(!autoplayOn());

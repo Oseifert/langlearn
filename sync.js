@@ -55,6 +55,7 @@
         introduced: c.introduced || 0,
         updatedAt: c.updatedAt || 0,
         ...(c.movieKnowledge && { movieKnowledge: c.movieKnowledge }),
+        ...(c.retirement && { retirement: c.retirement }),
       };
     }
     return {
@@ -88,6 +89,10 @@
       }
       if (local.deckId === MOVIE_DECK_ID && r.movieKnowledge?.updatedAt > (local.movieKnowledge?.updatedAt || 0)) {
         local.movieKnowledge = r.movieKnowledge;
+        if (!toWrite.includes(local)) toWrite.push(local);
+      }
+      if (r.retirement?.updatedAt > (local.retirement?.updatedAt || 0) && typeof r.retirement.retired === 'boolean') {
+        local.retirement = r.retirement;
         if (!toWrite.includes(local)) toWrite.push(local);
       }
       // "met" is sticky: once a card was introduced on ANY device it should never

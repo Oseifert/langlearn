@@ -65,6 +65,7 @@ function planDailyReview(all, chapterId, kind, { target, correct, missed }, time
   const selected = new Map();
   const retries = new Set(missed);
   for (const c of all) {
+    if (c.retirement?.retired) continue;
     ensureStates(c);
     const inChapter = c.deckId === chapterId;
     if (!inChapter && !isMet(c)) continue;
@@ -125,7 +126,7 @@ async function startDailyReview(chapterId, kind) {
   await app.go('mixed', { queue, staged: true, sessionTitle: kind === 'chapter' ? 'Study chapter' : kind === 'extra' ? 'Extra review' : 'Today’s review' });
 }
 
-function renderToday(root, daily, decks) {
+function renderToday(root, daily, decks, knownWords) {
   const { target, correct, streak } = daily;
   const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_20261229_everyday'));
   const complete = correct.size >= target;
@@ -135,7 +136,8 @@ function renderToday(root, daily, decks) {
     el('div', { class: 'today-heading' }, el('h2', {}, 'Today'),
       el('span', { class: 'pill' }, `${streak}-day streak`)),
     el('p', { class: 'today-count' }, `${correct.size} / ${target} correct`, complete ? ' · Goal complete' : ''),
-    progress));
+    progress,
+    el('p', { class: 'study-vocabulary sub' }, `${knownWords.toLocaleString()} ${knownWords === 1 ? "word" : "words"} known`)));
 
   const picker = el('select', { 'aria-label': 'Current chapter', onchange: async event => {
     await DB.setMeta('currentChapter', event.target.value);
@@ -146,8 +148,7 @@ function renderToday(root, daily, decks) {
   const classSection = el('section', { class: 'deck home-section' },
     el('label', { class: 'chapter-pick' }, 'Current chapter', picker),
     el('div', { class: 'class-actions' },
-      el('button', { type: 'button', class: 'btn', disabled: chapter ? null : '', onclick: () => startDailyReview(chapter.id, 'chapter') }, 'Study chapter'),
-      el('button', { type: 'button', class: 'btn', onclick: () => app.go('chapter-import') }, 'Add vocabulary')));
+      el('button', { type: 'button', class: 'btn', disabled: chapter ? null : '', onclick: () => startDailyReview(chapter.id, 'chapter') }, 'Study chapter')));
   root.append(classSection, el('button', { class: 'btn list-action', type: 'button',
     onclick: () => app.go('decks') }, 'Your decks', el('span', { 'aria-hidden': 'true' }, '›')),
     el('div', { class: 'today-action' }, el('button', { class: 'btn primary', type: 'button',

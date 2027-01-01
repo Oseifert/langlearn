@@ -199,7 +199,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     const quizStatus = el('small', { class: 'sub' });
     const work = segment.words.flatMap(([id, promptPinyin, promptZh, promptEn]) => {
       const word = words.find(entry => entry.id === id);
-      return word?.card ? [{ word, promptPinyin, promptZh, promptEn }] : [];
+      return word?.card && !word.retired ? [{ word, promptPinyin, promptZh, promptEn }] : [];
     });
     let saving = false;
 
