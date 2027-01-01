@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=133', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=134', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=133', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=134', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -136,6 +136,10 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, foc
     return;
   }
   if (generation !== renderGeneration) return;
+  if (!path.length) {
+    root.append(el('p', { class: 'empty' }, 'No videos yet.'));
+    return;
+  }
   const resolveWord = movieVocabulary(cards, path);
   if (step) {
     const title = path.find(entry => entry.step === step);
@@ -190,7 +194,7 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, foc
     root.append(list);
   }
   selectCategory('Videos');
-  root.append(movieLink('https://hanzimatic.com/blog/posts/chinese-media-difficulty-and-learning-paths/', 'Original learning path'));
+  if (!GERMAN_EDITION) root.append(movieLink('https://hanzimatic.com/blog/posts/chinese-media-difficulty-and-learning-paths/', 'Original learning path'));
 }
 
 async function renderSongs(root, id) {
@@ -204,6 +208,10 @@ async function renderSongs(root, id) {
     return;
   }
   if (app.cur() !== frame) return;
+  if (!songs.length) {
+    root.append(el('p', { class: 'empty' }, 'No songs yet.'));
+    return;
+  }
   const resolveWord = movieVocabulary(cards, songs);
   if (id) {
     const song = songs.find(entry => entry.id === id);
@@ -460,7 +468,7 @@ function captionDetails(cue, video) {
 const movieTranscriptLoads = new Map();
 function loadMovieTranscript(step) {
   if (!movieTranscriptLoads.has(step)) {
-    const request = fetch(`./reading/${step}.json?v=133`, { cache: 'no-cache' }).then(response => {
+    const request = fetch(`./reading/${step}.json?v=134`, { cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error('Transcript unavailable');
       return response.json();
     }).catch(error => {

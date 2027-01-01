@@ -71,7 +71,7 @@ function planDailyReview(all, chapterId, kind, { target, correct, missed }, time
     if (!inChapter && !isMet(c)) continue;
     const meaning = dailyMeaningMode(c);
     const needsFirstRecall = c.recallFirst && !c.enZhState.reps;
-    const modes = kind === 'chapter' || needsFirstRecall || !isMet(c) || !cardHasTones(c)
+    const modes = kind === 'chapter' || needsFirstRecall || !isMet(c) || !hasThirdMode(c)
       ? [meaning] : [meaning, 'tone'];
     for (const mode of modes) {
       const key = reviewKey(c, mode);
@@ -128,7 +128,7 @@ async function startDailyReview(chapterId, kind) {
 
 function renderToday(root, daily, decks, vocabulary) {
   const { target, correct, streak } = daily;
-  const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_20261229_everyday'));
+  const chapter = decks.find(deck => deck.id === (daily.chapter ?? DEFAULT_CHAPTER));
   const complete = correct.size >= target;
   const progress = mediaProgress(Math.min(100, 100 * correct.size / target), 'Daily review progress');
   progress.classList.toggle('ready', complete);
@@ -140,7 +140,8 @@ function renderToday(root, daily, decks, vocabulary) {
   const media = el('section', { class: 'study-media-stats', 'aria-label': 'Media progress' });
   renderStudyMediaStats(media);
   root.append(el('section', { class: 'study-stats', 'aria-label': 'Vocabulary progress' },
-    studyStat('Words known', vocabulary.known), studyStat('Words mastered', vocabulary.mastered)), media);
+    studyStat('Words known', vocabulary.known), studyStat('Words mastered', vocabulary.mastered)));
+  if (!GERMAN_EDITION) root.append(media);
 
   const picker = el('select', { 'aria-label': 'Current chapter', onchange: async event => {
     await DB.setMeta('currentChapter', event.target.value);
@@ -182,6 +183,7 @@ function reviewGoalForm(target) {
 }
 
 function renderChapterImport(root) {
+  if (GERMAN_EDITION) return renderGermanImport(root);
   $('#title').textContent = 'Add vocabulary';
   const title = el('input', { required: '', placeholder: 'Chapter title' });
   root.append(el('button', { class: 'btn ghost import-file', type: 'button', onclick: () => $('#fileInput').click() }, 'Upload a vocabulary file'));
@@ -209,4 +211,79 @@ function renderChapterImport(root) {
     }
   } }, el('label', {}, 'Chapter title', title), el('label', {}, 'Vocabulary', content),
   el('p', { class: 'hint' }, 'Enter one pinyin - English pair per line.'), error, submit));
+}
+
+function parseGermanVocabulary(text) {
+  const cards = [];
+  const errors = [];
+  const seen = new Set();
+  text.split(/\r?\n/).forEach((line, index) => {
+    if (!line.trim()) return;
+    const [kind, ...fields] = line.split('|').map(field => field.trim());
+    const noun = kind.toLowerCase() === 'noun';
+    const [article, term, meaning] = noun ? fields : ['', ...fields];
+    if ((noun ? fields.length !== 3 || !['der', 'die', 'das'].includes(article) : kind.toLowerCase() !== 'word' || fields.length !== 2)
+        || !term || !meaning || /^(der|die|das)\s/i.test(term)) {
+      errors.push(`Line ${index + 1}: use “noun | der/die/das | noun | meaning” or “word | German | meaning”.`);
+      return;
+    }
+    const front = noun ? `${article} ${term}` : term;
+    const key = front.toLowerCase().normalize('NFC');
+    if (seen.has(key)) return;
+    seen.add(key);
+    cards.push({ front, meaning, ...(noun && { article }) });
+  });
+  return { cards, errors };
+}
+
+function renderGermanImport(root) {
+  $('#title').textContent = 'Add vocabulary';
+  const prompt = 'Turn my German vocabulary notes into plain text for Olingo, one entry per line. For a singular noun use: noun | der/die/das | Capitalized noun | English meaning. For other words and phrases use: word | German | English meaning. Do not include headers or code fences. Ask me about ambiguous words or articles before producing the final list. My notes:';
+  const title = el('input', { required: '', placeholder: 'e.g. Around the house' });
+  const input = el('textarea', { id: 'german-vocab-input', rows: 7, required: '',
+    placeholder: 'noun | der | Tisch | table\nword | heute | today' });
+  const feedback = el('p', { class: 'hint', role: 'status' });
+  const preview = el('section', { 'aria-label': 'Vocabulary preview', hidden: '' });
+  const save = el('button', { class: 'btn primary', type: 'button' }, 'Save chapter');
+  const form = el('form', { class: 'chapter-form' });
+  form.append(el('label', {}, 'Chapter title', title), el('label', {}, 'Vocabulary', input),
+    el('p', { class: 'hint' }, 'Use the noun format for singular nouns so they can be included in article practice.'),
+    feedback, el('button', { class: 'btn', type: 'submit' }, 'Preview cards'), preview);
+  form.addEventListener('input', () => {
+    preview.hidden = true;
+    feedback.textContent = '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = title.value.trim();
+    const { cards, errors } = parseGermanVocabulary(input.value);
+    if (!name || !cards.length || errors.length) {
+      preview.hidden = true;
+      feedback.textContent = errors.join(' ') || 'Enter a chapter title and at least one entry.';
+      return;
+    }
+    feedback.textContent = '';
+    preview.replaceChildren(el('h2', {}, `${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`),
+      el('ul', {}, ...cards.map(card => el('li', {}, el('strong', { lang: 'de' }, card.front), ` — ${card.meaning}`))), save);
+    preview.hidden = false;
+    save.disabled = false;
+    save.onclick = async () => {
+      save.disabled = true;
+      try {
+        const deck = await importDeck({ title: name, source: 'Class vocabulary', cards }, false);
+        await DB.setMeta('currentChapter', deck.id);
+        toast('Chapter saved');
+        await app.back();
+      } catch {
+        save.disabled = false;
+        feedback.textContent = 'Could not save the chapter. Try again.';
+      }
+    };
+  });
+  root.append(el('div', { class: 'video-actions' },
+    el('button', { class: 'btn ghost', type: 'button', onclick: async () => {
+      try { await navigator.clipboard.writeText(prompt); toast('ChatGPT prompt copied'); }
+      catch { feedback.textContent = prompt; }
+    } }, 'Copy ChatGPT prompt'),
+    el('button', { class: 'btn ghost', type: 'button', onclick: () => $('#fileInput').click() }, 'Open text file')), form);
 }

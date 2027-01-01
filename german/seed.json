@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "generatedAt": "olingo-de-1",
+  "decks": [
+    {
+      "id": "de_starter",
+      "title": "Everyday German",
+      "source": "Class vocabulary",
+      "createdAt": "2026-12-31",
+      "cards": [
+        {
+          "id": "de_starter_01",
+          "front": "der Tisch",
+          "meaning": "table",
+          "article": "der"
+        },
+        {
+          "id": "de_starter_02",
+          "front": "die Tür",
+          "meaning": "door",
+          "article": "die"
+        },
+        {
+          "id": "de_starter_03",
+          "front": "das Fenster",
+          "meaning": "window",
+          "article": "das"
+        },
+        {
+          "id": "de_starter_04",
+          "front": "der Schlüssel",
+          "meaning": "key",
+          "article": "der"
+        },
+        {
+          "id": "de_starter_05",
+          "front": "die Wohnung",
+          "meaning": "apartment",
+          "article": "die"
+        },
+        {
+          "id": "de_starter_06",
+          "front": "das Wasser",
+          "meaning": "water",
+          "article": "das"
+        },
+        {
+          "id": "de_starter_07",
+          "front": "der Kaffee",
+          "meaning": "coffee",
+          "article": "der"
+        },
+        {
+          "id": "de_starter_08",
+          "front": "die Frage",
+          "meaning": "question",
+          "article": "die"
+        },
+        {
+          "id": "de_starter_09",
+          "front": "das Buch",
+          "meaning": "book",
+          "article": "das"
+        },
+        {
+          "id": "de_starter_10",
+          "front": "die Arbeit",
+          "meaning": "work",
+          "article": "die"
+        },
+        {
+          "id": "de_starter_11",
+          "front": "heute",
+          "meaning": "today"
+        },
+        {
+          "id": "de_starter_12",
+          "front": "morgen",
+          "meaning": "tomorrow"
+        },
+        {
+          "id": "de_starter_13",
+          "front": "brauchen",
+          "meaning": "to need"
+        },
+        {
+          "id": "de_starter_14",
+          "front": "kaufen",
+          "meaning": "to buy"
+        },
+        {
+          "id": "de_starter_15",
+          "front": "ein bisschen",
+          "meaning": "a little"
+        },
+        {
+          "id": "de_starter_16",
+          "front": "noch einmal",
+          "meaning": "one more time"
+        },
+        {
+          "id": "de_starter_17",
+          "front": "Wie geht es dir?",
+          "meaning": "How are you?"
+        },
+        {
+          "id": "de_starter_18",
+          "front": "Ich verstehe",
+          "meaning": "I understand"
+        }
+      ]
+    }
+  ]
+}

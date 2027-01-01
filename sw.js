@@ -1,18 +1,25 @@
 /* 语卡 service worker — network-first for app code so updates land immediately */
-const CACHE = 'yuka-v133';
-const ASSETS = [
+const GERMAN = new URL(self.registration.scope).pathname.endsWith('/german/');
+const CACHE_PREFIX = GERMAN ? 'olingo-de-v' : 'yuka-v';
+const CACHE = `${CACHE_PREFIX}134`;
+const ASSETS = GERMAN ? [
+  './', './index.html', './manifest.webmanifest', './seed.json',
+  './movie-path.json?v=134', './song-path.json?v=134',
+  './icon-192.png', './icon-512.png',
+  '../styles.css', '../core.js', '../today.js', '../app.js', '../movies.js', '../focus.js',
+] : [
   './',
   './index.html',
-  './styles.css?v=133',
-  './core.js?v=133',
-  './sync.js?v=133',
-  './today.js?v=133',
-  './app.js?v=133',
-  './movies.js?v=133',
-  './focus.js?v=133',
-  './movie-path.json?v=133',
-  './song-path.json?v=133',
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 101, 102, 103, 104, 105, 106].map(step => `./reading/${step}.json?v=133`),
+  './styles.css?v=134',
+  './core.js?v=134',
+  './sync.js?v=134',
+  './today.js?v=134',
+  './app.js?v=134',
+  './movies.js?v=134',
+  './focus.js?v=134',
+  './movie-path.json?v=134',
+  './song-path.json?v=134',
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 101, 102, 103, 104, 105, 106].map(step => `./reading/${step}.json?v=134`),
   './manifest.webmanifest',
   './seed.json',
   './icons/icon-192.png',
@@ -25,7 +32,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('yuka-v') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
@@ -39,7 +46,10 @@ self.addEventListener('fetch', (e) => {
   const { request } = e;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
+  if (url.origin !== self.location.origin) return;
+  if (!GERMAN && url.href.startsWith(new URL('german/', self.registration.scope).href)) return;
+  if (!url.href.startsWith(self.registration.scope)
+      && !(GERMAN && ASSETS.some(asset => new URL(asset, self.registration.scope).href === url.href))) return;
   const isCode = /\.(html|css|js|webmanifest|json)$/.test(url.pathname) || url.pathname.endsWith('/');
   if (isCode) {
     e.respondWith(

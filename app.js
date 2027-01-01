@@ -6,6 +6,11 @@
 
 // Shared pure logic (scheduler, tone derivation, mastery predicates) lives in
 // core.js — single source of truth, also imported by the test suite.
+const GERMAN_EDITION = document.documentElement.dataset.edition === 'de';
+const STUDY_LANGUAGE = GERMAN_EDITION ? 'German' : 'Pinyin';
+const DEFAULT_CHAPTER = GERMAN_EDITION ? 'de_starter' : 'hw_20261229_everyday';
+const THIRD_MODE = GERMAN_EDITION ? 'Articles' : 'Tone drills';
+
 const YC = self.YukaCore;
 
 // ---------- tiny helpers ----------
@@ -44,7 +49,7 @@ const DB = (() => {
   function open() {
     if (dbp) return dbp;
     dbp = new Promise((res, rej) => {
-      const r = indexedDB.open('yuka-db', 1);
+      const r = indexedDB.open(GERMAN_EDITION ? 'olingo-de-db' : 'yuka-db', 1);
       r.onupgradeneeded = () => {
         const db = r.result;
         if (!db.objectStoreNames.contains('decks')) db.createObjectStore('decks', { keyPath: 'id' });
@@ -244,7 +249,7 @@ function newState() { return YC.newState(now); }
 function schedule(s, grade) { return YC.schedule(s, grade, now); }
 const isMastered = (s) => YC.isMastered(s);
 const isProgressed = (s) => YC.isProgressed(s, now);
-const cardHasTones = (c) => YC.cardHasTones(c);
+const hasThirdMode = (c) => YC.hasThirdMode(c);
 
 // ---------- import / seed ----------
 function makeCardRecord(raw, deckId) {
@@ -252,6 +257,7 @@ function makeCardRecord(raw, deckId) {
     id: raw.id || ('c_' + Math.random().toString(36).slice(2, 12)),
     deckId,
     front: raw.front || raw.pinyin || raw.meaning || '?',
+    ...(GERMAN_EDITION && ['der', 'die', 'das'].includes(raw.article) ? { article: raw.article } : {}),
     pinyin: raw.pinyin || '',
     meaning: raw.meaning || '',
     hanzi: raw.hanzi || '',
@@ -465,7 +471,7 @@ function modeDue(cards, mode) {
   let n = 0;
   for (const c of cards) {
     ensureStates(c);
-    if (mode === 'tone' && !YC.cardHasTones(c)) continue;
+    if (mode === 'tone' && !YC.hasThirdMode(c)) continue;
     if (stateForMode(c, mode).due <= now()) n++;
   }
   return n;
@@ -560,6 +566,13 @@ async function render() {
 // ---- Settings / Backup ----
 async function renderSettings(root) {
   $('#title').textContent = 'Settings';
+  if (GERMAN_EDITION) {
+    const { target } = await dailySummary();
+    root.append(el('section', { class: 'settings settings-goal' }, el('h2', {}, 'Study goal'), reviewGoalForm(target)),
+      el('section', { class: 'settings' }, el('h2', {}, 'German progress'),
+        el('p', { class: 'hint' }, 'Your German decks and progress are saved on this device.')));
+    return;
+  }
   const hasTok = await YukaSync.hasToken();
   const last = await YukaSync.lastBackup();
   const lastStr = last ? new Date(last).toLocaleString() : 'never';
@@ -608,7 +621,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v133 · Segment vocabulary';
+const BUILD = 'v134 · Olingo';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -631,7 +644,9 @@ function sortKey(d) {
 
 async function renderHome(root, catalogOnly) {
   const generation = renderGeneration;
-  $('#title').textContent = catalogOnly ? 'Your decks' : 'Study';
+  if (catalogOnly) $('#title').textContent = 'Your decks';
+  else $('#title').replaceChildren(el('strong', {}, 'Oli'), el('span', { class: 'wordmark-tail' }, 'ngo'));
+
   const decks = (await DB.getAllDecks()).filter(deck => deck.id !== MOVIE_DECK_ID);
   // Most recently uploaded deck first. Weekly decks (id wk_YYYY_NN) fall back to
   // an ISO-week-derived date so they always sort correctly even if createdAt is
@@ -654,6 +669,7 @@ async function renderHome(root, catalogOnly) {
     const media = renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), {
       known: known.size, mastered: mastered.size,
     });
+    if (GERMAN_EDITION) return;
     loadStudyMediaStats(all).then(stats => {
       if (generation === renderGeneration) renderStudyMediaStats(media, stats);
     }).catch(() => {
@@ -754,7 +770,7 @@ async function renderDeck(root, deckId) {
   const cards = await DB.cardsFor(deckId);
   $('#title').textContent = deck ? deck.title : 'Deck';
   const s = deckStats(cards);
-  const toneCards = cards.filter(c => !c.retirement?.retired && cardHasTones(c));
+  const toneCards = cards.filter(c => !c.retirement?.retired && hasThirdMode(c));
   // Cards you've actually met (introduced via Learn) — only these are quizzed.
   const metCards = cards.filter(c => isMet(c) && !c.retirement?.retired);
   const ms = metStats(cards.filter(c => !c.retirement?.retired));
@@ -796,9 +812,9 @@ async function renderDeck(root, deckId) {
   // A mode with something due gets a highlighted border (call to action);
   // modes with nothing due stay as plain secondary buttons. No always-primary.
   const modeClass = 'btn mode-action';
-  actions.append(el('button', { class: modeClass, onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'zh2en' }) }, label('Pinyin → English', 'zh2en', mZhEn)));
-  actions.append(el('button', { class: modeClass, onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'en2zh' }) }, label('English → pinyin', 'en2zh', mEnZh)));
-  const toneBtn = el('button', { class: toneCards.length ? modeClass : 'btn', onclick: () => app.go('tones', { deckId }) }, mTone.applicable ? label('Tone drills', 'tone', mTone) : 'Tone drills · unavailable');
+  actions.append(el('button', { class: modeClass, onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'zh2en' }) }, label(`${STUDY_LANGUAGE} → English`, 'zh2en', mZhEn)));
+  actions.append(el('button', { class: modeClass, onclick: () => app.go('practice', { mode: 'deck', deckId, dir: 'en2zh' }) }, label(`English → ${GERMAN_EDITION ? 'German' : 'pinyin'}`, 'en2zh', mEnZh)));
+  const toneBtn = el('button', { class: toneCards.length ? modeClass : 'btn', onclick: () => app.go('tones', { deckId }) }, mTone.applicable ? label(THIRD_MODE, 'tone', mTone) : `${THIRD_MODE} · unavailable`);
   if (!toneCards.length) toneBtn.disabled = true;
   actions.append(toneBtn);
   // Review everything due in this deck across all modes (中→EN, EN→中, tone),
@@ -1041,7 +1057,7 @@ function speakMandarin(text, onError) {
     return;
   }
   const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = 'zh-CN';
+  speech.lang = GERMAN_EDITION ? 'de-DE' : 'zh-CN';
   speech.onerror = event => {
     if (!['canceled', 'interrupted'].includes(event.error)) onError?.();
   };
@@ -1052,6 +1068,10 @@ function speakMandarin(text, onError) {
 function playCardAudio(c, ev, sentence = false) {
   ev?.stopPropagation();
   if (!c?.id) return;
+  if (GERMAN_EDITION) {
+    speakMandarin(sentence ? c.promptPinyin?.replaceAll('____', '…') : c.front, ev ? () => toast('German audio is unavailable.') : undefined);
+    return;
+  }
   const text = sentence ? c.promptZh?.replaceAll('____', '空白') : c.hanzi;
   const showError = ev ? () => toast('Mandarin audio is unavailable.') : undefined;
   try {
@@ -1248,7 +1268,7 @@ async function renderLearn(root, params) {
 
 async function renderPractice(root, params) {
   const dir = params.dir === 'en2zh' ? 'en2zh' : 'zh2en';
-  const dirLabel = dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English';
+  const dirLabel = dir === 'en2zh' ? `English → ${GERMAN_EDITION ? 'German' : 'pinyin'}` : `${STUDY_LANGUAGE} → English`;
   $('#title').textContent = (params.mode === 'all' ? 'Review All' : 'Practice') + ' · ' + dirLabel;
   const { queue, aheadUsed } = params.movie ? { queue: [...params.queue] } : await buildQueue(params);
   if (!queue.length) { root.append(doneScreen('Nothing to practice', {})); return; }
@@ -1353,11 +1373,19 @@ async function renderPractice(root, params) {
 
 // ---- Tone drill ----
 async function renderToneDrill(root, params) {
+  if (GERMAN_EDITION) {
+    const cards = params.deckId ? await DB.cardsFor(params.deckId) : await activeCards();
+    const eligible = cards.filter(c => c.article && isMet(c) && !c.retirement?.retired);
+    eligible.forEach(ensureStates);
+    const due = eligible.filter(c => c.toneState.due <= now());
+    const queue = (due.length ? due : eligible.slice(0, 10)).map(c => ({ c, mode: 'tone' }));
+    return renderMixedReview(root, { queue, staged: true, retryAtEnd: true, sessionTitle: 'Articles' });
+  }
   $('#title').textContent = 'Tone Drills';
   let cards = params.deckId ? await DB.cardsFor(params.deckId) : await activeCards();
   cards.forEach(ensureStates);
 
-  cards = cards.filter(cardHasTones);
+  cards = cards.filter(hasThirdMode);
   // Only drill words you've MET — unseen cards wait for a Learn batch.
   cards = cards.filter(c => isMet(c) && !c.retirement?.retired);
   // Consistent with meaning practice: if tone cards are due, drill EXACTLY
@@ -1549,6 +1577,7 @@ async function renderMixedReview(root, params) {
     });
     stage.innerHTML = '';
     if (item.mode === 'preview') drawPreview(item.c);
+    else if (item.mode === 'tone' && GERMAN_EDITION) drawArticleItem(item);
     else if (item.mode === 'tone') drawToneItem(item);
     else drawMeaningItem(item);
   }
@@ -1570,8 +1599,8 @@ async function renderMixedReview(root, params) {
     const { c, mode } = item;
     const dir = mode; // 'zh2en' | 'en2zh'
     const cloze = dir === 'en2zh' && c.promptPinyin?.includes('____');
-    const dirLabel = params.staged ? (cloze ? 'Fill in the blank' : dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English')
-      : dir === 'en2zh' ? 'English → pinyin' : 'Pinyin → English';
+    const dirLabel = params.staged ? (cloze ? 'Fill in the blank' : dir === 'en2zh' ? `English → ${GERMAN_EDITION ? 'German' : 'pinyin'}` : `${STUDY_LANGUAGE} → English`)
+      : dir === 'en2zh' ? `English → ${GERMAN_EDITION ? 'German' : 'pinyin'}` : `${STUDY_LANGUAGE} → English`;
     let revealed = false, saving = false;
     render();
     function render() {
@@ -1632,6 +1661,30 @@ async function renderMixedReview(root, params) {
       }
       await saveGraded(c, dir, g > 0);
       advance(g > 0, g === 0 ? item : null);
+    }
+  }
+
+  function drawArticleItem(item) {
+    const { c } = item;
+    const noun = c.front.replace(/^(der|die|das)\s+/i, '');
+    const prompt = el('div', { class: 'card' },
+      el('p', { class: 'hint' }, 'Choose the article'),
+      el('div', { class: 'front', lang: 'de' }, noun),
+      el('div', { class: 'meaning' }, c.meaning));
+    const choices = el('div', { class: 'grade grade3' });
+    stage.append(el('div', { class: 'progress-row' }, progressLabel(), 'Articles'), prompt, choices);
+    for (const article of ['der', 'die', 'das']) {
+      choices.append(el('button', { class: 'btn', type: 'button', lang: 'de', onclick: async () => {
+        for (const choice of choices.children) choice.disabled = true;
+        const correct = article === c.article;
+        c.toneState = schedule(c.toneState, correct ? 2 : 0);
+        await saveGraded(c, 'tone', correct);
+        const feedback = el('p', { class: correct ? 'article-correct' : 'article-missed', role: 'status' },
+          correct ? '✓ Correct' : 'Correct article', el('strong', { lang: 'de' }, c.front));
+        prompt.append(feedback, audioBtn(c));
+        choices.replaceWith(el('button', { class: 'btn primary', type: 'button',
+          onclick: () => advance(correct, correct ? null : item) }, 'Continue'));
+      } }, article));
     }
   }
 
@@ -1723,6 +1776,16 @@ $('#autoplayBtn').append(speakerSvg());
 $('#fileInput').addEventListener('change', async (e) => {
   const files = [...e.target.files];
   e.target.value = '';
+  if (GERMAN_EDITION) {
+    if (files[0]) {
+      const target = document.getElementById('german-vocab-input');
+      if (target) {
+        target.value = await files[0].text();
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    return;
+  }
   let imported = false;
   for (const f of files) {
     try {
@@ -1774,11 +1837,11 @@ async function remapOct19Split() {
 
 // ---------- boot ----------
 (async function boot() {
-  try { await remapOct19Split(); } catch (e) { console.error(e); }
+  try { if (!GERMAN_EDITION) await remapOct19Split(); } catch (e) { console.error(e); }
   try { await ensureSeeded(); } catch (e) { console.error(e); }
   try { await migrateCards(); } catch (e) { console.error(e); }
   try { await sweepOrphans(); } catch (e) { console.error('orphan sweep failed', e); }
-  try { await seedMovieCards(); } catch (e) { console.error('movie vocabulary setup failed', e); }
+  try { if (!GERMAN_EDITION) await seedMovieCards(); } catch (e) { console.error('movie vocabulary setup failed', e); }
   try { await loadAutoplay(); } catch (e) { console.error(e); }
   // Pull latest progress from GitHub (if this device has a token) before render,
   // so a fresh install / new device restores prior progress automatically.
@@ -1789,10 +1852,13 @@ async function remapOct19Split() {
   await render();
   if ('serviceWorker' in navigator) {
     try {
+      const wasControlled = !!navigator.serviceWorker.controller;
       const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
       let refreshed = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshed) return; refreshed = true; location.reload();
+        if (!wasControlled || refreshed) return;
+        refreshed = true;
+        location.reload();
       });
       // Activate an already-waiting SW immediately.
       if (reg.waiting) reg.waiting.postMessage('skipWaiting');

@@ -282,7 +282,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
         c, mode: 'zh2en', firstLook: c.zhEnState.reps === 0 && c.enZhState.reps === 0,
       }));
       const recall = entries.map(({ c }) => ({ c, mode: 'en2zh' }));
-      const tones = entries.filter(({ c }) => cardHasTones(c) && !isMastered(c.toneState))
+      const tones = entries.filter(({ c }) => hasThirdMode(c) && !isMastered(c.toneState))
         .map(({ c }) => ({ c, mode: 'tone' }));
       return app.go('mixed', { staged: true, retryAtEnd: true, sessionTitle: 'Focus vocabulary',
         queue: [...recognition, ...recall, ...tones] });

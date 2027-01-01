@@ -55,6 +55,8 @@
   const isProgressed = (s, nowFn) => !!(s && s.reps >= 1 && s.due > (nowFn || Date.now)());
   const cardHasTones = (c) => Array.isArray(c.tones) && c.tones.some(t => t >= 1 && t <= 4);
 
+  const hasThirdMode = c => ['der', 'die', 'das'].includes(c.article) || cardHasTones(c);
+
   function stateForMode(c, mode) {
     if (mode === 'en2zh') return c.enZhState;
     if (mode === 'tone') return c.toneState;
@@ -62,7 +64,7 @@
   }
   function modesFor(c) {
     const m = ['zh2en', 'en2zh'];
-    if (cardHasTones(c)) m.push('tone');
+    if (hasThirdMode(c)) m.push('tone');
     return m;
   }
   function fullyMastered(c) {
@@ -72,7 +74,7 @@
   function modeMastery(cards, mode, nowFn) {
     let done = 0, mastered = 0, applicable = 0;
     for (const c of cards) {
-      if (mode === 'tone' && !cardHasTones(c)) continue;
+      if (mode === 'tone' && !hasThirdMode(c)) continue;
       applicable++;
       const s = stateForMode(c, mode);
       if (isProgressed(s, nowFn) || isMastered(s)) done++;
@@ -220,7 +222,7 @@
     DAY, TONE_MARKS, TONE_NAMES,
     stripToneMarks,
     newState, schedule,
-    isMastered, isProgressed, cardHasTones,
+    isMastered, isProgressed, cardHasTones, hasThirdMode,
     isMet, nextUnseen, introduce, metStats,
     reverseCreditedModes,
     stateForMode, modesFor, fullyMastered, modeMastery, deckStatsModes,

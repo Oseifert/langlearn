@@ -462,3 +462,9 @@ body.study-home{display:flex;flex-direction:column;padding-bottom:0;overscroll-b
 }
 .focus-library-link small{color:var(--muted);font-weight:400}
 .focus-study-choice>.sub{color:var(--muted);margin:.65rem 0}
+
+.article-correct,.article-missed{color:var(--good);text-align:center}
+.article-missed{color:var(--bad)}
+.article-correct strong,.article-missed strong{display:block;font-size:1.35rem}
+[data-edition=de] .study-stats{border-bottom:1px solid var(--line);margin-bottom:.55rem}
+#title .wordmark-tail{font-weight:450}
