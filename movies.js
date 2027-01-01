@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=131', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=132', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=131', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=132', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -107,6 +107,24 @@ function renderMainTabs(view) {
   }
 }
 
+function isVideoEntry(title) {
+  return title.collection === 'lower-intermediate' || title.step <= 6 || [9, 10].includes(title.step);
+}
+
+async function loadStudyMediaStats(cards) {
+  const [videos, songs] = await Promise.all([loadMoviePath(), loadSongPath()]);
+  const resolveWord = movieVocabulary(cards, [...videos, ...songs]);
+  const ready = title => movieCoverage((title.words || []).map(resolveWord)) >= MOVIE_READY;
+  const progress = await Promise.all(Object.keys(FOCUS_LESSONS).map(step => DB.getMeta(focusKey(step))));
+  return {
+    videos: videos.filter(title => isVideoEntry(title) && ready(title)).length,
+    films: videos.filter(title => !isVideoEntry(title) && ready(title)).length,
+    songs: songs.filter(ready).length,
+    passed: Object.values(FOCUS_LESSONS).filter((segments, i) => segments.every(segment =>
+      (progress[i]?.[segment.start]?.best ?? 0) >= FOCUS_PASS)).length,
+  };
+}
+
 async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, focusReading) {
   $('#title').textContent = focusOnly ? (focusReading ? 'Transcript' : 'Focus video') : step ? 'Video library' : browseOnly ? 'Browse' : 'Watch';
   const frame = app.cur();
@@ -145,8 +163,7 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, foc
   }
   const sections = { Videos: [], Movies: [] };
   for (const title of path) {
-    const section = title.collection === 'lower-intermediate' || title.step <= 6 || [9, 10].includes(title.step)
-      ? sections.Videos : sections.Movies;
+    const section = isVideoEntry(title) ? sections.Videos : sections.Movies;
     section.push({ title, coverage: movieCoverage((title.words || []).map(resolveWord)) });
   }
   const selector = el('div', { class: 'movie-filters', role: 'group', 'aria-label': 'Media type' });
@@ -446,7 +463,7 @@ async function renderMovieReading(root, title, words, startStudy, segment) {
   let data = isSong ? title.reading : null;
   try {
     if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=131`, { cache: 'no-cache' });
+      const response = await fetch(`./reading/${title.step}.json?v=132`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Transcript unavailable');
       data = await response.json();
     }

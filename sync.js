@@ -47,7 +47,7 @@
     const cards = await DB.allCards();
     const out = {};
     for (const c of cards) {
-      if (c.deckId === MOVIE_DECK_ID && !c.updatedAt && !c.movieKnowledge) continue;
+      if (c.deckId === MOVIE_DECK_ID && !c.updatedAt && !c.movieKnowledge && !c.retirement) continue;
       out[c.id] = {
         zhEnState: c.zhEnState,
         enZhState: c.enZhState,

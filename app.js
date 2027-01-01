@@ -540,6 +540,9 @@ async function render() {
   document.body.classList.toggle('study-home', view === 'home');
   $('#settingsBtn').hidden = !isRoot;
   $('#addDeckBtn').hidden = view !== 'decks';
+  const cardMenu = $('#cardMenuBtn');
+  cardMenu.hidden = true;
+  cardMenu.onclick = null;
   $('#backBtn').hidden = app.stack.length <= 1;
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
@@ -605,7 +608,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v131 · Deck controls';
+const BUILD = 'v132 · Study dashboard';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -642,11 +645,20 @@ async function renderHome(root, catalogOnly) {
   for (const c of all) { if (!byDeck.has(c.deckId)) byDeck.set(c.deckId, []); byDeck.get(c.deckId).push(c); }
 
   if (!catalogOnly) {
-    const vocabulary = all.filter(card => card.deckId !== MOVIE_DECK_ID);
+    const vocabulary = all.filter(card => card.deckId !== MOVIE_DECK_ID || card.retirement?.retired || card.updatedAt);
+    const wordKey = card => card.hanzi?.trim()
+      || (card.pinyin || card.front).normalize('NFC').toLowerCase().replace(/\s+/g, '');
     const known = new Set(vocabulary.filter(card => card.retirement?.retired
-      || isMastered(card.zhEnState || card.meaningState) || isMastered(card.enZhState || card.meaningState))
-      .map(card => card.hanzi?.trim() || YC.stripToneMarks(card.pinyin || card.front).toLowerCase().replace(/\s+/g, '')));
-    renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), known.size);
+      || isMastered(card.zhEnState || card.meaningState) || isMastered(card.enZhState || card.meaningState)).map(wordKey));
+    const mastered = new Set(vocabulary.filter(fullyMastered).map(wordKey));
+    const media = renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), {
+      known: known.size, mastered: mastered.size,
+    });
+    loadStudyMediaStats(all).then(stats => {
+      if (generation === renderGeneration) renderStudyMediaStats(media, stats);
+    }).catch(() => {
+      if (generation === renderGeneration) media.textContent = 'Media progress unavailable offline.';
+    });
     return;
   }
   if (!decks.length) {
@@ -709,6 +721,29 @@ async function renderHome(root, catalogOnly) {
         el('strong', {}, d.title),
         el('div', { class: 'sub' }, `${s.cards} words · ${s.wordsMastered} mastered · tap to open / unarchive`)));
     }
+  }
+  const retiredWords = all.filter(c => c.retirement?.retired);
+  if (retiredWords.length) {
+    const retiredList = el('dialog', { class: 'deck-dialog', 'aria-label': 'Retired words' },
+      el('h2', {}, 'Retired words'));
+    for (const c of retiredWords) {
+      retiredList.append(el('button', { class: 'btn ghost', type: 'button', onclick: async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await setCardRetired(c, false);
+          retiredList.close();
+          toast('Word returned to review');
+          await render();
+        } catch {
+          button.disabled = false;
+          toast('Could not update review status');
+        }
+      } }, `Return ${c.front} to review`));
+    }
+    retiredList.append(el('button', { class: 'btn ghost', type: 'button', onclick: () => retiredList.close() }, 'Done'));
+    root.append(retiredList, el('button', { class: 'btn list-action', type: 'button',
+      onclick: () => retiredList.showModal() }, `Retired words (${retiredWords.length})`));
   }
   root.append(el('div', { class: 'hint', style: 'text-align:center;opacity:.5;margin-top:1.5rem' }, `build ${BUILD}`));
 }
@@ -803,32 +838,6 @@ async function renderDeck(root, deckId) {
   root.append(options, el('button', { class: 'btn ghost deck-management', type: 'button',
     onclick: () => options.showModal() }, 'Deck options'));
 
-  const wordOptions = el('dialog', { class: 'deck-dialog', 'aria-labelledby': 'word-options-title' });
-  root.append(wordOptions);
-  function showWordOptions(c) {
-    const retired = !!c.retirement?.retired;
-    const toggle = el('button', { class: 'btn primary', type: 'button', onclick: async () => {
-      toggle.disabled = true;
-      const retirement = { retired: !retired, updatedAt: Math.max(now(), (c.retirement?.updatedAt || 0) + 1) };
-      try {
-        await DB.putCard({ ...c, retirement });
-        window.YukaSync?.scheduleBackup();
-        wordOptions.close();
-        toast(retired ? 'Word returned to review' : 'Word retired from review');
-        await render();
-        document.getElementById(`word-${c.id}`)?.focus({ preventScroll: true });
-      } catch {
-        toggle.disabled = false;
-        toast('Could not update review status');
-      }
-    } }, retired ? 'Return to review' : 'Retire from review');
-    wordOptions.replaceChildren(el('h2', { id: 'word-options-title', lang: 'zh-Latn' }, c.front),
-      el('p', {}, c.meaning),
-      el('p', { class: 'hint' }, retired ? 'This word is out of regular review.' : 'Retired words stay in your vocabulary and keep their mastery progress.'),
-      toggle, el('button', { class: 'btn ghost', type: 'button', onclick: () => wordOptions.close() }, 'Cancel'));
-    wordOptions.showModal();
-  }
-
   // card list preview
   root.append(el('h2', { class: 'deck-words-title' }, 'Vocabulary'));
   for (const c of cards) {
@@ -845,11 +854,54 @@ async function renderDeck(root, deckId) {
     const frontRow = el('div', { style: 'display:flex;align-items:center;gap:.45rem' });
     if (marker) frontRow.append(marker);
     frontRow.append(el('strong', {}, c.front));
-    root.append(el('button', { class: 'deck-word-row', type: 'button', id: `word-${c.id}`,
-      onclick: () => showWordOptions(c) }, frontRow,
-      el('span', { class: 'sub' }, c.retirement?.retired ? `${c.meaning} · Retired` : c.meaning),
-      el('span', { 'aria-hidden': 'true' }, '›')));
+    root.append(el('div', { class: 'deck-word-row' }, frontRow,
+      el('span', { class: 'sub' }, c.retirement?.retired ? `${c.meaning} · Retired` : c.meaning)));
   }
+}
+
+async function setCardRetired(card, retired) {
+  const retirement = {
+    retired, updatedAt: Math.max(now(), (card.retirement?.updatedAt || 0) + 1),
+  };
+  await DB.putCard({ ...card, retirement });
+  window.YukaSync?.scheduleBackup();
+}
+
+function setPracticeCardMenu(card, removeFromSession) {
+  const menu = $('#cardMenuBtn');
+  menu.hidden = !card;
+  menu.onclick = card ? () => {
+    const dialog = el('dialog', { class: 'deck-dialog', 'aria-label': 'Flashcard options' });
+    const retire = el('button', { class: 'btn primary', type: 'button', onclick: async () => {
+      retire.disabled = true;
+      try {
+        await setCardRetired(card, true);
+        dialog.close();
+        removeFromSession();
+        toast('Word retired from review');
+      } catch {
+        retire.disabled = false;
+        toast('Could not update review status');
+      }
+    } }, 'Retire from review');
+    dialog.append(el('h2', {}, 'Flashcard options'),
+      el('p', {}, 'Keep this word in your vocabulary and skip it in future reviews.'),
+      retire, el('button', { class: 'btn ghost', type: 'button', onclick: () => dialog.close() }, 'Cancel'));
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    $('#view').append(dialog);
+    dialog.showModal();
+  } : null;
+}
+
+function removeQueuedCard(queue, index, cardId, getCard = card => card) {
+  let removed = 0;
+  for (let k = queue.length - 1; k >= index; k--) {
+    if (getCard(queue[k]).id === cardId) {
+      if (!queue[k].retry && queue[k].mode !== 'preview') removed++;
+      queue.splice(k, 1);
+    }
+  }
+  return removed;
 }
 
 // ---- Build a practice queue ----
@@ -1207,15 +1259,19 @@ async function renderPractice(root, params) {
       `Nothing due right now — practicing ${queue.length} card${queue.length > 1 ? 's' : ''} to get ahead.`));
   }
   let i = 0, revealed = false, correct = 0, again = 0, saving = false;
-  const sessionSize = queue.length;
+  let sessionSize = queue.length;
 
   const stage = el('div', { class: 'stage' });
   root.append(stage);
   draw();
 
   function draw() {
-    if (i >= queue.length) { stage.replaceWith(doneScreen('Session complete!', { Reviewed: params.movie ? sessionSize : queue.length, Good: correct, Again: again })); return; }
+    if (i >= queue.length) { setPracticeCardMenu(null); stage.replaceWith(doneScreen('Session complete!', { Reviewed: params.movie ? sessionSize : queue.length, Good: correct, Again: again })); return; }
     const c = queue[i];
+    setPracticeCardMenu(c, () => {
+      sessionSize -= removeQueuedCard(queue, i, c.id);
+      draw();
+    });
     revealed = false;
     stage.innerHTML = '';
     stage.append(el('div', { class: 'progress-row' },
@@ -1339,8 +1395,12 @@ async function renderToneDrill(root, params) {
   draw();
 
   function draw() {
-    if (i >= queue.length) { stage.replaceWith(doneScreen('Tone drill complete', { Words: queue.length, Correct: hits, Missed: misses })); return; }
+    if (i >= queue.length) { setPracticeCardMenu(null); stage.replaceWith(doneScreen('Tone drill complete', { Words: queue.length, Correct: hits, Missed: misses })); return; }
     const c = queue[i];
+    setPracticeCardMenu(c, () => {
+      removeQueuedCard(queue, i, c.id);
+      draw();
+    });
     const syls = (c.syllables && c.syllables.length ? c.syllables : (c.pinyin.includes(' ') ? c.pinyin.split(/\s+/) : [c.pinyin]));
     const answers = c.tones.slice();
     // toneless display: strip the diacritics so the answer isn't given away
@@ -1456,7 +1516,7 @@ async function renderMixedReview(root, params) {
   const queue = [...previews, ...gradedQueue];
   if (!queue.length) { root.append(doneScreen('Nothing to review', {})); return; }
 
-  const sessionSize = gradedQueue.length;
+  let sessionSize = gradedQueue.length;
   const progressLabel = () => params.queue ? `${good} / ${sessionSize} correct` : `${i + 1} / ${queue.length}`;
   let i = 0, good = 0, again = 0;
   const stage = el('div', { class: 'stage' });
@@ -1478,11 +1538,15 @@ async function renderMixedReview(root, params) {
   }
 
   function draw() {
-    if (i >= queue.length) {
+    if (i >= queue.length) { setPracticeCardMenu(null);
       stage.replaceWith(doneScreen('Review complete', { Reviewed: params.staged ? good + again : queue.length, Good: good, Again: again }));
       return;
     }
     const item = queue[i];
+    setPracticeCardMenu(item.mode === 'preview' ? null : item.c, () => {
+      sessionSize -= removeQueuedCard(queue, i, item.c.id, entry => entry.c);
+      draw();
+    });
     stage.innerHTML = '';
     if (item.mode === 'preview') drawPreview(item.c);
     else if (item.mode === 'tone') drawToneItem(item);

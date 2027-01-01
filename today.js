@@ -126,7 +126,7 @@ async function startDailyReview(chapterId, kind) {
   await app.go('mixed', { queue, staged: true, sessionTitle: kind === 'chapter' ? 'Study chapter' : kind === 'extra' ? 'Extra review' : 'Today’s review' });
 }
 
-function renderToday(root, daily, decks, knownWords) {
+function renderToday(root, daily, decks, vocabulary) {
   const { target, correct, streak } = daily;
   const chapter = decks.find(deck => deck.id === (daily.chapter ?? 'hw_20261229_everyday'));
   const complete = correct.size >= target;
@@ -136,8 +136,11 @@ function renderToday(root, daily, decks, knownWords) {
     el('div', { class: 'today-heading' }, el('h2', {}, 'Today'),
       el('span', { class: 'pill' }, `${streak}-day streak`)),
     el('p', { class: 'today-count' }, `${correct.size} / ${target} correct`, complete ? ' · Goal complete' : ''),
-    progress,
-    el('p', { class: 'study-vocabulary sub' }, `${knownWords.toLocaleString()} ${knownWords === 1 ? "word" : "words"} known`)));
+    progress));
+  const media = el('section', { class: 'study-media-stats', 'aria-label': 'Media progress' });
+  renderStudyMediaStats(media);
+  root.append(el('section', { class: 'study-stats', 'aria-label': 'Vocabulary progress' },
+    studyStat('Words known', vocabulary.known), studyStat('Words mastered', vocabulary.mastered)), media);
 
   const picker = el('select', { 'aria-label': 'Current chapter', onchange: async event => {
     await DB.setMeta('currentChapter', event.target.value);
@@ -153,6 +156,19 @@ function renderToday(root, daily, decks, knownWords) {
     onclick: () => app.go('decks') }, 'Your decks', el('span', { 'aria-hidden': 'true' }, '›')),
     el('div', { class: 'today-action' }, el('button', { class: 'btn primary', type: 'button',
       onclick: () => startDailyReview(chapter?.id, complete ? 'extra' : 'today') }, complete ? 'Review extra' : 'Continue today')));
+  return media;
+}
+
+function studyStat(label, value) {
+  return el('div', { class: 'study-stat' }, el('strong', {}, value == null ? '–' : value.toLocaleString()),
+    el('span', {}, label));
+}
+
+function renderStudyMediaStats(root, stats) {
+  root.replaceChildren(el('p', { class: 'study-media-label' }, '90% vocabulary coverage',
+      stats?.passed ? el('span', {}, ` · ${stats.passed} Focus passed`) : null),
+    el('div', { class: 'study-stats media-stats' }, studyStat('Videos', stats?.videos),
+      studyStat('Films', stats?.films), studyStat('Songs', stats?.songs)));
 }
 
 function reviewGoalForm(target) {
