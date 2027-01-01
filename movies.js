@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=132', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=133', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=132', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=133', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -125,17 +125,17 @@ async function loadStudyMediaStats(cards) {
   };
 }
 
-async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, focusReading) {
+async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, focusReading, fullTranscript) {
   $('#title').textContent = focusOnly ? (focusReading ? 'Transcript' : 'Focus video') : step ? 'Video library' : browseOnly ? 'Browse' : 'Watch';
-  const frame = app.cur();
+  const generation = renderGeneration;
   let path, cards;
   try {
     [path, cards] = await Promise.all([loadMoviePath(), DB.allCards()]);
   } catch (error) {
-    if (app.cur() === frame) root.append(el('p', { class: 'hint' }, 'Could not load the watchlist. Try again when online.'));
+    if (generation === renderGeneration) root.append(el('p', { class: 'hint' }, 'Could not load the watchlist. Try again when online.'));
     return;
   }
-  if (app.cur() !== frame) return;
+  if (generation !== renderGeneration) return;
   const resolveWord = movieVocabulary(cards, path);
   if (step) {
     const title = path.find(entry => entry.step === step);
@@ -145,7 +145,7 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, foc
         catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
       } else {
         const openFocus = FOCUS_LESSONS[step] && app.stack.at(-2)?.view !== 'focus';
-        renderMovieDetail(root, title, resolveWord, openFocus);
+        renderMovieDetail(root, title, resolveWord, openFocus, fullTranscript);
       }
     }
     return;
@@ -155,7 +155,7 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, foc
     try { await renderFocusVideo(root, focus, [], true); }
     catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
   }
-  if (app.cur() !== frame) return;
+  if (generation !== renderGeneration) return;
   if (!browseOnly) {
     root.append(el('button', { class: 'btn list-action', type: 'button',
       onclick: () => app.go('browse') }, 'Browse videos and films', el('span', { 'aria-hidden': 'true' }, '›')));
@@ -239,7 +239,7 @@ function setTimestampLink(link, video, milliseconds) {
   return appleMobile ? 'Brave' : 'YouTube';
 }
 
-function renderMovieDetail(root, title, resolveWord, openFocus) {
+function renderMovieDetail(root, title, resolveWord, openFocus, fullTranscript) {
   const isSong = !!title.artist;
   const words = (title.words || []).map(resolveWord);
   const coverage = movieCoverage(words);
@@ -287,7 +287,7 @@ function renderMovieDetail(root, title, resolveWord, openFocus) {
     }
     switcher.append(vocabularyButton, readingButton);
     root.append(switcher, vocabulary, reading);
-    if (isSong) selectView(true);
+    if (isSong || fullTranscript) selectView(true);
     root = vocabulary;
   }
   const summary = el('div', { 'aria-live': 'polite' });
@@ -457,16 +457,27 @@ function captionDetails(cue, video) {
   return el('div', { class: 'caption-details' }, timestamp, quoted ? el('span', {}, 'Contains quoted speech') : null);
 }
 
+const movieTranscriptLoads = new Map();
+function loadMovieTranscript(step) {
+  if (!movieTranscriptLoads.has(step)) {
+    const request = fetch(`./reading/${step}.json?v=133`, { cache: 'no-cache' }).then(response => {
+      if (!response.ok) throw new Error('Transcript unavailable');
+      return response.json();
+    }).catch(error => {
+      movieTranscriptLoads.delete(step);
+      throw error;
+    });
+    movieTranscriptLoads.set(step, request);
+  }
+  return movieTranscriptLoads.get(step);
+}
+
 async function renderMovieReading(root, title, words, startStudy, segment) {
   root.replaceChildren(el('p', { class: 'hint', role: 'status' }, 'Loading transcript…'));
   const isSong = !!title.artist;
   let data = isSong ? title.reading : null;
   try {
-    if (!data) {
-      const response = await fetch(`./reading/${title.step}.json?v=132`, { cache: 'no-cache' });
-      if (!response.ok) throw new Error('Transcript unavailable');
-      data = await response.json();
-    }
+    if (!data) data = await loadMovieTranscript(title.step);
   } catch (error) {
     root.replaceChildren(
       el('p', { class: 'hint', role: 'status' }, 'Could not load the transcript.'),

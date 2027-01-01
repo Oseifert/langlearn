@@ -546,7 +546,7 @@ async function render() {
   $('#backBtn').hidden = app.stack.length <= 1;
   updateAutoplayBtn(params?.movie ? 'movie' : view);
   if (view === 'songs' || view === 'song') return renderSongs(root, params?.id);
-  if (['movies', 'movie', 'focus', 'browse'].includes(view)) return renderMovies(root, params?.step, view === 'focus', params?.segmentStart, view === 'browse', params?.reading);
+  if (['movies', 'movie', 'focus', 'browse'].includes(view)) return renderMovies(root, params?.step, view === 'focus', params?.segmentStart, view === 'browse', params?.reading, params?.fullTranscript);
   if (view === 'home' || view === 'decks') return renderHome(root, view === 'decks');
   if (view === 'chapter-import') return renderChapterImport(root);
   if (view === 'deck') return renderDeck(root, params.deckId);
@@ -608,7 +608,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v132 · Study dashboard';
+const BUILD = 'v133 · Segment vocabulary';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date

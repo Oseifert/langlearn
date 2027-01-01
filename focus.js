@@ -147,9 +147,30 @@ const FOCUS_PASS = 4;
 const FOCUS_QUESTION_COUNT = 5;
 const focusKey = step => `focusVideo:${step}`;
 
+function focusWordCounts(transcript, segment) {
+  const counts = new Map();
+  transcript.cues.forEach(([start], index) => {
+    if (start < segment.start || start >= segment.end) return;
+    for (const token of transcript.lines[index]) {
+      if (!Number.isInteger(token)) continue;
+      const id = transcript.wordIds[token];
+      if (id) counts.set(id, (counts.get(id) || 0) + 1);
+    }
+  });
+  return counts;
+}
+
+function selectFocusWords(words, counts) {
+  return words.filter(word => word.card && !word.known && !word.retired && counts.has(word.id))
+    .sort((a, b) => counts.get(b.id) - counts.get(a.id))
+    .slice(0, 10);
+}
+
 async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, focusReading) {
+  const generation = renderGeneration;
   const segments = FOCUS_LESSONS[title.step];
   const progress = await DB.getMeta(focusKey(title.step)) || {};
+  if (generation !== renderGeneration) return;
   const passed = segment => (progress[segment.start]?.best ?? 0) >= FOCUS_PASS;
   const count = segments.filter(passed).length;
   const section = el('section', { class: 'focus-video deck', 'aria-label': 'Focus video' });
@@ -166,6 +187,14 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     return;
   }
 
+  function fullVideoButton() {
+    const coverage = movieCoverage(words);
+    return el('button', { class: 'btn list-action focus-library-link', type: 'button',
+      onclick: () => app.go('movie', { step: title.step, fullTranscript: true }) },
+    'Full transcript and progress',
+    coverage == null ? null : el('small', { class: 'sub' }, `${moviePercent(coverage)} known`));
+  }
+
   if (!active) {
     const list = el('ul', { class: 'focus-segment-list' });
     for (const segment of segments) {
@@ -177,8 +206,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
         el('small', {}, `${captionTime(segment.start)}–${captionTime(segment.end)}`)),
       el('span', { class: `focus-status${passed(segment) ? ' passed' : ''}` }, status))));
     }
-    section.append(list, el('button', { class: 'btn list-action focus-library-link', type: 'button',
-      onclick: () => app.go('movie', { step: title.step }) }, 'Full vocabulary and transcript'));
+    section.append(list, fullVideoButton());
     return;
   }
 
@@ -197,10 +225,9 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     watch.classList.add('btn', 'primary', 'focus-watch');
     const logStatus = el('span', { class: 'sub', 'aria-live': 'polite' });
     const quizStatus = el('small', { class: 'sub' });
-    const work = segment.words.flatMap(([id, promptPinyin, promptZh, promptEn]) => {
-      const word = words.find(entry => entry.id === id);
-      return word?.card && !word.retired ? [{ word, promptPinyin, promptZh, promptEn }] : [];
-    });
+    const prompts = new Map(segment.words.map(([id, promptPinyin, promptZh, promptEn]) =>
+      [id, { promptPinyin, promptZh, promptEn }]));
+    let counts;
     let saving = false;
 
     function refresh() {
@@ -239,14 +266,19 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     watch.textContent = destination === 'Brave' ? 'Watch in Brave ↗' : 'Watch on YouTube ↗';
 
     async function study() {
-      const cards = await DB.cardsFor(MOVIE_DECK_ID);
-      const byId = new Map(cards.map(card => [card.id, card]));
-      const entries = work.map(({ word, ...prompt }) => {
-        const c = { ...(byId.get(word.id) ?? word.card), ...prompt };
+      const [cards, path] = await Promise.all([DB.allCards(), loadMoviePath()]);
+      const resolve = movieVocabulary(cards, path);
+      const unfamiliar = selectFocusWords(title.words.map(resolve), counts);
+      if (!unfamiliar.length) {
+        showStudyChoice(unfamiliar);
+        return;
+      }
+      const entries = unfamiliar.map(word => {
+        const c = { ...word.card, promptPinyin: '', promptZh: '', promptEn: '', ...prompts.get(word.id) };
         ensureStates(c);
-        return { c, unfamiliar: !word.known && !isMastered(c.zhEnState) && !isMastered(c.enZhState) };
+        return { c };
       });
-      const recognition = entries.filter(({ unfamiliar }) => unfamiliar).map(({ c }) => ({
+      const recognition = entries.map(({ c }) => ({
         c, mode: 'zh2en', firstLook: c.zhEnState.reps === 0 && c.enZhState.reps === 0,
       }));
       const recall = entries.map(({ c }) => ({ c, mode: 'en2zh' }));
@@ -267,7 +299,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
         if (await save({ reads: (saved.reads || 0) + 1 })) refreshReads();
       });
       refreshReads();
-      card.append(passage, el('div', { class: 'focus-log' }, status, logReading));
+      card.append(passage, el('div', { class: 'focus-log' }, status, logReading), fullVideoButton());
       return renderMovieReading(passage, title, words, study, segment);
     }
 
@@ -348,7 +380,21 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
       showQuestion(0);
     }
 
-    if (work.length) actions.append(button(`Study ${work.length} key words`, study));
+    const studyChoice = el('div', { class: 'focus-study-choice' });
+    function showStudyChoice(unfamiliar) {
+      if (!unfamiliar.length) {
+        studyChoice.replaceChildren(el('p', { class: 'sub' }, 'No unfamiliar words to study in this segment.'));
+        return;
+      }
+      const studyButton = button(`Study ${unfamiliar.length} unfamiliar ${unfamiliar.length === 1 ? 'word' : 'words'}`, async () => {
+        studyButton.disabled = true;
+        try { await study(); }
+        catch { toast('Could not load vocabulary. Try again.'); }
+        finally { studyButton.disabled = false; }
+      });
+      studyButton.append(el('span', { class: 'focus-row-arrow', 'aria-hidden': 'true' }, '›'));
+      studyChoice.replaceChildren(studyButton);
+    }
     check.append(quizStatus);
     actions.append(read, check);
     for (const action of actions.children) {
@@ -366,7 +412,14 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
       previous ? button('Previous segment', () => openSegment(previous)) : el('span'),
       el('span', { class: 'sub' }, `${index + 1} of ${segments.length}`),
       next ? button('Next segment', () => openSegment(next)) : el('span'));
-    card.append(watchControls, actions, quiz, navigation);
+    actions.prepend(studyChoice);
+    card.append(watchControls, actions, fullVideoButton(), quiz, navigation);
     refresh();
+    try {
+      counts = focusWordCounts(await loadMovieTranscript(title.step), segment);
+      showStudyChoice(selectFocusWords(words, counts));
+    } catch {
+      studyChoice.replaceChildren(el('p', { class: 'hint' }, 'Segment vocabulary is unavailable until the transcript loads.'));
+    }
   }
 }

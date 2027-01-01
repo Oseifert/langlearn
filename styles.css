@@ -460,3 +460,5 @@ body.study-home{display:flex;flex-direction:column;padding-bottom:0;overscroll-b
   .study-home .class-actions .btn{white-space:nowrap;font-size:.85rem;min-height:44px;padding-inline:.55rem}
   .study-home .chapter-pick select{min-height:44px}
 }
+.focus-library-link small{color:var(--muted);font-weight:400}
+.focus-study-choice>.sub{color:var(--muted);margin:.65rem 0}
