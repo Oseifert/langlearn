@@ -130,33 +130,65 @@ function renderToday(root, daily, decks, vocabulary) {
   const { target, correct, streak } = daily;
   const chapter = decks.find(deck => deck.id === (daily.chapter ?? DEFAULT_CHAPTER));
   const complete = correct.size >= target;
-  const progress = mediaProgress(Math.min(100, 100 * correct.size / target), 'Daily review progress');
-  progress.classList.toggle('ready', complete);
-  root.append(el('section', { class: 'deck home-section today-section' },
-    el('div', { class: 'today-heading' }, el('h2', {}, 'Today'),
-      el('span', { class: 'pill' }, `${streak}-day streak`)),
-    el('p', { class: 'today-count' }, `${correct.size} / ${target} correct`, complete ? ' · Goal complete' : ''),
-    progress));
-  const media = el('section', { class: 'study-media-stats', 'aria-label': 'Media progress' });
-  renderStudyMediaStats(media);
-  root.append(el('section', { class: 'study-stats', 'aria-label': 'Vocabulary progress' },
-    studyStat('Words known', vocabulary.known), studyStat('Words mastered', vocabulary.mastered)));
-  if (!GERMAN_EDITION) root.append(media);
+  const percent = Math.min(100, 100 * correct.size / target);
+  const goal = el('div', { class: `home-goal-ring${complete ? ' complete' : ''}`,
+    style: `--goal-fill:${percent}%`, role: 'progressbar',
+    'aria-label': 'Daily review goal', 'aria-valuemin': '0', 'aria-valuemax': target,
+    'aria-valuenow': Math.min(correct.size, target), 'aria-valuetext': `${correct.size} of ${target} correct` },
+    el('div', { class: 'home-goal-value', 'aria-hidden': 'true' },
+      el('strong', {}, correct.size.toLocaleString()), el('span', {}, `of ${target}`)));
+  const dailyAction = el('button', { class: 'btn home-review', type: 'button',
+    onclick: () => startDailyReview(chapter?.id, complete ? 'extra' : 'today') },
+    complete ? 'Review extra' : 'Continue today', el('span', { 'aria-hidden': 'true' }, '→'));
+  root.append(el('section', { class: 'home-daily', 'aria-labelledby': 'home-daily-title' },
+    el('div', { class: 'home-daily-top' },
+      el('div', {}, el('h2', { id: 'home-daily-title' }, 'Today'),
+        el('p', { class: 'home-goal-status' }, complete ? '✓ Daily goal complete' : 'Daily review goal'),
+        el('p', { class: 'home-streak' }, el('span', { class: 'home-streak-dot', 'aria-hidden': 'true' }),
+          `${streak}-day streak`)), goal), dailyAction));
 
-  const picker = el('select', { 'aria-label': 'Current chapter', onchange: async event => {
-    await DB.setMeta('currentChapter', event.target.value);
-    await render();
-  } }, el('option', { value: '' }, 'Choose a chapter'));
+  const media = el('div', { class: 'home-media-detail' });
+  const vocabularyHeader = el('div', { class: 'home-section-header' }, el('h2', {}, 'Vocabulary'));
+  if (!GERMAN_EDITION) {
+    const details = el('dialog', { class: 'deck-dialog', 'aria-labelledby': 'home-media-title' },
+      el('h2', { id: 'home-media-title' }, 'Media progress'), media,
+      el('button', { class: 'btn ghost', type: 'button', onclick: () => details.close() }, 'Done'));
+    vocabularyHeader.append(el('button', { class: 'home-text-action', type: 'button',
+      onclick: () => details.showModal() }, 'Media progress'));
+    renderStudyMediaStats(media);
+    root.append(details);
+  }
+  root.append(el('section', { class: 'home-vocabulary', 'aria-label': 'Vocabulary progress' }, vocabularyHeader,
+    el('div', { class: 'study-stats' }, studyStat('Words known', vocabulary.known),
+      studyStat('Words mastered', vocabulary.mastered))));
+
+  const chapterDialog = el('dialog', { class: 'deck-dialog', 'aria-labelledby': 'home-chapter-title' });
+  const picker = el('select', { 'aria-label': 'Current chapter' }, el('option', { value: '' }, 'No chapter'));
   for (const deck of decks) picker.append(el('option', { value: deck.id }, deck.title));
   picker.value = chapter?.id || '';
-  const classSection = el('section', { class: 'deck home-section' },
-    el('label', { class: 'chapter-pick' }, 'Current chapter', picker),
-    el('div', { class: 'class-actions' },
-      el('button', { type: 'button', class: 'btn', disabled: chapter ? null : '', onclick: () => startDailyReview(chapter.id, 'chapter') }, 'Study chapter')));
-  root.append(classSection, el('button', { class: 'btn list-action', type: 'button',
-    onclick: () => app.go('decks') }, 'Your decks', el('span', { 'aria-hidden': 'true' }, '›')),
-    el('div', { class: 'today-action' }, el('button', { class: 'btn primary', type: 'button',
-      onclick: () => startDailyReview(chapter?.id, complete ? 'extra' : 'today') }, complete ? 'Review extra' : 'Continue today')));
+  chapterDialog.append(el('h2', { id: 'home-chapter-title' }, 'Choose chapter'),
+    el('form', { class: 'chapter-form', onsubmit: async event => {
+      event.preventDefault();
+      await DB.setMeta('currentChapter', picker.value);
+      chapterDialog.close();
+      await render();
+    } }, picker, el('button', { class: 'btn primary', type: 'submit' }, 'Use chapter')),
+    el('button', { class: 'btn ghost', type: 'button', onclick: () => chapterDialog.close() }, 'Cancel'));
+  root.append(chapterDialog);
+
+  const shortcuts = el('section', { class: 'home-practice', 'aria-labelledby': 'home-practice-title' },
+    el('div', { class: 'home-section-header' }, el('h2', { id: 'home-practice-title' }, 'Practice'),
+      decks.length ? el('button', { class: 'home-text-action', type: 'button', onclick: () => chapterDialog.showModal() },
+        chapter ? 'Change chapter' : 'Choose chapter') : null));
+  const shortcut = (icon, name, label, action) => el('button', { class: 'home-shortcut', type: 'button', onclick: action },
+    el('span', { class: `home-shortcut-icon ${icon}`, 'aria-hidden': 'true' }),
+    el('span', { class: 'home-shortcut-copy' }, el('strong', {}, name), el('small', {}, label)),
+    el('span', { class: 'home-shortcut-arrow', 'aria-hidden': 'true' }, '›'));
+  shortcuts.append(el('div', { class: 'home-shortcuts' },
+    shortcut('chapter-mark', 'Study chapter', chapter?.title || 'Choose a current chapter',
+      () => chapter ? startDailyReview(chapter.id, 'chapter') : decks.length ? chapterDialog.showModal() : app.go('chapter-import')),
+    shortcut('decks-mark', 'Your decks', `${decks.length} active ${decks.length === 1 ? 'deck' : 'decks'}`, () => app.go('decks'))));
+  root.append(shortcuts);
   return media;
 }
 
@@ -166,10 +198,10 @@ function studyStat(label, value) {
 }
 
 function renderStudyMediaStats(root, stats) {
-  root.replaceChildren(el('p', { class: 'study-media-label' }, '90% vocabulary coverage',
-      stats?.passed ? el('span', {}, ` · ${stats.passed} Focus passed`) : null),
+  root.replaceChildren(el('p', { class: 'study-media-label' }, '90% vocabulary coverage'),
     el('div', { class: 'study-stats media-stats' }, studyStat('Videos', stats?.videos),
-      studyStat('Films', stats?.films), studyStat('Songs', stats?.songs)));
+      studyStat('Films', stats?.films), studyStat('Songs', stats?.songs)),
+    stats ? el('p', { class: 'study-media-label' }, `${stats.passed} Focus ${stats.passed === 1 ? 'video' : 'videos'} passed`) : null);
 }
 
 function reviewGoalForm(target) {
