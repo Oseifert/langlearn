@@ -173,6 +173,32 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
   if (generation !== renderGeneration) return;
   const passed = segment => (progress[segment.start]?.best ?? 0) >= FOCUS_PASS;
   const count = segments.filter(passed).length;
+  if (summaryOnly) {
+    const next = segments.find(segment => !passed(segment)) || segments[0];
+    const video = movieLink(title.video, 'Watch');
+    const destination = setTimestampLink(video, title.video, next.start);
+    video.textContent = destination === 'Brave' ? 'Watch in Brave' : 'Watch on YouTube';
+    video.classList.add('btn', 'watch-hero-link');
+    const coverage = movieCoverage(words);
+    const hero = el('section', { class: 'home-daily watch-hero', 'aria-labelledby': 'watch-focus-title' },
+      el('p', { class: 'watch-hero-label' }, 'Focus video'),
+      el('h2', { id: 'watch-focus-title' }, title.title),
+      el('div', { class: 'focus-track', 'aria-hidden': 'true' },
+        ...segments.map(segment => el('span', { class: passed(segment) ? 'passed' : '' }))),
+      el('div', { class: 'watch-hero-stats' },
+        el('span', {}, `${count} of ${segments.length} segments passed`),
+        coverage == null ? null : el('span', {}, `${moviePercent(coverage)} vocabulary known`)),
+      el('div', { class: 'watch-next' },
+        el('small', {}, count === segments.length ? 'Revisit segment' : 'Next segment'), el('strong', {}, next.title)),
+      el('button', { class: 'btn home-review', type: 'button',
+        onclick: () => app.go('focus', { step: title.step, segmentStart: next.start }) },
+      'Practice segment', el('span', { 'aria-hidden': 'true' }, '→')),
+      el('div', { class: 'watch-hero-actions' }, video,
+        el('button', { class: 'btn watch-hero-link', type: 'button',
+          onclick: () => app.go('focus', { step: title.step }) }, 'All segments')));
+    root.append(hero);
+    return;
+  }
   const section = el('section', { class: 'focus-video deck', 'aria-label': 'Focus video' });
   root.append(section);
   const active = segments.find(segment => segment.start === segmentStart);
@@ -181,11 +207,6 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     el('div', { class: 'focus-track', 'aria-label': `${count} of ${segments.length} segments passed` },
       ...segments.map(segment => el('span', { class: passed(segment) ? 'passed' : '' }))),
     el('p', { class: 'sub' }, `${count} of ${segments.length} segments passed`));
-  if (summaryOnly) {
-    section.append(el('button', { class: 'btn primary', type: 'button', onclick: () => app.go('focus', { step: title.step }) },
-      count === segments.length ? 'Revisit focus video' : 'Open focus video'));
-    return;
-  }
 
   function fullVideoButton() {
     const coverage = movieCoverage(words);

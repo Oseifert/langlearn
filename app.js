@@ -621,7 +621,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v135 · Study homepage';
+const BUILD = 'v136 · Watch homepage';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -659,13 +659,14 @@ async function renderHome(root, catalogOnly) {
   const byDeck = new Map();
   for (const c of all) { if (!byDeck.has(c.deckId)) byDeck.set(c.deckId, []); byDeck.get(c.deckId).push(c); }
 
+  const vocabulary = all.filter(card => card.deckId !== MOVIE_DECK_ID || card.retirement?.retired || card.updatedAt);
+  const wordKey = card => card.hanzi?.trim()
+    || (card.pinyin || card.front).normalize('NFC').toLowerCase().replace(/\s+/g, '');
+  const known = new Set(vocabulary.filter(card => card.retirement?.retired
+    || isMastered(card.zhEnState || card.meaningState) || isMastered(card.enZhState || card.meaningState)).map(wordKey));
+  const mastered = new Set(vocabulary.filter(fullyMastered).map(wordKey));
+
   if (!catalogOnly) {
-    const vocabulary = all.filter(card => card.deckId !== MOVIE_DECK_ID || card.retirement?.retired || card.updatedAt);
-    const wordKey = card => card.hanzi?.trim()
-      || (card.pinyin || card.front).normalize('NFC').toLowerCase().replace(/\s+/g, '');
-    const known = new Set(vocabulary.filter(card => card.retirement?.retired
-      || isMastered(card.zhEnState || card.meaningState) || isMastered(card.enZhState || card.meaningState)).map(wordKey));
-    const mastered = new Set(vocabulary.filter(fullyMastered).map(wordKey));
     const media = renderToday(root, daily, decks.filter(deck => !arch.has(deck.id)), {
       known: known.size, mastered: mastered.size,
     });
@@ -690,7 +691,7 @@ async function renderHome(root, catalogOnly) {
   const metWords = metAll.length;
   const reviewStats = el('div', { class: 'stats' },
     el('span', { class: 'pill due' }, `${totalsMet.due} due`),
-    el('span', { class: 'pill mastered' }, `${totals.wordsMastered} mastered`));
+    el('span', { class: 'pill mastered' }, `${mastered.size.toLocaleString()} ${mastered.size === 1 ? 'word' : 'words'} mastered`));
   // Only show the aggregate "met" count while there are still words left to meet.
   if (metWords < totals.cards) {
     reviewStats.insertBefore(el('span', { class: 'pill' }, `${metWords} / ${totals.cards} met`), reviewStats.firstChild);

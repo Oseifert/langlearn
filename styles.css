@@ -490,3 +490,21 @@ body.study-home{display:flex;flex-direction:column;padding-bottom:0;overscroll-b
   .home-shortcut{min-height:48px;padding-block:.2rem}
 }
 @media(prefers-color-scheme:dark){.home-daily{--hero:#224833;--hero-track:#426651}}
+
+/* Watch home shares the Study hero and shortcuts. */
+.watch-hero h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.14;letter-spacing:-.035em}
+.watch-hero-label{margin:0 0 .4rem;color:var(--hero-muted);font-size:.8rem;font-weight:650}
+.watch-hero .focus-track{margin:.75rem 0 .4rem}
+.watch-hero .focus-track span{background:var(--hero-track)}
+.watch-hero .focus-track span.passed{background:var(--done-color)}
+.watch-hero-stats{color:var(--hero-muted);display:flex;gap:.3rem .9rem;flex-wrap:wrap;font-size:.78rem}
+.watch-next{display:grid;gap:.15rem;margin:.8rem 0 .55rem}
+.watch-next small{color:var(--hero-muted)}
+.watch-hero-actions{display:flex;gap:.5rem;margin-top:.2rem}
+.watch-hero-actions .watch-hero-link{flex:1;display:grid;place-items:center;text-decoration:none;margin:0;
+  background:transparent;border-color:transparent;color:var(--hero-ink);font-size:.8rem;padding:.3rem}
+.watch-hero-link:focus-visible{outline-color:var(--hero-ink)}
+.watch-explore{margin-top:.65rem}
+.watch-suggestion{margin-bottom:.4rem}
+.watch-play-mark{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:.5rem;background:var(--good-bg);color:var(--good)}
+.watch-play-mark::after{content:'';border-left:.55rem solid currentColor;border-block:.32rem solid transparent;margin-left:.12rem}

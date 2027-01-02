@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=135', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=136', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=135', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=136', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -154,15 +154,51 @@ async function renderMovies(root, step, focusOnly, segmentStart, browseOnly, foc
     }
     return;
   }
-  const focus = path.find(title => title.step === FOCUS_CURRENT);
-  if (!browseOnly && focus) {
-    try { await renderFocusVideo(root, focus, [], true); }
-    catch { root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
-  }
-  if (generation !== renderGeneration) return;
   if (!browseOnly) {
-    root.append(el('button', { class: 'btn list-action', type: 'button',
-      onclick: () => app.go('browse') }, 'Browse videos and films', el('span', { 'aria-hidden': 'true' }, '›')));
+    const guided = path.filter(title => FOCUS_LESSONS[title.step]);
+    const preferred = await DB.getMeta('currentFocusVideo').catch(() => undefined);
+    if (generation !== renderGeneration) return;
+    const focus = guided.find(title => title.step === preferred)
+      || guided.find(title => title.step === FOCUS_CURRENT);
+    if (focus) {
+      try { await renderFocusVideo(root, focus, (focus.words || []).map(resolveWord), true); }
+      catch { if (generation === renderGeneration) root.append(el('p', { class: 'hint' }, 'Could not load listening progress.')); }
+    }
+    if (generation !== renderGeneration) return;
+
+    const explore = el('section', { class: 'watch-explore', 'aria-labelledby': 'watch-explore-title' });
+    const header = el('div', { class: 'home-section-header' }, el('h2', { id: 'watch-explore-title' }, 'Explore'));
+    if (focus && guided.length > 1) {
+      const dialog = el('dialog', { class: 'deck-dialog', 'aria-label': 'Change focus video' }, el('h2', {}, 'Change focus video'));
+      for (const title of guided) {
+        dialog.append(el('button', { class: 'btn ghost', type: 'button', disabled: title.step === focus.step ? '' : null,
+          onclick: async () => {
+            try {
+              await DB.setMeta('currentFocusVideo', title.step);
+              dialog.close();
+              await render();
+            } catch { toast('Could not change the focus video.'); }
+          } }, title.title));
+      }
+      dialog.append(el('button', { class: 'btn ghost', type: 'button', onclick: () => dialog.close() }, 'Cancel'));
+      root.append(dialog);
+      header.append(el('button', { class: 'home-text-action', type: 'button', onclick: () => dialog.showModal() }, 'Change focus'));
+    }
+    explore.append(header);
+    const suggestions = path.filter(title => title.step !== focus?.step && isVideoEntry(title) && title.words?.length)
+      .map(title => ({ title, coverage: movieCoverage(title.words.map(resolveWord)) }))
+      .sort((a, b) => b.coverage - a.coverage).slice(0, 2);
+    for (const { title, coverage } of suggestions) {
+      explore.append(el('button', { class: 'home-shortcut watch-suggestion', type: 'button',
+        onclick: () => app.go('movie', { step: title.step }) },
+        el('span', { class: 'watch-play-mark', 'aria-hidden': 'true' }),
+        el('span', { class: 'home-shortcut-copy' }, el('strong', {}, title.title),
+          el('small', {}, `${moviePercent(coverage)} vocabulary known`)),
+        el('span', { class: 'home-shortcut-arrow', 'aria-hidden': 'true' }, '›')));
+    }
+    explore.append(el('button', { class: 'btn list-action', type: 'button',
+      onclick: () => app.go('browse') }, 'Browse all videos and films', el('span', { 'aria-hidden': 'true' }, '›')));
+    root.append(explore);
     return;
   }
   const sections = { Videos: [], Movies: [] };
@@ -468,7 +504,7 @@ function captionDetails(cue, video) {
 const movieTranscriptLoads = new Map();
 function loadMovieTranscript(step) {
   if (!movieTranscriptLoads.has(step)) {
-    const request = fetch(`./reading/${step}.json?v=135`, { cache: 'no-cache' }).then(response => {
+    const request = fetch(`./reading/${step}.json?v=136`, { cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error('Transcript unavailable');
       return response.json();
     }).catch(error => {
