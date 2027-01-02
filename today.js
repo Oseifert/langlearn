@@ -253,8 +253,8 @@ function parseGermanVocabulary(text) {
     if (!line.trim()) return;
     const [kind, ...fields] = line.split('|').map(field => field.trim());
     const noun = kind.toLowerCase() === 'noun';
-    const [article, term, meaning] = noun ? fields : ['', ...fields];
-    if ((noun ? fields.length !== 3 || !['der', 'die', 'das'].includes(article) : kind.toLowerCase() !== 'word' || fields.length !== 2)
+    const [article, term, meaning, example] = noun ? fields : ['', ...fields];
+    if ((noun ? ![3, 4].includes(fields.length) || !['der', 'die', 'das'].includes(article) : kind.toLowerCase() !== 'word' || ![2, 3].includes(fields.length))
         || !term || !meaning || /^(der|die|das)\s/i.test(term)) {
       errors.push(`Line ${index + 1}: use “noun | der/die/das | noun | meaning” or “word | German | meaning”.`);
       return;
@@ -263,14 +263,14 @@ function parseGermanVocabulary(text) {
     const key = front.toLowerCase().normalize('NFC');
     if (seen.has(key)) return;
     seen.add(key);
-    cards.push({ front, meaning, ...(noun && { article }) });
+    cards.push({ front, meaning, ...(noun && { article }), ...(example && { example }) });
   });
   return { cards, errors };
 }
 
 function renderGermanImport(root) {
   $('#title').textContent = 'Add vocabulary';
-  const prompt = 'Turn my German vocabulary notes into plain text for Olingo, one entry per line. For a singular noun use: noun | der/die/das | Capitalized noun | English meaning. For other words and phrases use: word | German | English meaning. Do not include headers or code fences. Ask me about ambiguous words or articles before producing the final list. My notes:';
+  const prompt = 'Turn my German vocabulary notes into plain text for Olingo, one entry per line. For a singular noun use: noun | der/die/das | Capitalized noun | English meaning. For other words and phrases use: word | German | English meaning. Add a short, beginner-friendly German example sentence after a final | on each line. Do not include headers or code fences. Ask me about ambiguous words or articles before producing the final list. My notes:';
   const title = el('input', { required: '', placeholder: 'e.g. Around the house' });
   const input = el('textarea', { id: 'german-vocab-input', rows: 7, required: '',
     placeholder: 'noun | der | Tisch | table\nword | heute | today' });

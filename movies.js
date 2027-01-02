@@ -6,7 +6,7 @@ let moviePathPromise;
 let songPathPromise;
 
 function loadMoviePath() {
-  moviePathPromise ||= fetch('./movie-path.json?v=136', { cache: 'no-cache' }).then(response => {
+  moviePathPromise ||= fetch('./movie-path.json?v=137', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the watchlist');
     return response.json();
   }).catch(error => {
@@ -17,7 +17,7 @@ function loadMoviePath() {
 }
 
 function loadSongPath() {
-  songPathPromise ||= fetch('./song-path.json?v=136', { cache: 'no-cache' }).then(response => {
+  songPathPromise ||= fetch('./song-path.json?v=137', { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error('Could not load the songs');
     return response.json();
   }).catch(error => {
@@ -504,7 +504,7 @@ function captionDetails(cue, video) {
 const movieTranscriptLoads = new Map();
 function loadMovieTranscript(step) {
   if (!movieTranscriptLoads.has(step)) {
-    const request = fetch(`./reading/${step}.json?v=136`, { cache: 'no-cache' }).then(response => {
+    const request = fetch(`./reading/${step}.json?v=137`, { cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error('Transcript unavailable');
       return response.json();
     }).catch(error => {

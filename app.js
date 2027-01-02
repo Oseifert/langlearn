@@ -621,7 +621,7 @@ async function renderSettings(root) {
 }
 
 // ---- Home: deck list ----
-const BUILD = 'v136 · Watch homepage';
+const BUILD = 'v137 · Olingo identity';
 
 // Sort key for home-screen deck ordering. Prefer an explicit createdAt; for
 // weekly decks (id wk_YYYY_NN) with a missing/odd createdAt, derive an ISO date
@@ -645,7 +645,9 @@ function sortKey(d) {
 async function renderHome(root, catalogOnly) {
   const generation = renderGeneration;
   if (catalogOnly) $('#title').textContent = 'Your decks';
-  else $('#title').replaceChildren(el('strong', {}, 'Oli'), el('span', { class: 'wordmark-tail' }, 'ngo'));
+  else $('#title').replaceChildren(el('span', { class: 'olingo-wordmark' },
+    el('img', { src: document.querySelector('link[rel="apple-touch-icon"]').href, alt: '', width: '29', height: '29' }),
+    el('span', {}, el('strong', {}, 'Oli'), el('span', { class: 'wordmark-tail' }, 'ngo'))));
 
   const decks = (await DB.getAllDecks()).filter(deck => deck.id !== MOVIE_DECK_ID);
   // Most recently uploaded deck first. Weekly decks (id wk_YYYY_NN) fall back to
@@ -975,7 +977,7 @@ function posTag(c, { defaultNoun = false } = {}) {
 function appendPracticePrompt(stage, card, reveal) {
   stage.append(card);
   const hint = card.querySelector('.reveal-en-btn');
-  if (hint) stage.append(hint, card.querySelector('.reveal-en'));
+  if (hint) stage.append(hint);
   stage.append(el('button', { class: 'btn primary reveal-action', type: 'button', onclick: reveal }, 'Reveal answer'));
 }
 
@@ -1016,13 +1018,16 @@ function appendEn2zhPrompt(mount, c) {
   }, 'Show English hint');
   mount.append(btn, eng);
 }
-// Example sentence block: PINYIN ONLY (Oliver learns pinyin, no hanzi).
+// Show the target word in context without revealing the answer on a prompt face.
 function appendExample(card, c) {
-  // Prefer the pinyin line; never display hanzi. If there's no pinyin, show nothing.
-  if (!c.examplePinyin) return;
-  const box = el('div', { class: 'example' },
-    el('div', { class: 'example-pinyin' }, c.examplePinyin));
-  card.append(box);
+  const clozeExample = c.promptPinyin?.includes('____')
+    ? c.promptPinyin.replaceAll('____', c.pinyin || c.front) : '';
+  const line = [c.examplePinyin, clozeExample, c.example]
+    .find(value => value?.trim() && !/\p{Script=Han}/u.test(value));
+  if (!line) return;
+  card.append(el('div', { class: 'card-example' },
+    el('span', { class: 'card-example-label' }, 'In a sentence'),
+    el('p', { lang: GERMAN_EDITION ? 'de' : 'zh-Latn' }, line)));
 }
 
 // Oliver learns PINYIN ONLY — strip any hanzi (CJK) from free-text notes before
@@ -1587,6 +1592,7 @@ async function renderMixedReview(root, params) {
     const card = el('div', { class: 'card' }, el('div', { class: 'front' }, c.front), audioBtn(c));
     const reveal = el('button', { class: 'btn primary', type: 'button', onclick: () => {
       card.append(el('div', { class: 'divider' }), el('div', { class: 'meaning' }, c.meaning));
+      appendExample(card, c);
       reveal.replaceWith(el('button', { class: 'btn primary', type: 'button', onclick: () => { i++; draw(); } }, 'Continue'));
     } }, 'Reveal meaning');
     _currentAudioCard = c;

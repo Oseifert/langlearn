@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "olingo-de-1",
+  "generatedAt": "olingo-de-2",
   "decks": [
     {
       "id": "de_starter",
@@ -12,101 +12,119 @@
           "id": "de_starter_01",
           "front": "der Tisch",
           "meaning": "table",
-          "article": "der"
+          "article": "der",
+          "example": "Das Buch liegt auf dem Tisch."
         },
         {
           "id": "de_starter_02",
           "front": "die Tür",
           "meaning": "door",
-          "article": "die"
+          "article": "die",
+          "example": "Die Tür ist offen."
         },
         {
           "id": "de_starter_03",
           "front": "das Fenster",
           "meaning": "window",
-          "article": "das"
+          "article": "das",
+          "example": "Das Fenster ist zu."
         },
         {
           "id": "de_starter_04",
           "front": "der Schlüssel",
           "meaning": "key",
-          "article": "der"
+          "article": "der",
+          "example": "Wo ist der Schlüssel?"
         },
         {
           "id": "de_starter_05",
           "front": "die Wohnung",
           "meaning": "apartment",
-          "article": "die"
+          "article": "die",
+          "example": "Die Wohnung ist klein."
         },
         {
           "id": "de_starter_06",
           "front": "das Wasser",
           "meaning": "water",
-          "article": "das"
+          "article": "das",
+          "example": "Das Wasser ist kalt."
         },
         {
           "id": "de_starter_07",
           "front": "der Kaffee",
           "meaning": "coffee",
-          "article": "der"
+          "article": "der",
+          "example": "Der Kaffee ist heiß."
         },
         {
           "id": "de_starter_08",
           "front": "die Frage",
           "meaning": "question",
-          "article": "die"
+          "article": "die",
+          "example": "Die Frage ist einfach."
         },
         {
           "id": "de_starter_09",
           "front": "das Buch",
           "meaning": "book",
-          "article": "das"
+          "article": "das",
+          "example": "Das Buch ist neu."
         },
         {
           "id": "de_starter_10",
           "front": "die Arbeit",
           "meaning": "work",
-          "article": "die"
+          "article": "die",
+          "example": "Die Arbeit beginnt um acht."
         },
         {
           "id": "de_starter_11",
           "front": "heute",
-          "meaning": "today"
+          "meaning": "today",
+          "example": "Heute bin ich zu Hause."
         },
         {
           "id": "de_starter_12",
           "front": "morgen",
-          "meaning": "tomorrow"
+          "meaning": "tomorrow",
+          "example": "Morgen gehe ich einkaufen."
         },
         {
           "id": "de_starter_13",
           "front": "brauchen",
-          "meaning": "to need"
+          "meaning": "to need",
+          "example": "Wir brauchen Wasser."
         },
         {
           "id": "de_starter_14",
           "front": "kaufen",
-          "meaning": "to buy"
+          "meaning": "to buy",
+          "example": "Ich möchte Brot kaufen."
         },
         {
           "id": "de_starter_15",
           "front": "ein bisschen",
-          "meaning": "a little"
+          "meaning": "a little",
+          "example": "Ich spreche ein bisschen Deutsch."
         },
         {
           "id": "de_starter_16",
           "front": "noch einmal",
-          "meaning": "one more time"
+          "meaning": "one more time",
+          "example": "Sag das bitte noch einmal."
         },
         {
           "id": "de_starter_17",
           "front": "Wie geht es dir?",
-          "meaning": "How are you?"
+          "meaning": "How are you?",
+          "example": "Hallo, wie geht es dir?"
         },
         {
           "id": "de_starter_18",
           "front": "Ich verstehe",
-          "meaning": "I understand"
+          "meaning": "I understand",
+          "example": "Ich verstehe die Frage."
         }
       ]
     }

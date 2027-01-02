@@ -160,6 +160,28 @@ function focusWordCounts(transcript, segment) {
   return counts;
 }
 
+function focusWordExamples(transcript, segment, words, vocabulary) {
+  const examples = new Map();
+  const selected = new Set(words.map(word => word.id));
+  const reading = new Map(vocabulary.map(word => [word.id, word.pinyin]));
+  transcript.lines.forEach((tokens, index) => {
+    const [start] = transcript.cues[index];
+    if (start < segment.start || start >= segment.end || tokens.length < 3 || tokens.length > 18) return;
+    const ids = tokens.filter(Number.isInteger).map(token => transcript.wordIds[token]);
+    if (!ids.some(id => selected.has(id))) return;
+    const parts = tokens.map(token => Number.isInteger(token) ? reading.get(transcript.wordIds[token]) : token);
+    if (parts.some(part => !part || /\p{Script=Han}/u.test(part))) return;
+    const text = parts.join(' ').replace(/ +([，。！？、,.!?])/g, '$1')
+      .replaceAll('，', ',').replaceAll('。', '.').replaceAll('？', '?').replaceAll('！', '!');
+    const endsSentence = /[.!?]$/.test(text);
+    const rank = tokens.length + (endsSentence ? 0 : 20);
+    for (const id of ids) {
+      if (selected.has(id) && rank < (examples.get(id)?.rank ?? Infinity)) examples.set(id, { text, rank });
+    }
+  });
+  return examples;
+}
+
 function selectFocusWords(words, counts) {
   return words.filter(word => word.card && !word.known && !word.retired && counts.has(word.id))
     .sort((a, b) => counts.get(b.id) - counts.get(a.id))
@@ -249,6 +271,7 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     const prompts = new Map(segment.words.map(([id, promptPinyin, promptZh, promptEn]) =>
       [id, { promptPinyin, promptZh, promptEn }]));
     let counts;
+    let transcript;
     let saving = false;
 
     function refresh() {
@@ -294,8 +317,11 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
         showStudyChoice(unfamiliar);
         return;
       }
+      const examples = focusWordExamples(transcript, segment, unfamiliar, title.words);
       const entries = unfamiliar.map(word => {
-        const c = { ...word.card, promptPinyin: '', promptZh: '', promptEn: '', ...prompts.get(word.id) };
+        const prompt = prompts.get(word.id);
+        const c = { ...word.card, examplePinyin: prompt ? '' : examples.get(word.id)?.text || '',
+          promptPinyin: '', promptZh: '', promptEn: '', ...prompt };
         ensureStates(c);
         return { c };
       });
@@ -437,7 +463,8 @@ async function renderFocusVideo(root, title, words, summaryOnly, segmentStart, f
     card.append(watchControls, actions, fullVideoButton(), quiz, navigation);
     refresh();
     try {
-      counts = focusWordCounts(await loadMovieTranscript(title.step), segment);
+      transcript = await loadMovieTranscript(title.step);
+      counts = focusWordCounts(transcript, segment);
       showStudyChoice(selectFocusWords(words, counts));
     } catch {
       studyChoice.replaceChildren(el('p', { class: 'hint' }, 'Segment vocabulary is unavailable until the transcript loads.'));

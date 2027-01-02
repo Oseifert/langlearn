@@ -508,3 +508,10 @@ body.study-home{display:flex;flex-direction:column;padding-bottom:0;overscroll-b
 .watch-suggestion{margin-bottom:.4rem}
 .watch-play-mark{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:.5rem;background:var(--good-bg);color:var(--good)}
 .watch-play-mark::after{content:'';border-left:.55rem solid currentColor;border-block:.32rem solid transparent;margin-left:.12rem}
+
+.olingo-wordmark{display:inline-flex;align-items:center;gap:.45rem}
+.olingo-wordmark img{display:block;border-radius:.42rem}
+.card-example{max-width:30ch;border-top:1px solid var(--line);margin-top:.5rem;padding:.6rem .25rem 0;color:var(--muted)}
+.card-example-label{font-size:.75rem;font-weight:650}
+.card-example p{margin:.18rem 0 0;font-size:1rem;line-height:1.5;color:var(--text)}
+.card .reveal-en{background:var(--panel2);border-radius:.5rem;padding:.55rem .75rem;max-width:32ch;text-align:center}

@@ -1,29 +1,29 @@
 /* 语卡 service worker — network-first for app code so updates land immediately */
 const GERMAN = new URL(self.registration.scope).pathname.endsWith('/german/');
 const CACHE_PREFIX = GERMAN ? 'olingo-de-v' : 'yuka-v';
-const CACHE = `${CACHE_PREFIX}136`;
+const CACHE = `${CACHE_PREFIX}137`;
 const ASSETS = GERMAN ? [
   './', './index.html', './manifest.webmanifest', './seed.json',
-  './movie-path.json?v=136', './song-path.json?v=136',
-  './icon-192.png', './icon-512.png',
+  './movie-path.json?v=137', './song-path.json?v=137',
+  './icon-192.png?v=137', './icon-512.png?v=137',
   '../styles.css', '../core.js', '../today.js', '../app.js', '../movies.js', '../focus.js',
 ] : [
   './',
   './index.html',
-  './styles.css?v=136',
-  './core.js?v=136',
-  './sync.js?v=136',
-  './today.js?v=136',
-  './app.js?v=136',
-  './movies.js?v=136',
-  './focus.js?v=136',
-  './movie-path.json?v=136',
-  './song-path.json?v=136',
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 101, 102, 103, 104, 105, 106].map(step => `./reading/${step}.json?v=136`),
+  './styles.css?v=137',
+  './core.js?v=137',
+  './sync.js?v=137',
+  './today.js?v=137',
+  './app.js?v=137',
+  './movies.js?v=137',
+  './focus.js?v=137',
+  './movie-path.json?v=137',
+  './song-path.json?v=137',
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 101, 102, 103, 104, 105, 106].map(step => `./reading/${step}.json?v=137`),
   './manifest.webmanifest',
   './seed.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './icons/icon-192.png?v=137',
+  './icons/icon-512.png?v=137',
 ];
 
 self.addEventListener('install', (e) => {
